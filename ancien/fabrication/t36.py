@@ -13,7 +13,7 @@ try:
         wide=lambda:g.evaluate("document.documentElement.scrollWidth>innerWidth+1")
         ok('accueil au départ',A()=='fil',A()); ok('quatre pastilles',g.locator('#minis>*').count()==4)
         ok('barre du bas masquée à l’accueil',not g.locator('nav').is_visible())
-        ok('quatre cartes du fil',g.locator('main .fil').count()==4,g.locator('main .fil').count()); ok('titres',g.locator('.titre-m').all_text_contents())
+        ok('cartes du fil',g.locator('main .fil').count()>=5,g.locator('main .fil').count()); ok('titres',g.locator('.titre-m').all_text_contents())
         ok('pas de débordement accueil',not wide()); g.screenshot(path='/tmp/c-fil.png')
         g.click('#minis [data-mi=sport]'); ok('sport',A()=='sport' and bar()==['Accueil','Séance*','Plan','Exos','Guide'],bar()); ok('adresse #sport',g.url.endswith('#sport'),g.url); g.screenshot(path='/tmp/c-sport.png')
         g.click('#nav [data-v=sem]'); ok('plan',bar()[2]=='Plan*',bar()); ok('pas de débordement plan',not wide())
