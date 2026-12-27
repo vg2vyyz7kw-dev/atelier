@@ -24,9 +24,9 @@ const voisins = serie ? (await getCollection('defis', (x) => x.data.serie === se
 const suivant = voisins[voisins.findIndex((x) => x.id === defi.id) + 1];
 ---
 
-<Base titre={d.titre} section="dessin">
+<Base titre={d.titre} section="dessin" ecran="mur">
   <div class="vab">
-    <a class="lnk" href={serie ? `${base}dessin/serie/${serie.cle}/` : `${base}dessin/`}>‹ {serie ? serie.nom : 'Dessin'}</a>
+    <a class="lnk" href={serie ? `${base}dessin/serie/${serie.cle}/` : `${base}dessin/`}>‹ {serie ? serie.nom : 'Mur'}</a>
     <span>{envie.nom} · {dureeAffichee(d.duree)}</span>
   </div>
   <article class={`vart defi e-${envie.cle}`}>

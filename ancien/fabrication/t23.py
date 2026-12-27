@@ -7,7 +7,7 @@ shots=[]
 with sync_playwright() as p:
     b=p.chromium.launch(); c=b.new_context(viewport={'width':375,'height':812},timezone_id='Europe/Paris',device_scale_factor=2); c.add_init_script(INIT)
     g=c.new_page(); E=[]; g.on('pageerror',lambda e:E.append(str(e))); g.route('**/fonts.g*',lambda r:r.abort())
-    g.clock.install(time='2026-12-27T10:00:00+01:00'); g.goto('http://localhost:8767/'); g.clock.run_for(900)
+    g.clock.install(time='2026-12-27T10:00:00+01:00'); g.goto('http://localhost:8767/#sport'); g.clock.run_for(900)
     def shot(n,full=False):
         f='/tmp/s23-%s.png'%n; g.screenshot(path=f,full_page=False); shots.append(f)
     shot('jour'); g.evaluate("scrollTo(0,520)"); g.clock.run_for(100); shot('jour2')

@@ -1,9 +1,9 @@
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch(); c=b.new_context(viewport={'width':375,'height':812},timezone_id='Europe/Paris'); g=c.new_page(); E=[]; g.on('pageerror',lambda e:E.append(str(e))); g.route('**/fonts.g*',lambda r:r.abort()); g.route('**/upload.wikimedia.org/**',lambda r:r.abort())
-    g.clock.install(time='2026-12-27T10:40:00+01:00'); g.goto('http://localhost:8767/'); g.clock.run_for(1200)
+    g.clock.install(time='2026-12-27T10:40:00+01:00'); g.goto('http://localhost:8767/#sport'); g.clock.run_for(1200)
     print('onglets :',g.inner_text('#nav').replace('\n',' | '),'| largeur',g.evaluate("document.documentElement.scrollWidth"),'| libellés coupés :',g.evaluate("[].filter.call(document.querySelectorAll('#nav button span'),e=>e.scrollWidth>e.parentNode.clientWidth).length"))
-    g.click('nav [data-v=veille]'); g.clock.run_for(200); print('sous-onglets :',g.inner_text('.vsb').replace('\n',' | '))
+    g.click('#minis [data-v=veille]'); g.clock.run_for(200); print('sous-onglets :',g.inner_text('#nav').replace('\n',' | '))
     g.click('[data-vs=arch]'); g.clock.run_for(600); g.wait_for_selector('.bt'); print('étagères :',g.evaluate("[].map.call(document.querySelectorAll('.bt'),e=>e.querySelector('b').textContent+' ('+e.querySelector('span').textContent+')').join(' | ')"))
     print(g.inner_text('.vst'))
     g.click('.bt[data-bth=nature]'); g.clock.run_for(200); print('étagère nature :',g.inner_text('#blist').replace('\n',' | ')[:160])
@@ -14,10 +14,4 @@ with sync_playwright() as p:
     g.click('.vab .lnk'); g.clock.run_for(200); g.fill('#bq',''); g.clock.run_for(200); g.click('.bt[data-bth=energie]'); g.clock.run_for(200); g.click('.brw'); g.clock.run_for(300)
     print('grand format : image',g.locator('.vim img').count(),'(masquée après erreur :',g.evaluate("(document.querySelector('.vim')||{style:{}}).style.display"),') | courbe',g.locator('.vz .zl').count(),'| schémas',g.locator('.vz').count(),'| crédit :',g.evaluate("(document.querySelector('.vim a')||{}).href"))
     print('ordre : schéma 1 après « Les chiffres » :',g.evaluate("(()=>{const h=[].filter.call(document.querySelectorAll('.vart .vt h4'),e=>e.textContent==='Les chiffres')[0];return h&&h.nextElementSibling.className})()"))
-    g.click('nav [data-v=dessin]'); g.clock.run_for(200); print('dessin :',g.inner_text('.dcd h3'),'|',g.inner_text('.dk').replace('\n',' '),'| fiches',g.locator('.dtf').count(),'| largeur',g.evaluate("document.documentElement.scrollWidth"))
-    t0=g.inner_text('.dcd h3'); g.click('[data-dc=por]'); g.clock.run_for(150); g.click('[data-dt=\"10\"]'); g.clock.run_for(150); print('portrait 10 min :',g.inner_text('.dcd h3'),'|',g.inner_text('.dk').replace('\n',' '))
-    g.click('[data-ddn]'); g.clock.run_for(150); print('fait :',g.inner_text('[data-ddn]'),'| même défi affiché :',g.inner_text('.dcd h3')); g.click('[data-dnx]'); g.clock.run_for(150); print('autre défi :',g.inner_text('.dcd h3'))
-    g.click('[data-dte]'); g.clock.run_for(200); print('fiche ouverte :',g.evaluate("[].filter.call(document.querySelectorAll('.dtf'),e=>e.open).map(e=>e.querySelector('b').textContent).join(',')"),'| lien :',g.evaluate("document.querySelector('.dtf[open] a').href")[:80])
-    g.click('[data-dc=cro]'); g.clock.run_for(100); g.click('[data-dt=\"0\"]'); g.clock.run_for(100)
-    g.reload(); g.clock.run_for(1200); g.click('nav [data-v=dessin]'); g.clock.run_for(200); print('après rechargement :',g.inner_text('.vst'),'| envie gardée :',g.evaluate("document.querySelector('[data-dc][aria-pressed=true]').textContent"))
     print(E)

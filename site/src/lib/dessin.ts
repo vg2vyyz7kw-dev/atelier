@@ -61,3 +61,28 @@ export function lisFaits(brut: string | null): Faits {
     return {};
   }
 }
+
+/** Ce qu'il faut savoir d'un défi pour le placer sur le mur. */
+export interface DefiDuMur {
+  id: string;
+  data: { ajoute: Date; image?: unknown };
+}
+
+/**
+ * Ordre du mur : les plus récents d'abord, et les cartes sans photo réparties
+ * (une toutes les trois photos) pour que le mur reste avant tout un mur d'images.
+ */
+export function ordreDuMur<T extends DefiDuMur>(defis: readonly T[]): T[] {
+  const tri = [...defis].sort((a, b) => b.data.ajoute.getTime() - a.data.ajoute.getTime() || a.id.localeCompare(b.id));
+  const photos = tri.filter((d) => d.data.image);
+  const cartes = tri.filter((d) => !d.data.image);
+  const mur: T[] = [];
+  photos.forEach((p, rang) => {
+    mur.push(p);
+    if (rang % 3 === 2) {
+      const carte = cartes.shift();
+      if (carte) mur.push(carte);
+    }
+  });
+  return mur.concat(cartes);
+}

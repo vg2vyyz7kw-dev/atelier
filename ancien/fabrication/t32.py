@@ -1,8 +1,8 @@
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch(); c=b.new_context(viewport={'width':375,'height':812},timezone_id='Europe/Paris'); g=c.new_page(); E=[]; g.on('pageerror',lambda e:E.append(str(e))); g.route('**/fonts.g*',lambda r:r.abort())
-    g.clock.install(time='2026-12-27T10:40:00+01:00'); g.goto('http://localhost:8767/'); g.clock.run_for(1200)
-    g.click('nav [data-v=veille]'); g.clock.run_for(200)
+    g.clock.install(time='2026-12-27T10:40:00+01:00'); g.goto('http://localhost:8767/#sport'); g.clock.run_for(1200)
+    g.click('#minis [data-v=veille]'); g.clock.run_for(200)
     print('pastilles :',g.inner_text('.vrf').replace('\n',' '))
     print('rubriques à la une :',g.evaluate("[].map.call(document.querySelectorAll('.vrh b'),e=>e.textContent).join(' | ')"))
     g.click('[data-vru=fond]'); g.clock.run_for(200); g.click('.va1'); g.clock.run_for(200)
@@ -20,8 +20,8 @@ with sync_playwright() as p:
     g.clock.install(time='2027-01-16T10:40:00+01:00') if False else None
     print(E)
     c2=b.new_context(viewport={'width':375,'height':812},timezone_id='Europe/Paris'); g2=c2.new_page(); E2=[]; g2.on('pageerror',lambda e:E2.append(str(e))); g2.route('**/fonts.g*',lambda r:r.abort())
-    g2.clock.install(time='2026-12-27T10:40:00+01:00'); g2.goto('http://localhost:8767/'); g2.clock.run_for(1200)
-    g2.click('nav [data-v=veille]'); g2.clock.run_for(150); g2.click('[data-vru=fond]'); g2.clock.run_for(150); g2.click('.va1'); g2.clock.run_for(150); g2.click('[data-vkp]'); g2.clock.run_for(150)
+    g2.clock.install(time='2026-12-27T10:40:00+01:00'); g2.goto('http://localhost:8767/#sport'); g2.clock.run_for(1200)
+    g2.click('#minis [data-v=veille]'); g2.clock.run_for(150); g2.click('[data-vru=fond]'); g2.clock.run_for(150); g2.click('.va1'); g2.clock.run_for(150); g2.click('[data-vkp]'); g2.clock.run_for(150)
     g2.clock.set_system_time('2027-01-16T10:40:00+01:00') if hasattr(g2.clock,'set_system_time') else None
     g2.reload(); g2.clock.run_for(1500)
     r=g2.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('cap-oleron-veille')||'{}'),d=s['2026-12-27'];return d?{n:d.items.length,max:Math.max.apply(0,d.items.map(x=>x.x.length)),cats:d.items.map(x=>x.c).filter((c,i,a)=>a.indexOf(c)===i).join(',')}:null})()")

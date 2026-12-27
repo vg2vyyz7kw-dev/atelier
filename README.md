@@ -20,7 +20,7 @@ python3 -m pytest -q pipeline/tests
 - `site/` : le site (Astro, TypeScript, Preact).
 - `contenu/veille/AAAA/MM/` : une note Markdown par article.
 - `pipeline/` : scripts Python autour du contenu.
-- `ancien/` : archive de l'ancienne appli.
+- `ancien/fabrication/` : fabrication de l'appli d'origine (accueil, Sport, Veille, Offres), servie à la racine depuis `site/public/index.html`.
 - `AGENTS.md` : consignes pour les agents qui travaillent ici.
 - `JOURNAL.md` : ce qui change et pourquoi.
 

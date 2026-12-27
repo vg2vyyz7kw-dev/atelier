@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch(); c=b.new_context(viewport={'width':375,'height':812},timezone_id='Europe/Paris'); g=c.new_page(); E=[]; g.on('pageerror',lambda e:E.append(str(e))); g.route('**/fonts.g*',lambda r:r.abort())
-    g.goto('http://localhost:8767/'); g.wait_for_timeout(800); g.click('nav [data-v=exos]')
+    g.goto('http://localhost:8767/#sport'); g.wait_for_timeout(800); g.click('nav [data-v=exos]')
     print('cartes :',g.locator('.sqc').count(),'| en-tête hauteur :',g.evaluate("document.querySelector('header').offsetHeight"))
     g.click('[data-xm=ex]'); fam=g.evaluate("[].map.call(document.querySelectorAll('[data-xg]'),e=>e.innerText.replace(/\\n/g,' '))"); print('familles :',fam)
     tot=0;nv=0

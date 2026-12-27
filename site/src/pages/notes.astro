@@ -13,7 +13,7 @@ const minutes = edition.reduce((total, n) => total + minutesDeLecture(n.body ?? 
 const base = import.meta.env.BASE_URL;
 ---
 
-<Base titre="Veille" section="veille">
+<Base titre="Notes de veille" section="veille" ecran="veille">
   {
     edition[0] ? (
       <div class="go">

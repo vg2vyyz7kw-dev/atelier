@@ -22,9 +22,9 @@ const parcours = (await getCollection('lecons')).filter((l) => l.data.rang !== u
 const suivante = d.rang !== undefined ? parcours.find((l) => (l.data.rang ?? 0) > (d.rang ?? 0)) : undefined;
 ---
 
-<Base titre={d.titre} section="dessin">
+<Base titre={d.titre} section="dessin" ecran="parcours">
   <div class="vab">
-    <a class="lnk" href={`${base}dessin/`}>‹ Dessin</a>
+    <a class="lnk" href={`${base}dessin/parcours/`}>‹ Parcours</a>
     <span>{d.rang !== undefined ? `Séance ${d.rang} sur ${parcours.length}` : 'Leçon'}</span>
   </div>
   <article class="vart defi">

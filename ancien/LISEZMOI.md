@@ -1,20 +1,23 @@
-# Ancienne appli (archive)
+# Appli d'origine : accueil, Sport, Veille, Offres
 
-Ce dossier garde le code qui fabrique l'appli d'origine, celle servie à l'adresse `/training/`.
-Il n'est plus modifié : il sert de référence pendant la réécriture, écran par écran.
+Ce dossier fabrique l'appli d'origine, un seul fichier HTML servi à la racine du site (`/atelier/`).
+Elle rend l'accueil (le fil du jour) et trois des quatre mini-applis ; Dessin est rendu par les pages Astro de `site/`.
+Les deux partagent la même coque : `site/src/lib/coque.json` et `site/src/styles/coque.css`.
 
-## Comment elle est fabriquée
-
-L'appli est un seul fichier HTML, construit par une suite de retouches appliquées dans l'ordre :
+## Fabrication
 
 ```
 cd ancien/fabrication
-python3 b9.py        # applique p10.py … p34.py, puis assemble ../../cap/index.html avec esbuild
+python3 mk_coque.py   # seulement si coque.json ou la coque ont changé : réécrit site/src/styles/coque.css
+python3 b9.py         # applique p10.py … p36.py, puis assemble ../../cap/index.html avec esbuild
+cp ../../cap/index.html ../../cap/version.txt ../../site/public/
 ```
 
 - `shell7.html`, `plan7.js`, `draw7.js` : la base.
-- `p10.py` à `p34.py` : les retouches successives (veille, lecteur de séance, thème, offres, bibliothèque, dessin).
-- `player23.js`, `theme23.css`, `plate27.js`, `add14.js`, `dessin34.js` : morceaux insérés par les retouches.
-- `t*.py`, `sw9.py`, `monkey.py`, `audit26.py`, `shots5.py` : essais automatiques dans un navigateur piloté.
+- `p10.py` à `p36.py` : les retouches successives. `p36.py` pose la coque : mini-applis en pastilles,
+  barre du bas par mini-appli, accueil « fil du jour », lecture de la veille dans `/training/veille/`.
+- `t*.py`, `sw9.py`, `monkey.py` : essais dans un navigateur piloté. `t36.py` couvre la navigation,
+  `t37.py` le site entier (liens croisés avec Dessin, mesures identiques de la coque).
 
 La construction suppose `npx esbuild` et un dossier `../../cap/` pour le résultat.
+Les données de veille (`veille/*.json`) restent écrites chaque matin dans le dépôt `training`.

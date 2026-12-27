@@ -1,52 +1,19 @@
 ---
-// Dessin : la prochaine séance du parcours, les séries, puis un mur d'images à la façon d'un tableau d'épingles.
+// Dessin, premier écran : le mur d'images. Des photos libres à dessiner, à la façon d'un tableau d'épingles.
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Epingle from '../../components/Epingle.astro';
-import ImageLibre from '../../components/ImageLibre.astro';
-import Parcours from '../../components/Parcours.tsx';
-import { ENVIES_DESSIN, SERIES_DESSIN, dureeAffichee } from '../../lib/dessin';
+import { ENVIES_DESSIN, ordreDuMur } from '../../lib/dessin';
 
-const base = import.meta.env.BASE_URL;
-const defis = (await getCollection('defis')).sort((a, b) => b.data.ajoute.getTime() - a.data.ajoute.getTime() || a.id.localeCompare(b.id));
-const lecons = (await getCollection('lecons')).filter((l) => l.data.rang !== undefined).sort((a, b) => (a.data.rang ?? 0) - (b.data.rang ?? 0));
-
-const etapes = lecons.map((l) => ({
-  id: l.id,
-  titre: l.data.titre,
-  accroche: l.data.accroche,
-  duree: dureeAffichee(l.data.duree),
-  materiel: l.data.materiel,
-  url: `${base}dessin/lecon/${l.id}/`,
-}));
-
-const series = SERIES_DESSIN.map((s) => {
-  const pins = defis.filter((d) => d.data.serie === s.cle).sort((a, b) => (a.data.rang ?? 99) - (b.data.rang ?? 99));
-  return { ...s, nombre: pins.length, couverture: pins.find((p) => p.data.image)?.data.image };
-}).filter((s) => s.nombre > 0);
+const defis = ordreDuMur(await getCollection('defis'));
+const envies = ENVIES_DESSIN.filter((e) => defis.some((d) => d.data.envie === e.cle));
 ---
 
-<Base titre="Dessin" section="dessin">
-  <h2>Dessin</h2>
-  <Parcours client:load etapes={etapes} />
-
-  <h3 class="vh"><span>Tes séries</span></h3>
-  <div class="tableaux">
-    {
-      series.map((s) => (
-        <a class="tableau" href={`${base}dessin/serie/${s.cle}/`} style={`--teinte:${s.couleur}`}>
-          {s.couverture ? <ImageLibre {...s.couverture} largeur={500} nue /> : <span class="sans-photo" />}
-          <b>{s.nom}</b>
-          <span class="meta">{s.nombre} dessin{s.nombre > 1 ? 's' : ''}</span>
-        </a>
-      ))
-    }
-  </div>
-
-  <h3 class="vh"><span>Une idée pour aujourd’hui</span><span>{defis.length} idées</span></h3>
+<Base titre="Dessin" section="dessin" ecran="mur">
+  <h2 class="hors-vue">Dessin : le mur d’images</h2>
   <div class="puces" id="envies">
     <button type="button" data-envie="" aria-pressed="true">Tout</button>
-    {ENVIES_DESSIN.map((e) => <button type="button" data-envie={e.cle} aria-pressed="false">{e.nom}</button>)}
+    {envies.map((e) => <button type="button" data-envie={e.cle} aria-pressed="false">{e.nom}</button>)}
   </div>
   <div class="mur" id="mur">
     {defis.map((d) => <Epingle id={d.id} titre={d.data.titre} envie={d.data.envie} duree={d.data.duree} accroche={d.data.accroche} image={d.data.image} />)}

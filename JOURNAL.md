@@ -3,6 +3,38 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 27 décembre 2026, soir : une appli, quatre mini-applis, un fil du jour
+
+**Ce qui change**
+
+- Une seule adresse, `/atelier/`. L'ancienne (`/training/`) y renvoie.
+- L'accueil devient le fil du jour : l'édition à lire, la séance à faire, une idée de dessin, les offres.
+- Quatre mini-applis en pastilles sous le titre : Sport, Veille, Dessin, Offres. La barre du bas change avec
+  la mini-appli (Sport : Séance, Plan, Exos, Guide ; Veille : Édition, Biblio, Quiz, Gardés ; Dessin : Mur,
+  Parcours, Séries ; Offres : À voir, Retenues, Postulé, Entretien), avec « Accueil » toujours à gauche.
+- Dessin est découpé en trois écrans au lieu d'une longue page ; le mur d'images vient en premier.
+- Les doublons disparaissent : plus d'onglet Dessin dans l'appli d'origine, plus de sous-onglets en haut de la
+  Veille, plus de tuiles de filtre en haut des Offres, plus de lien vers les notes Astro tant qu'elles ne
+  remplacent pas la Veille.
+
+**Pourquoi**
+
+- Deux adresses, deux barres d'onglets différentes et des écrans en double : on ne savait plus où on était.
+- La structure retenue est la proposition « B » : mini-applis en haut, barre du bas propre à chacune.
+
+**À lire pour comprendre**
+
+- `AGENTS.md`, section « Structure du site » : la règle de navigation.
+- `site/src/lib/coque.json` et `site/src/layouts/Base.astro` : la coque côté Astro.
+- `ancien/fabrication/p36.py` : la même coque dans l'appli d'origine, et le fil du jour.
+- `site/src/pages/dessin/fil.json.ts` : ce que l'accueil lit de Dessin.
+
+**Limites connues**
+
+- Deux moteurs derrière une même coque : passer de Sport à Dessin recharge une page.
+- La Veille lit toujours ses fichiers dans le dépôt `training`.
+- Le mur de dessin n'a encore que quelques photos ; la tâche hebdomadaire en ajoute.
+
 ## 27 décembre 2026 : onglet Dessin, façon mur d'images
 
 **Ce qui change**

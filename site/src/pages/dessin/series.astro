@@ -1,0 +1,45 @@
+---
+// Dessin, troisième écran : les séries. Des suites de dessins sur un même sujet, pour remplir un carnet.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ImageLibre from '../../components/ImageLibre.astro';
+import { SERIES_DESSIN } from '../../lib/dessin';
+
+const base = import.meta.env.BASE_URL;
+const defis = await getCollection('defis');
+const series = SERIES_DESSIN.map((s) => {
+  const pins = defis.filter((d) => d.data.serie === s.cle).sort((a, b) => (a.data.rang ?? 99) - (b.data.rang ?? 99));
+  return { ...s, ids: pins.map((p) => `defi/${p.id}`), couverture: pins.find((p) => p.data.image)?.data.image };
+}).filter((s) => s.ids.length > 0);
+---
+
+<Base titre="Séries de dessin" section="dessin" ecran="series">
+  <h2 class="hors-vue">Dessin : les séries</h2>
+  <div class="series" id="series">
+    {
+      series.map((s) => (
+        <a class="serie" href={`${base}dessin/serie/${s.cle}/`} style={`--teinte:${s.couleur}`} data-ids={s.ids.join('|')}>
+          {s.couverture ? <ImageLibre {...s.couverture} largeur={800} nue /> : <span class="sans-photo" />}
+          <b>{s.nom}</b>
+          <span class="serie-resume">{s.resume}</span>
+          <span class="meta"><span class="serie-faits" /> {s.ids.length} dessin{s.ids.length > 1 ? 's' : ''}</span>
+        </a>
+      ))
+    }
+  </div>
+</Base>
+
+<script is:inline>
+  (function () {
+    // Avancement de chaque série : « 2 sur 7 ».
+    try {
+      var faits = JSON.parse(localStorage.getItem('atelier-dessin') || '{}') || {};
+      var s = document.querySelectorAll('#series .serie');
+      for (var n = 0; n < s.length; n++) {
+        var ids = (s[n].getAttribute('data-ids') || '').split('|'), k = 0;
+        for (var i = 0; i < ids.length; i++) if (faits[ids[i]]) k++;
+        if (k) s[n].querySelector('.serie-faits').textContent = k + ' fait' + (k > 1 ? 's' : '') + ' sur';
+      }
+    } catch (err) {}
+  })();
+</script>

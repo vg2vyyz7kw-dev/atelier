@@ -7,8 +7,8 @@ DB=json.dumps({"veille/2026-12-25":{"date":"2026-12-25","items":[dict(c="actu",t
 with sync_playwright() as p:
     b=p.chromium.launch(); c=b.new_context(viewport={'width':375,'height':812},timezone_id='Europe/Paris'); c.add_init_script("sessionStorage.setItem('__db',%r);"%DB+MOCK)
     g=c.new_page(); E=[]; g.on('pageerror',lambda e:E.append(str(e))); g.route('**/fonts.g*',lambda r:r.abort())
-    g.clock.set_fixed_time('2026-12-25T12:30:00+01:00'); g.goto('file:///home/claude/cap/index.html'); g.wait_for_timeout(400)
-    g.click('nav [data-v=veille]'); g.wait_for_timeout(200)
+    g.clock.set_fixed_time('2026-12-25T12:30:00+01:00'); g.goto('file:///home/claude/cap/index.html#sport'); g.wait_for_timeout(400)
+    g.click('#minis [data-v=veille]'); g.wait_for_timeout(200)
     print(g.evaluate("()=>({img:document.querySelectorAll('#main img').length,x:window.__x||0,fig:[...document.querySelectorAll('.vz')].map(f=>f.firstElementChild.nextElementSibling?f.lastElementChild.className:f.firstElementChild.className),liens:document.querySelectorAll('#main a').length,large:document.documentElement.scrollWidth,nan:/NaN|undefined|Infinity/.test(document.querySelector('#main').innerText)})"))
     for s in ['kp','arch','quiz','ed']:
         g.click('[data-vs=%s]'%s); g.wait_for_timeout(80)

@@ -1,6 +1,6 @@
 # Atelier : consignes pour les agents
 
-Site personnel : veille quotidienne, plan d'entraînement, défis de dessin. Ce fichier dit comment
+Site personnel : une appli, quatre mini-applis (Sport, Veille, Dessin, Offres) et un accueil, le fil du jour. Ce fichier dit comment
 travailler dans ce dépôt. Il est court exprès : le détail est dans le code et dans `JOURNAL.md`.
 
 ## Carte du dépôt
@@ -11,7 +11,22 @@ travailler dans ce dépôt. Il est court exprès : le détail est dans le code e
 | `contenu/veille/` | Les notes de veille, un fichier Markdown par article |
 | `contenu/dessin/` | Les défis et les leçons de dessin (règles dans `contenu/dessin/LISEZMOI.md`) |
 | `pipeline/` | Scripts Python qui produisent et contrôlent le contenu |
-| `ancien/` | Archive de l'ancienne appli. Ne pas modifier |
+| `ancien/fabrication/` | Fabrication de l'appli d'origine : accueil, Sport, Veille, Offres (un seul fichier HTML) |
+| `site/public/index.html` | Le résultat de cette fabrication, servi à la racine du site. Ne pas éditer à la main |
+
+## Structure du site (à respecter)
+
+- **Une seule adresse** : `/atelier/`. L'accueil est le fil du jour (à lire, à faire, vingt minutes de dessin, offres).
+- **Quatre mini-applis**, toujours dans cet ordre, en pastilles sous le titre : Sport, Veille, Dessin, Offres.
+- **La barre du bas appartient à la mini-appli ouverte** : « Accueil » à gauche, puis ses écrans (quatre au plus).
+  Pas de sous-onglets en haut de page. Pas de barre du bas sur l'accueil.
+- **Deux moteurs, une coque** : Sport, Veille et Offres sont rendus par l'appli d'origine (`site/public/index.html`) ;
+  Dessin par les pages Astro. La coque est commune : `site/src/lib/coque.json` (noms, icônes) et
+  `site/src/styles/coque.css` (produite par `ancien/fabrication/mk_coque.py`). `ancien/fabrication/t37.py`
+  vérifie que l'en-tête et les barres ont les mêmes mesures des deux côtés.
+- Les pages Astro `notes/`, `veille/…` et `bibliotheque/` préparent la reprise de Veille : elles sont construites
+  mais aucun lien n'y mène tant que la Veille d'origine n'est pas remplacée. Ne pas les lier ailleurs.
+- Avant d'ajouter un écran : dire dans quelle mini-appli il va et quel écran il remplace si la barre est pleine.
 
 ## Commandes
 
@@ -49,6 +64,8 @@ Dans `site/` :
 ## Ce qu'il ne faut pas faire
 
 - Ajouter une dépendance sans le noter dans le journal avec sa raison.
-- Écrire dans `ancien/`.
+- Éditer `site/public/index.html` à la main : il se refabrique (`cd ancien/fabrication && python3 b9.py`, puis copier
+  `cap/index.html` et `cap/version.txt` dans `site/public/`), essais `t36.py` et `t37.py` à l'appui.
+- Ajouter un lien de navigation hors de la coque, ou une cinquième mini-appli sans décision du propriétaire.
 - Publier quoi que ce soit ailleurs que par la tâche « Publication » décrite dans `README.md`.
 - Écrire à la main sur la branche `gh-pages` : elle est remplacée à chaque publication.

@@ -1,16 +1,36 @@
 ---
-// Gabarit commun : en-tête, contenu, barre d'onglets. L'habillage est celui de l'appli d'origine.
+// Gabarit commun : en-tête, mini-applis, contenu, barre du bas de la mini-appli.
+// La coque (styles/coque.css, lib/coque.json) est partagée avec l'appli d'origine servie à la racine.
 import '../styles/base.css';
+import '../styles/coque.css';
+import coque from '../lib/coque.json';
 
 interface Props {
   titre: string;
-  /** Section du site : choisit le fond de page et l'onglet allumé. */
+  /** Section du site : choisit le fond de page et la mini-appli allumée. */
   section: 'veille' | 'bibliotheque' | 'dessin' | 'essai';
+  /** Écran allumé dans la barre du bas. */
+  ecran?: string;
 }
-const { titre, section } = Astro.props;
+const { titre, section, ecran } = Astro.props;
 const base = import.meta.env.BASE_URL;
-// L'appli d'origine reste à cette adresse tant que ses écrans ne sont pas tous repris ici.
-const ancienne = '/training/';
+const icones: Record<string, string> = coque.icones;
+const ic = (cle: string): string => icones[cle] ?? '';
+const mini = section === 'dessin' ? 'dessin' : section === 'essai' ? '' : 'veille';
+// Sport, Veille et Offres vivent dans l'appli d'origine, à la racine du site.
+const liens: Record<string, string> = { sport: `${base}#sport`, veille: `${base}#veille`, dessin: `${base}dessin/`, offres: `${base}#offres` };
+const barre =
+  section === 'dessin'
+    ? [
+        { cle: 'mur', nom: 'Mur', href: `${base}dessin/` },
+        { cle: 'parcours', nom: 'Parcours', href: `${base}dessin/parcours/` },
+        { cle: 'series', nom: 'Séries', href: `${base}dessin/series/` },
+      ]
+    : [
+        { cle: 'veille', nom: 'Notes', href: `${base}notes/` },
+        { cle: 'biblio', nom: 'Biblio', href: `${base}bibliotheque/` },
+      ];
+const allume = ecran ?? (section === 'bibliotheque' ? 'biblio' : section === 'veille' ? 'veille' : '');
 ---
 
 <!doctype html>
@@ -36,34 +56,40 @@ const ancienne = '/training/';
   <body>
     <header>
       <div class="top">
-        <h1><a href={ancienne}>Cap sur Oléron</a></h1>
+        <h1><a href={base} aria-label="Cap sur Oléron : retour à l’accueil">Cap sur Oléron</a></h1>
         <button id="thb" type="button" aria-label="Passer en mode clair ou sombre">
           <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
           <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></svg>
         </button>
         <p id="left" aria-label="Jours avant la course"></p>
       </div>
+      <div class="minis" id="minis">
+        {
+          coque.minis.map((m) => (
+            <a class={`mi-${m.cle}`} href={liens[m.cle]} aria-current={m.cle === mini ? 'page' : undefined}>
+              <span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic(m.cle)} /></span>
+              {m.nom}
+            </a>
+          ))
+        }
+      </div>
     </header>
     <main>
       <slot />
     </main>
-    <nav class="onglets" aria-label="Sections">
-      <a href={ancienne}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></svg>
-        <span>Carnet</span>
+    <nav class="onglets" aria-label="Écrans de la mini-appli">
+      <a class="maison" href={base} aria-label="Retour à l’accueil">
+        <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic('jour')} />
+        <span>Accueil</span>
       </a>
-      <a href={base} aria-current={section === 'veille' ? 'page' : undefined}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.5-4.5-2-8-2v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V5c-3.5 0-6 .5-8 2zM12 7v13"></path></svg>
-        <span>Veille</span>
-      </a>
-      <a href={`${base}bibliotheque/`} aria-current={section === 'bibliotheque' ? 'page' : undefined}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V6h3v14M11 20V4h3v16M15.5 20l-1-13 3-.4 1.500 13.400"></path></svg>
-        <span>Bibliothèque</span>
-      </a>
-      <a href={`${base}dessin/`} aria-current={section === 'dessin' ? 'page' : undefined}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5zM14 7l3 3M4.5 19.5h15"></path></svg>
-        <span>Dessin</span>
-      </a>
+      {
+        barre.map((b) => (
+          <a href={b.href} aria-current={b.cle === allume ? 'page' : undefined}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic(b.cle)} />
+            <span>{b.nom}</span>
+          </a>
+        ))
+      }
     </nav>
     <script is:inline>
       (function () {
