@@ -17,7 +17,7 @@ travailler dans ce dépôt. Il est court exprès : le détail est dans le code e
 ## Structure du site (à respecter)
 
 - **Une seule adresse** : `/atelier/`. L'accueil est le fil du jour (à lire, à faire, vingt minutes de dessin, offres).
-- **Quatre mini-applis**, toujours dans cet ordre, en pastilles sous le titre : Sport, Veille, Dessin, Offres.
+- **Quatre mini-applis**, toujours dans cet ordre, en pastilles sous le titre : Sport, Apprendre (clé technique « veille »), Dessin, Offres.
 - **La barre du bas appartient à la mini-appli ouverte** : « Accueil » à gauche, puis ses écrans (quatre au plus).
   Pas de sous-onglets en haut de page. Pas de barre du bas sur l'accueil.
 - **Deux moteurs, une coque** : Sport, Veille et Offres sont rendus par l'appli d'origine (`site/public/index.html`) ;

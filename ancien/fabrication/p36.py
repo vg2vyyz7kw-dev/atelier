@@ -10,7 +10,7 @@ assert all(k in NV0 for k in ('jour','sem','exos','guide')),NV0.keys()
 h,n_=re.subn(r'<div id="nav">.*?</div></nav>','<div id="nav"></div></nav>',h,count=1,flags=re.S); assert n_==1
 h=RA(h,'<h1>Cap sur Oléron</h1>','<h1><button data-v="fil" aria-label="Cap sur Oléron : retour à l’accueil">Cap sur Oléron</button></h1>')
 _mi=lambda k,n,at,tag='button':'<%s class="mi-%s" data-mi="%s" %s><span class="mp">%s</span>%s</%s>'%(tag,k,k,at,_sv(QI[k]),n,tag)
-MINIS='<div class="minis" id="minis">'+_mi('sport','Sport','data-v="jour"')+_mi('veille','Veille','data-v="veille"')+_mi('dessin','Dessin','href="dessin/"','a')+_mi('offres','Offres','data-v="job"')+'</div>'
+MINIS='<div class="minis" id="minis">'+_mi('sport','Sport','data-v="jour"')+_mi('veille',[m['nom'] for m in CQ['minis'] if m['cle']=='veille'][0],'data-v="veille"')+_mi('dessin','Dessin','href="dessin/"','a')+_mi('offres','Offres','data-v="job"')+'</div>'
 h=RA(h,'<p id="left"></p></div>','<p id="left"></p></div>'+MINIS)
 # 2. adresse des données : servie depuis /atelier/, l'appli lit la veille écrite dans /training/
 h=RA(h,"const web=()=>{","const VB=/\\/atelier\\//.test(location.pathname)?'/training/':'';\nlet DFJ=null;\nconst web=()=>{")
