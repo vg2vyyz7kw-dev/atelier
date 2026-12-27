@@ -487,12 +487,14 @@ html[data-app=fil] main>.fdt{margin-top:2px}
 .lcv{float:left;width:68px;height:100px;margin:0 14px 6px 0;object-fit:cover;border-radius:6px;box-shadow:var(--sh1);background:var(--soft)}.lim .lis{clear:both}
 .llb{display:block;margin:12px 2px 0;font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.llb+.lav{margin-top:6px}.lno{min-height:78px;resize:vertical;line-height:1.4}
 details.prl{display:block;padding:0}details.prl>summary{display:flex;align-items:center;padding:10px 0;list-style:none;cursor:pointer}details.prl>summary::-webkit-details-marker{display:none}details.prl[open]{opacity:1}.prd{margin:0 0 12px 42px;font-size:15.5px;line-height:1.45;color:var(--mut)}
+
+.limp{margin:12px 0 0;padding:11px 14px;border-radius:12px;background:#e3eedf;color:#24462c;font:600 14.5px/1.35 var(--sans)}html[data-th=dark] .limp{background:#22402c;color:#d4ecd8}
 </style>
 <header><div class="top"><h1><button data-v="fil" aria-label="Cap sur Oléron : retour à l’accueil">Cap sur Oléron</button></h1><button id="thb" aria-label="Passer en mode clair ou sombre"><svg class="su" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.500z"/></svg><svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg></button><p id="left"></p></div><div class="minis" id="minis"><button class="mi-sport" data-mi="sport" data-v="jour"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg></span>Sport</button><button class="mi-veille" data-mi="veille" data-v="veille"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.5-4.5-2-8-2v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V5c-3.5 0-6 .5-8 2zM12 7v13"/></svg></span>Apprendre</button><a class="mi-dessin" data-mi="dessin" href="dessin/"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5zM14 7l3 3M4.5 19.5h15"/></svg></span>Dessin</a><button class="mi-offres" data-mi="offres" data-v="job"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5.5h6V8M4 13h16"/></svg></span>Offres</button></div><svg id="ridge" aria-hidden="true"></svg></header>
 <nav><div id="nav"></div></nav>
 <main id="main"><p>Chargement du plan. Si rien ne s’affiche, ouvre cette page dans Safari avec son lien, pas depuis un fichier téléchargé.</p></main>
 <div id="pl" style="display:none" role="region" aria-label="Lecteur de séance"></div>
-<footer><p class="thl">Apparence</p><div class="seg ths"><button data-th="auto">Auto</button><button data-th="light">Clair</button><button data-th="dark">Sombre</button></div><button id="anim"></button> <button id="bil">Copier mon bilan</button> <button id="rst">Restaurer un bilan</button><p id="syn2"></p><p id="ver">Version du 27 décembre, 20 h 04</p></footer>
+<footer><p class="thl">Apparence</p><div class="seg ths"><button data-th="auto">Auto</button><button data-th="light">Clair</button><button data-th="dark">Sombre</button></div><button id="anim"></button> <button id="bil">Copier mon bilan</button> <button id="rst">Restaurer un bilan</button><p id="syn2"></p><p id="ver">Version du 27 décembre, 20 h 09</p></footer>
 <script>
 {
   const D0 = [2026, 11, 21], day = (i) => new Date(D0[0], D0[1], D0[2] + i, 12), N = 105, RACE = 103;
@@ -2883,6 +2885,43 @@ details.prl{display:block;padding:0}details.prl>summary{display:flex;align-items
   }).join(""), "</div>") : "";
   const vNo = (k, x) => x.c === "offres" ? "" : '<div class="vnob"><label for="vno"><b>Ma note</b><span>Ce que j’en retiens, avec mes mots</span></label><textarea id="vno" data-vno="'.concat(k, "|").concat(x.i, '" rows="4" maxlength="1200" placeholder="Trois lignes suffisent. Elle se garde toute seule.">').concat(esc(ST.es.no[k + "|" + x.i] || ""), "</textarea></div>");
   const liCard = (z) => '<div class="lic ls-'.concat(z.s).concat(z.im ? " lim" : "", '">').concat(z.im ? '<img class="lcv" src="'.concat(esc(z.im), '" alt="" loading="lazy" onerror="this.remove()">') : "", '<p class="lik"><span>').concat(LKN[z.k], "</span>").concat(z.s === "f" ? "<i>✓ fini</i>" : z.s === "c" ? "<i>en cours</i>" : "", "</p><h3>").concat(esc(z.t), "</h3>").concat(z.a || z.y ? '<p class="m">'.concat(esc(z.a)).concat(z.a && z.y ? " · " : "").concat(z.y || "", "</p>") : "").concat(z.w ? '<p class="liw">'.concat(esc(z.w), "</p>") : "", '<div class="seg lis">').concat(["e", "c", "f"].map((s) => '<button data-lst="'.concat(z.i, '" data-ls="').concat(s, '" aria-pressed="').concat(z.s === s, '">').concat(LST[s], "</button>")).join(""), '</div><label class="llb">Recommandé par</label><input class="lav" data-lre="').concat(z.i, '" maxlength="80" placeholder="Recommandé par…" value="').concat(esc(z.r), '"><label class="llb">Tes notes</label><textarea class="lav lno" data-lav="').concat(z.i, '" rows="3" maxlength="1500" placeholder="Tes notes : ce que tu en penses, une citation, où tu l’as vu…">').concat(esc(z.n), '</textarea><div class="lif">').concat(lArt(z.o) ? '<button class="lnk" data-lop="'.concat(z.o, '">D’où ça vient</button>') : z.im ? "<span></span>" : '<button class="lnk" data-lim="'.concat(z.i, '">Chercher une image</button>'), '<button class="lnk" data-ldel="').concat(z.i, '">Retirer</button></div></div>');
+  const liImport = () => {
+    const m = /[#&]import=([A-Za-z0-9_-]+)/.exec(location.hash || "");
+    if (!m) return;
+    let L = [];
+    try {
+      const b = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+      L = JSON.parse(decodeURIComponent(escape(b)));
+    } catch (e) {
+      L = [];
+    }
+    const T2 = fmtD(today), nw = [];
+    if (Array.isArray(L)) liSave((e) => {
+      L.slice(0, 400).forEach((q) => {
+        if (!Array.isArray(q) || LKS.indexOf(q[0]) < 0 || typeof q[1] !== "string" || !q[1].trim()) return;
+        const r = { k: q[0], t: q[1].trim().slice(0, 140) }, id = lId(r);
+        if (e.li.some((z) => z.i === id)) return;
+        nw.push(id);
+        e.li.push({ i: id, k: r.k, t: r.t, a: typeof q[2] === "string" ? q[2] : "", y: 0, w: typeof q[5] === "string" ? q[5] : "", u: "", s: /^[ecf]$/.test(q[3]) ? q[3] : "e", n: "", r: typeof q[6] === "string" ? q[6] : "", o: "", d: DK.test(q[4]) ? q[4] : T2 });
+      });
+    });
+    v = "veille";
+    VS = "kp";
+    VLK = "";
+    try {
+      history.replaceState(null, "", location.pathname + location.search + "#listes");
+    } catch (e) {
+    }
+    LIMP = nw.length;
+    let i = 0;
+    const nx = () => {
+      if (i >= nw.length) return;
+      lImg(nw[i++]);
+      setTimeout(nx, 700);
+    };
+    setTimeout(nx, 800);
+  };
+  let LIMP = -1;
   const lImg = (id) => {
     const z = ST.es.li.filter((y) => y.i === id)[0];
     if (!z || z.im) return;
@@ -2913,7 +2952,7 @@ details.prl{display:block;padding:0}details.prl>summary{display:flex;align-items
   const veLi = () => {
     const L = ST.es.li, F = VLK, kp = ST.es.kp.map((z) => z.split("|")).map((z) => ({ k: z[0], x: vIt(z[0]).filter((x) => x.i === z[1])[0] })).filter((o2) => o2.x).reverse(), N2 = Object.keys(ST.es.no).sort().reverse(), is = (z, k) => k === "film" ? z.k === "film" || z.k === "doc" : z.k === k, n = (k) => L.filter((z) => is(z, k)).length, R = { c: 0, e: 1, f: 2 };
     const S2 = L.filter((z) => !F || is(z, F)).slice().sort((a, b) => R[a.s] - R[b.s] || (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
-    let o = '<h2>Listes</h2><p class="vst">Ce que tu veux lire, voir, écouter, et ce que tu en as pensé.</p><div class="xfr vrf"><div class="xsc">'.concat([["", "Tout"], ["livre", "Livres · " + n("livre")], ["film", "Films · " + n("film")], ["serie", "Séries · " + n("serie")], ["podcast", "Podcasts · " + n("podcast")], ["art", "Articles · " + kp.length], ["note", "Notes · " + N2.length]].map((c) => '<button data-lkf="'.concat(c[0], '" aria-pressed="').concat(F === c[0], '">').concat(c[1], "</button>")).join(""), "</div></div>");
+    let o = '<h2>Listes</h2><p class="vst">Ce que tu veux lire, voir, écouter, et ce que tu en as pensé.</p>'.concat(LIMP >= 0 ? '<p class="limp">'.concat(LIMP ? LIMP + " titre" + (LIMP > 1 ? "s" : "") + " ajouté" + (LIMP > 1 ? "s" : "") + ". Les couvertures arrivent une à une." : "Tous ces titres étaient déjà dans tes listes.", "</p>") : "", '<div class="xfr vrf"><div class="xsc">').concat([["", "Tout"], ["livre", "Livres · " + n("livre")], ["film", "Films · " + n("film")], ["serie", "Séries · " + n("serie")], ["podcast", "Podcasts · " + n("podcast")], ["art", "Articles · " + kp.length], ["note", "Notes · " + N2.length]].map((c) => '<button data-lkf="'.concat(c[0], '" aria-pressed="').concat(F === c[0], '">').concat(c[1], "</button>")).join(""), "</div></div>");
     if (F !== "art" && F !== "note") o += '<details class="lnw" data-dk="LNW"'.concat(OP.LNW ? " open" : "", '><summary>+ Ajouter un titre</summary><div class="lnf"><select id="ln-k" aria-label="Type">').concat(LKS.map((k) => '<option value="'.concat(k, '"').concat((F === "film" ? "film" : F) === k ? " selected" : "", ">").concat(LKN[k], "</option>")).join(""), '</select><input id="ln-t" maxlength="140" placeholder="Titre" aria-label="Titre"><input id="ln-a" maxlength="80" placeholder="Auteur ou réalisateur (facultatif)" aria-label="Auteur ou réalisateur"><input id="ln-r" maxlength="80" placeholder="Recommandé par (facultatif)" aria-label="Recommandé par"><button class="cta" data-lnew="1">Ajouter</button></div></details>') + (S2.length ? S2.map(liCard).join("") : '<p class="m" style="margin-top:14px">Rien pour l’instant. Ajoute un titre, ou touche « + Ajouter à mes listes » à la fin d’un grand format ou d’une leçon.</p>');
     if (!F || F === "art") o += '<h3 class="lih">Articles gardés</h3>' + (kp.length ? kp.map((q) => q.x.c === "offres" ? vJob(q.k, q.x) : vItem(q.k, q.x)).join("") : '<p class="m">Touche « Garder » sous un sujet ou une offre pour le retrouver ici.</p>');
     if (!F || F === "note") o += '<h3 class="lih">Mes notes</h3>' + (N2.length ? N2.map(noCard).join("") : '<p class="m">Écris « Ma note » à la fin d’un article : elle arrive ici.</p>');
@@ -4443,7 +4482,7 @@ details.prl{display:block;padding:0}details.prl>summary{display:flex;align-items
     try {
       fetch("version.txt?" + Date.now(), { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((t) => {
         t = (t || "").trim();
-        if (/^\d{9,11}$/.test(t) && +t > 1798398295 && sessionStorage.getItem("cap-ver") !== t) {
+        if (/^\d{9,11}$/.test(t) && +t > 1798398592 && sessionStorage.getItem("cap-ver") !== t) {
           sessionStorage.setItem("cap-ver", t);
           location.replace(location.pathname + "?v=" + t);
         }
@@ -4674,6 +4713,7 @@ details.prl{display:block;padding:0}details.prl>summary{display:flex;align-items
     [].forEach.call(document.querySelectorAll(".ths button"), (x) => x.setAttribute("aria-pressed", x.dataset.th === p));
   };
   thUI();
+  liImport();
   draw();
   ridge();
   link().catch(() => {
