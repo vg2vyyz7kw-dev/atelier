@@ -9,6 +9,7 @@ travailler dans ce dépôt. Il est court exprès : le détail est dans le code e
 |---|---|
 | `site/` | Le site (Astro, TypeScript strict, composants Preact) |
 | `contenu/veille/` | Les notes de veille, un fichier Markdown par article |
+| `contenu/dessin/` | Les défis et les leçons de dessin (règles dans `contenu/dessin/LISEZMOI.md`) |
 | `pipeline/` | Scripts Python qui produisent et contrôlent le contenu |
 | `ancien/` | Archive de l'ancienne appli. Ne pas modifier |
 

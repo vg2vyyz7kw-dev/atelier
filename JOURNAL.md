@@ -3,6 +3,37 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 27 décembre 2026 : onglet Dessin, façon mur d'images
+
+**Ce qui change**
+
+- Nouvel onglet Dessin (`/dessin/`) : la prochaine séance d'un parcours de huit leçons, des séries, et un mur d'épingles
+  filtrable par envie. Chaque épingle ouvre un défi avec sa photo en grand, ses étapes et la leçon qui va avec.
+- Les défis et les leçons sont des notes Markdown dans `contenu/dessin/`. Les photos viennent de Wikimedia Commons,
+  désignées par leur nom de fichier, avec auteur et licence obligatoires.
+- Les tutos YouTube s'affichent par leur vignette : le lecteur n'est chargé qu'au toucher.
+- Ce qui est « fait » reste sur le téléphone.
+
+**Pourquoi**
+
+- La première version de l'onglet (dans l'ancienne appli) avait des schémas faits main, pas de vraies images et des défis trop scolaires.
+- Attentes recueillies : un parcours pour progresser et des idées libres, deux ou trois séances de 20 à 30 minutes par semaine,
+  une belle photo à interpréter, des sujets liés à la vie du lecteur, des séries.
+
+**À lire pour comprendre**
+
+- `contenu/dessin/LISEZMOI.md` : le format et les règles pour les images et les vidéos.
+- `site/src/lib/dessin.ts` et son essai : lire une mémoire de téléphone sans jamais planter (`lisFaits`).
+- `site/src/components/Parcours.tsx` et `Fait.tsx` : deux composants qui partagent un état gardé sur le téléphone.
+- `site/src/components/Video.astro` : charger un lecteur vidéo seulement quand on le demande.
+- `site/src/pages/dessin/index.astro` : un mur en deux colonnes avec la seule propriété CSS `column-count`.
+
+**Limites connues**
+
+- Seulement huit défis au départ, dont quatre avec photo. Une tâche hebdomadaire doit en ajouter.
+- Aucune leçon n'a encore de vidéo : aucune n'a pu être vérifiée à la main.
+- Les images n'ont pas pu être affichées pendant les essais (réseau fermé) : la mise en page a été vérifiée avec des images de remplacement.
+
 ## 27 décembre 2026 : mise en ligne automatique
 
 **Ce qui change**

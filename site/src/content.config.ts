@@ -4,7 +4,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { RUBRIQUES, THEMES } from './lib/listes';
+import { ENVIES, LICENCES, RUBRIQUES, SERIES, THEMES } from './lib/listes';
 
 const source = z.object({
   titre: z.string().min(1).max(120),
@@ -27,4 +27,52 @@ const veille = defineCollection({
   }),
 });
 
-export const collections = { veille };
+// Une image libre de droits hébergée sur Wikimedia Commons, désignée par son nom de fichier exact.
+const image = z.object({
+  fichier: z.string().regex(/^[^/\\?#]+\.(jpe?g|png|webp)$/i),
+  legende: z.string().min(1).max(160),
+  auteur: z.string().min(1).max(120),
+  licence: z.enum(LICENCES),
+});
+
+// Un défi de dessin : une idée à dessiner, si possible à partir d'une photo.
+const defis = defineCollection({
+  loader: glob({ base: '../contenu/dessin/defis', pattern: '**/*.md' }),
+  schema: z.object({
+    titre: z.string().min(1).max(90),
+    envie: z.enum(ENVIES),
+    duree: z.number().int().min(5).max(90),
+    materiel: z.string().min(1).max(60),
+    accroche: z.string().min(1).max(200),
+    serie: z.enum(SERIES).optional(),
+    rang: z.number().int().min(1).max(40).optional(),
+    lecon: z.string().max(60).optional(),
+    image: image.optional(),
+    ajoute: z.coerce.date(),
+  }),
+});
+
+// Une leçon : une technique, un tuto vidéo quand un bon existe, et l'exercice de la séance.
+const lecons = defineCollection({
+  loader: glob({ base: '../contenu/dessin/lecons', pattern: '**/*.md' }),
+  schema: z.object({
+    titre: z.string().min(1).max(90),
+    accroche: z.string().min(1).max(200),
+    duree: z.number().int().min(5).max(90),
+    materiel: z.string().min(1).max(60),
+    // Rang dans le parcours « Les bases en 8 séances » ; absent pour une leçon hors parcours.
+    rang: z.number().int().min(1).max(40).optional(),
+    video: z
+      .object({
+        id: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+        titre: z.string().min(1).max(140),
+        chaine: z.string().min(1).max(80),
+      })
+      .optional(),
+    lien: z.object({ titre: z.string().min(1).max(140), url: z.url().startsWith('https://') }).optional(),
+    image: image.optional(),
+    ajoute: z.coerce.date(),
+  }),
+});
+
+export const collections = { veille, defis, lecons };

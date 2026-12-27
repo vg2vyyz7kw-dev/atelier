@@ -28,3 +28,23 @@ export const THEMES = [
   'langue',
   'culture',
 ] as const;
+
+/** Envies de dessin : sert à filtrer le mur d'images. */
+export const ENVIES = ['paysage', 'aquarelle', 'portrait', 'carnet', 'croquis'] as const;
+
+/** Séries de défis : des projets qui se construisent dessin après dessin. */
+export const SERIES = ['oleron', 'arbres', 'mouvement'] as const;
+
+/** Licences acceptées pour une image montrée sur le site. */
+export const LICENCES = [
+  'Domaine public',
+  'CC0',
+  'CC BY 2.0',
+  'CC BY 2.5',
+  'CC BY 3.0',
+  'CC BY 4.0',
+  'CC BY-SA 2.0',
+  'CC BY-SA 2.5',
+  'CC BY-SA 3.0',
+  'CC BY-SA 4.0',
+] as const;

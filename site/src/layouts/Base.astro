@@ -5,7 +5,7 @@ import '../styles/base.css';
 interface Props {
   titre: string;
   /** Section du site : choisit le fond de page et l'onglet allumé. */
-  section: 'veille' | 'bibliotheque' | 'essai';
+  section: 'veille' | 'bibliotheque' | 'dessin' | 'essai';
 }
 const { titre, section } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -60,6 +60,10 @@ const ancienne = '/training/';
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V6h3v14M11 20V4h3v16M15.5 20l-1-13 3-.4 1.500 13.400"></path></svg>
         <span>Bibliothèque</span>
       </a>
+      <a href={`${base}dessin/`} aria-current={section === 'dessin' ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5zM14 7l3 3M4.5 19.5h15"></path></svg>
+        <span>Dessin</span>
+      </a>
     </nav>
     <script is:inline>
       (function () {
@@ -69,6 +73,13 @@ const ancienne = '/training/';
           var j = Math.ceil((new Date(2027, 3, 3).getTime() - Date.now()) / 864e5);
           e.textContent = j > 0 ? 'J-' + j : j === 0 ? 'Jour J' : 'Fait';
         }
+        // Une image qui ne se charge pas (fichier déplacé, hors connexion) est masquée plutôt que laissée cassée.
+        document.addEventListener('error', function (ev) {
+          var im = ev.target;
+          if (im && im.tagName === 'IMG' && im.parentNode && /img-libre|video-vignette/.test(im.parentNode.className)) {
+            im.parentNode.className += ' absente';
+          }
+        }, true);
         var b = document.getElementById('thb');
         if (b) {
           b.addEventListener('click', function () {
