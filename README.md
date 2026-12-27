@@ -41,7 +41,7 @@ sources: [{"titre": "Nom de la source", "url": "https://…"}]
 Le texte, en Markdown.
 ```
 
-Les valeurs permises pour `rubrique` et `theme` sont dans `site/src/content.config.ts`.
+Les valeurs permises pour `rubrique` et `theme` sont dans `site/src/lib/listes.ts`.
 
 ## Adresse du site
 

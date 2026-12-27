@@ -15,10 +15,10 @@ export default defineConfig({
   build: { assets: 'fichiers' },
   vite: {
     build: {
-      // Le téléphone de référence est un iPhone X dont la version d'iOS n'est pas connue :
-      // on vise large tant que la page d'essai n'a pas dit ce qu'il accepte.
-      target: ['safari11'],
-      cssTarget: ['safari11'],
+      // Le téléphone de référence est en iOS 17 (mesuré avec la page d'essai le 27 décembre 2026).
+      // On vise Safari 15 pour garder de la marge avec d'autres appareils.
+      target: ['safari15'],
+      cssTarget: ['safari15'],
     },
   },
 });

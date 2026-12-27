@@ -20,17 +20,17 @@ Dans `site/` :
 - `npm run check` : vérifier les types
 - `npm test` : essais unitaires
 - `npm run build` : construire le site dans `site/dist/`
-- `npm run verif` : tout ce qui précède, plus le contrôle de compatibilité avec un vieux Safari
+- `npm run verif` : tout ce qui précède, plus le contrôle de compatibilité avec le plus ancien Safari visé
 
 À la racine : `python3 -m pytest -q pipeline/tests`
 
 ## Règles
 
 1. **Tout doit passer avant de fusionner** : `npm run verif` et les essais Python.
-2. **Vieux téléphone** : l'appareil de référence est un iPhone X. Pas de « ?. » ni de « ?? » dans le code
-   envoyé au navigateur sans que la construction les convertisse ; `scripts/verifie-syntaxe.mjs` le contrôle.
-   Une page doit rester lisible sans JavaScript.
-3. **Contenu** : une note = un fichier Markdown dont l'en-tête respecte `site/src/content.config.ts`.
+2. **Navigateurs visés** : le téléphone de référence est en iOS 17 (mesuré). On vise Safari 15 au minimum ;
+   `site/scripts/verifie-syntaxe.mjs` refuse les écritures plus récentes. Une page doit rester lisible sans JavaScript.
+3. **Contenu** : une note = un fichier Markdown dont l'en-tête respecte `site/src/content.config.ts`
+   (valeurs permises dans `site/src/lib/listes.ts`).
    Ne jamais affaiblir le schéma pour faire passer une note : corriger la note.
 4. **Français** : noms de fichiers de contenu, textes affichés, commentaires et messages de commit sont en français.
 5. **Commits** : sous l'identité `vg2vyyz7kw-dev <vg2vyyz7kw-dev@users.noreply.github.com>`. Aucune ligne

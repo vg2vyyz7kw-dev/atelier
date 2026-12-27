@@ -3,6 +3,35 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 27 décembre 2026 : bibliothèque, recherche, veille convertie chaque matin
+
+**Ce qui change**
+
+- Bibliothèque par thème (`/bibliotheque/`) : une étagère par thème, puis la liste des notes de l'étagère.
+- Recherche dans toute la veille, sans serveur : un fichier de fiches produit à la construction, filtré sur le téléphone.
+- Chaque matin, une tâche GitHub convertit les articles écrits dans l'ancien dépôt en notes Markdown et vérifie que le site se construit.
+- La page d'essai a répondu : le téléphone est en iOS 17.6, tout fonctionne. La cible passe de Safari 11 à Safari 15.
+
+**Pourquoi**
+
+- Les tâches de veille continuent d'écrire pour l'ancienne appli, encore utilisée tous les jours. La conversion
+  automatique évite de les modifier avant la bascule.
+- Viser Safari 15 plutôt que 11 donne un code livré plus court, sans risque pour le téléphone mesuré.
+
+**À lire pour comprendre**
+
+- `site/src/lib/recherche.ts` et son essai : une recherche en vingt lignes, et comment on la teste.
+- `site/src/components/Recherche.tsx` : un composant Preact avec un état et un chargement différé.
+- `site/src/pages/recherche.json.ts` : une page Astro qui produit des données plutôt que du HTML.
+- `site/src/pages/bibliotheque/[theme].astro` : une page par valeur d'une liste (`getStaticPaths`).
+- `.github/workflows/veille.yml` : une chaîne de traitement planifiée, avec contrôle avant enregistrement.
+
+**Limites connues**
+
+- La recherche porte sur les titres et les phrases « à retenir », pas encore sur le texte entier.
+- Les schémas dessinés par l'ancienne appli (barres, courbes) ne sont pas encore repris dans les notes.
+- La tâche du matin n'a pas encore tourné une première fois.
+
 ## 27 décembre 2026 : premier squelette
 
 **Ce qui change**
@@ -30,7 +59,7 @@ et quel fichier lire pour comprendre.
 
 **Limites connues**
 
-- Rien n'a encore été vérifié sur un vrai iPhone : c'est le rôle de la page d'essai.
+- Rien n'avait encore été vérifié sur un vrai iPhone à ce stade (fait dans l'entrée suivante).
 - Le contrôle de compatibilité regarde la syntaxe. Deux fonctions récentes sont utilisées par les outils
   (`Object.fromEntries`, `queueMicrotask`) : elles demandent iOS 12.2 au minimum.
 - Le dépôt est privé, donc pas encore de mise en ligne automatique depuis ce dépôt.

@@ -1,0 +1,46 @@
+name: Veille du jour
+
+# Chaque matin, les articles écrits dans l'ancien dépôt sont convertis en notes Markdown ici.
+# Si une note ne respecte pas le schéma du site, la vérification échoue et rien n'est enregistré.
+
+on:
+  schedule:
+    - cron: '10 7 * * *' # 8 h 10 à Paris en hiver, après la dernière tâche de veille
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convertit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Récupère les articles du jour
+        run: git clone --depth 1 https://github.com/vg2vyyz7kw-dev/training /tmp/training
+      - name: Convertit en notes Markdown
+        run: python3 pipeline/convertit_ancien.py /tmp/training/veille contenu/veille
+      - name: Vérifie que le site se construit avec ces notes
+        working-directory: site
+        run: |
+          npm ci
+          npm run verif
+      - name: Enregistre les nouvelles notes
+        run: |
+          git config user.name "vg2vyyz7kw-dev"
+          git config user.email "vg2vyyz7kw-dev@users.noreply.github.com"
+          git add contenu
+          if git diff --cached --quiet; then
+            echo "Aucune nouvelle note."
+          else
+            git commit -m "Veille du $(date -u +%F) : notes Markdown"
+            git push
+          fi

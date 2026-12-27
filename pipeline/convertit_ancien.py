@@ -68,6 +68,8 @@ def theme(article: dict) -> str:
 def corps(texte: str) -> str:
     """Le texte de l'article, avec une ligne vide entre les paragraphes comme le veut Markdown."""
     lignes = [ligne.strip() for ligne in texte.split("\n") if ligne.strip()]
+    # Les repères « [schéma 1] » plaçaient un dessin dans l'ancienne appli : ils n'ont pas de sens ici.
+    lignes = [ligne for ligne in lignes if not re.fullmatch(r"\[sch[ée]ma [1-3]\]", ligne, re.IGNORECASE)]
     sortie: list[str] = []
     for ligne in lignes:
         est_liste = ligne.startswith("- ")
@@ -85,20 +87,30 @@ def note(article: dict, date: str) -> str:
         "rubrique": RUBRIQUES.get(article.get("c") or "", "actualite"),
         "theme": theme(article),
     }
-    for cle, champ in (("genre", "g"), ("a_retenir", "r"), ("chiffre", "n"), ("question", "q"), ("reponse", "a")):
+    # Longueurs maximales acceptées par le schéma du site (site/src/content.config.ts).
+    for cle, champ, maximum in (
+        ("genre", "g", 40), ("a_retenir", "r", 320), ("chiffre", "n", 80), ("question", "q", 240), ("reponse", "a", 320),
+    ):
         if article.get(champ):
-            entete[cle] = article[champ]
+            entete[cle] = str(article[champ])[:maximum]
+    entete["titre"] = str(entete["titre"])[:200]
     sources = []
     if isinstance(article.get("u"), str) and article["u"].startswith("https://"):
-        sources.append({"titre": article.get("s") or "Source", "url": article["u"]})
+        sources.append({"titre": str(article.get("s") or "Source")[:120], "url": article["u"]})
     for lien in article.get("l") or []:
         if isinstance(lien, list) and len(lien) == 2 and str(lien[1]).startswith("https://"):
             sources.append({"titre": str(lien[0])[:120] or "Source", "url": lien[1]})
     if sources:
-        entete["sources"] = sources
+        entete["sources"] = sources[:10]
     # Une valeur JSON est aussi du YAML valide : pas besoin de bibliothèque pour écrire l'en-tête.
     lignes = [f"{cle}: {json.dumps(valeur, ensure_ascii=False)}" for cle, valeur in entete.items()]
     parties = ["---", *lignes, "---", "", corps(article.get("x") or "")]
+    image = article.get("im")
+    if isinstance(image, dict) and str(image.get("u", "")).startswith("https://upload.wikimedia.org/"):
+        legende = str(image.get("a") or "").replace("]", "")
+        parties += ["", f"![{legende}]({image['u']})"]
+        if image.get("cr"):
+            parties += ["", f"*Image : {image['cr']}*"]
     if article.get("m"):
         parties += ["", f"> **Pour s'en souvenir.** {article['m']}"]
     if article.get("p"):

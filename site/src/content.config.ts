@@ -4,34 +4,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-
-export const RUBRIQUES = [
-  'actualite',
-  'grand-format',
-  'metier',
-  'zoom-metier',
-  'effet-waw',
-  'culture',
-  'esprit-critique',
-  'data',
-  'langue',
-  'idees',
-] as const;
-
-export const THEMES = [
-  'energie',
-  'batiment',
-  'nature',
-  'histoire',
-  'politique',
-  'monde',
-  'sciences',
-  'corps',
-  'data',
-  'esprit',
-  'langue',
-  'culture',
-] as const;
+import { RUBRIQUES, THEMES } from './lib/listes';
 
 const source = z.object({
   titre: z.string().min(1).max(120),

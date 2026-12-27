@@ -28,3 +28,19 @@ def test_note_ecrit_un_entete_complet():
     assert texte.startswith('---\ntitre: "Un titre"\ndate: "2026-12-27"\nrubrique: "metier"\ntheme: "batiment"\n')
     assert '"url": "https://exemple.org/a"' in texte
     assert texte.endswith("Du texte.\n")
+
+
+def test_corps_retire_les_reperes_de_schema():
+    assert corps("Avant.\n[schéma 1]\nAprès.") == "Avant.\n\nAprès."
+
+
+def test_note_coupe_les_champs_trop_longs_pour_le_schema():
+    texte = note({"c": "actu", "t": "T", "x": "x", "n": "9" * 200}, "2026-12-27")
+    assert 'chiffre: "' + "9" * 80 + '"\n' in texte
+
+
+def test_note_ajoute_l_image_et_son_credit():
+    image = {"u": "https://upload.wikimedia.org/wikipedia/commons/a.jpg", "a": "Un chêne", "cr": "Auteur, CC BY-SA 4.0"}
+    texte = note({"c": "fond", "t": "T", "x": "x", "im": image}, "2026-12-27")
+    assert "![Un chêne](https://upload.wikimedia.org/wikipedia/commons/a.jpg)" in texte
+    assert "*Image : Auteur, CC BY-SA 4.0*" in texte

@@ -1,4 +1,4 @@
-// Vérifie que tout le JavaScript envoyé au téléphone reste lisible par un vieux Safari.
+// Vérifie que tout le JavaScript envoyé au téléphone reste lisible par le plus ancien Safari visé.
 // On relit chaque script produit par la construction avec un analyseur réglé sur une
 // version ancienne du langage : s'il bute sur une écriture trop récente, la vérification échoue.
 //
@@ -9,16 +9,25 @@ import { parse } from 'acorn';
 
 const racine = new URL('../dist/', import.meta.url).pathname;
 
-// Écritures que l'on refuse, avec la première version de Safari qui les comprend.
-const INTERDITES = {
-  ChainExpression: 'chaînage optionnel « ?. » (Safari 13.1)',
-  '??': 'opérateur « ?? » (Safari 13.1)',
-  BigInt: 'grands entiers (Safari 14)',
-  PrivateIdentifier: 'champs privés « # » (Safari 14.1)',
-  StaticBlock: 'blocs static (Safari 16.4)',
+// Version de Safari la plus ancienne que l'on veut servir.
+const SAFARI_MINIMUM = 15;
+
+// Écritures récentes, avec la première version de Safari qui les comprend.
+// Seules celles qui demandent plus que SAFARI_MINIMUM sont refusées.
+const ECRITURES = {
+  ChainExpression: ['chaînage optionnel « ?. »', 13.1],
+  '??': ['opérateur « ?? »', 13.1],
+  BigInt: ['grands entiers', 14],
+  PrivateIdentifier: ['champs privés « # »', 14.1],
+  StaticBlock: ['blocs static', 16.4],
 };
+const INTERDITES = Object.fromEntries(
+  Object.entries(ECRITURES)
+    .filter(([, [, version]]) => version > SAFARI_MINIMUM)
+    .map(([cle, [nom, version]]) => [cle, `${nom} (Safari ${version})`]),
+);
 // Fonctions récentes : simple signalement, car un script peut vérifier leur présence avant de s'en servir.
-const A_SURVEILLER = ['globalThis', 'structuredClone', '.replaceAll(', 'Object.fromEntries', '.at(', 'queueMicrotask', 'AbortController', 'IntersectionObserver'];
+const A_SURVEILLER = ['structuredClone', '.findLast(', '.toSorted(', 'Object.groupBy', 'Array.fromAsync', '.at('];
 
 function fichiers(dossier) {
   return readdirSync(dossier).flatMap((nom) => {
@@ -35,8 +44,8 @@ function parcourt(noeud, trouve) {
   }
   if (typeof noeud.type === 'string') {
     if (INTERDITES[noeud.type]) trouve.add(INTERDITES[noeud.type]);
-    if (noeud.type === 'LogicalExpression' && noeud.operator === '??') trouve.add(INTERDITES['??']);
-    if (noeud.type === 'Literal' && typeof noeud.bigint === 'string') trouve.add(INTERDITES.BigInt);
+    if (noeud.type === 'LogicalExpression' && noeud.operator === '??' && INTERDITES['??']) trouve.add(INTERDITES['??']);
+    if (noeud.type === 'Literal' && typeof noeud.bigint === 'string' && INTERDITES.BigInt) trouve.add(INTERDITES.BigInt);
   }
   for (const cle of Object.keys(noeud)) {
     if (cle !== 'type') parcourt(noeud[cle], trouve);
@@ -91,5 +100,5 @@ if (problemes.length > 0) {
   for (const p of uniques.slice(0, 12)) console.error(` - ${p.ou} : ${p.quoi}`);
   process.exit(1);
 }
-console.log(`${scripts} scripts relus : aucune écriture refusée par un Safari 12.`);
+console.log(`${scripts} scripts relus : aucune écriture refusée par un Safari ${SAFARI_MINIMUM}.`);
 for (const [nom, ou] of signalements) console.log(` à surveiller : ${nom} (par exemple dans ${ou})`);

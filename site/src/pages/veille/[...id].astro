@@ -3,6 +3,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { dateEnFrancais, minutesDeLecture } from '../../lib/lecture';
+import { themeDe } from '../../lib/themes';
 
 export async function getStaticPaths() {
   const notes = await getCollection('veille');
@@ -12,10 +13,13 @@ export async function getStaticPaths() {
 const { note } = Astro.props;
 const { Content } = await render(note);
 const d = note.data;
+const theme = themeDe(d.theme);
+const base = import.meta.env.BASE_URL;
 ---
 
 <Base titre={d.titre}>
   <article>
+    <p class="note"><a href={`${base}bibliotheque/${theme.cle}/`}>‹ {theme.nom}</a></p>
     <p class="etiquette">{d.genre ?? d.rubrique}</p>
     <h1>{d.titre}</h1>
     <p class="note">{dateEnFrancais(d.date)} · {minutesDeLecture(note.body ?? '')} min de lecture</p>

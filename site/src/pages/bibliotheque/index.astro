@@ -1,0 +1,31 @@
+---
+// Bibliothèque : toutes les notes rangées par thème, avec une recherche.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Etagere from '../../components/Etagere.astro';
+import Recherche from '../../components/Recherche.tsx';
+import { THEMES_BIBLIOTHEQUE, parTheme } from '../../lib/themes';
+
+const notes = (await getCollection('veille')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const rayons = parTheme(notes.map((n) => ({ theme: n.data.theme, titre: n.data.titre })));
+const base = import.meta.env.BASE_URL;
+---
+
+<Base titre="Bibliothèque">
+  <h1>Bibliothèque</h1>
+  <p class="note"><strong>{notes.length} notes</strong> rangées par thème. Tout ce que la veille écrit reste ici.</p>
+  <Recherche client:visible source={`${base}recherche.json`} />
+  <div class="rayons">
+    {
+      THEMES_BIBLIOTHEQUE.filter((t) => rayons.has(t.cle)).map((t) => {
+        const rayon = rayons.get(t.cle) ?? [];
+        return <Etagere theme={t} nombre={rayon.length} dernier={rayon[0]?.titre ?? ''} lien={`${base}bibliotheque/${t.cle}/`} />;
+      })
+    }
+  </div>
+</Base>
+
+<style>
+  .rayons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  @media (min-width: 620px) { .rayons { grid-template-columns: 1fr 1fr 1fr; } }
+</style>
