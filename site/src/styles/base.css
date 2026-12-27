@@ -1,0 +1,53 @@
+/* Habillage commun : papier, encre, taches d'aquarelle en dégradés (pas de filtre, pour les vieux téléphones). */
+:root {
+  --papier: #f4f1ea;
+  --carte: #fffdf8;
+  --encre: #22302f;
+  --doux: #6a7370;
+  --trait: #ddd6c6;
+  --accent: #b23a22;
+  --lavis1: rgba(120, 184, 198, 0.38);
+  --lavis2: rgba(224, 179, 82, 0.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papier: #101d23;
+    --carte: #172a32;
+    --encre: #e8efec;
+    --doux: #9fb0ad;
+    --trait: #2b414a;
+    --accent: #ee8268;
+    --lavis1: rgba(120, 184, 198, 0.16);
+    --lavis2: rgba(224, 179, 82, 0.1);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--encre);
+  background-color: var(--papier);
+  background-image: radial-gradient(ellipse 60% 34% at 82% 4%, var(--lavis1), transparent 70%),
+    radial-gradient(ellipse 55% 26% at 8% 22%, var(--lavis2), transparent 70%);
+  background-repeat: no-repeat;
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+.page { max-width: 680px; margin: 0 auto; padding: 18px 16px 64px; }
+header.haut { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 22px; }
+header.haut a { color: inherit; text-decoration: none; }
+.marque { font: 600 22px/1.1 Georgia, 'Times New Roman', serif; }
+nav.menu a { margin-left: 14px; font-size: 15px; color: var(--doux); }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; line-height: 1.2; margin: 0; }
+h1 { font-size: 30px; }
+h2 { font-size: 22px; margin-top: 28px; }
+p { margin: 12px 0 0; }
+a { color: var(--accent); }
+.carte { background: var(--carte); border-radius: 18px; padding: 16px; margin-top: 14px; box-shadow: 0 1px 2px rgba(30, 36, 34, 0.06), 0 6px 18px rgba(30, 36, 34, 0.07); }
+.note { color: var(--doux); font-size: 15px; }
+.etiquette { font: 700 12px/1 -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+ul.liste { list-style: none; margin: 0; padding: 0; }
+ul.liste li { border-top: 1px solid var(--trait); padding: 12px 0; }
+ul.liste li:first-child { border-top: 0; }
+ul.liste a { color: inherit; text-decoration: none; font-weight: 600; display: block; }
+blockquote { margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--papier); border-left: 3px solid var(--accent); }
+blockquote p { margin: 0; }

@@ -1,0 +1,52 @@
+# Atelier
+
+Site personnel : veille quotidienne, plan d'entraînement, défis de dessin.
+
+## Démarrer
+
+```
+cd site
+npm ci
+npm run dev        # le site en local, rechargé à chaque modification
+npm run verif      # types, essais, construction, compatibilité vieux Safari
+```
+
+```
+python3 -m pytest -q pipeline/tests
+```
+
+## Organisation
+
+- `site/` : le site (Astro, TypeScript, Preact).
+- `contenu/veille/AAAA/MM/` : une note Markdown par article.
+- `pipeline/` : scripts Python autour du contenu.
+- `ancien/` : archive de l'ancienne appli.
+- `AGENTS.md` : consignes pour les agents qui travaillent ici.
+- `JOURNAL.md` : ce qui change et pourquoi.
+
+## Écrire une note
+
+Un fichier `contenu/veille/2026/12/2026-12-27-titre-court.md` :
+
+```
+---
+titre: "Le titre"
+date: "2026-12-27"
+rubrique: "metier"
+theme: "batiment"
+a_retenir: "Une phrase."
+sources: [{"titre": "Nom de la source", "url": "https://…"}]
+---
+
+Le texte, en Markdown.
+```
+
+Les valeurs permises pour `rubrique` et `theme` sont dans `site/src/content.config.ts`.
+
+## Adresse du site
+
+Le site se construit pour une adresse donnée avec la variable `BASE_PATH` :
+
+```
+BASE_PATH=/atelier/ npm run build
+```

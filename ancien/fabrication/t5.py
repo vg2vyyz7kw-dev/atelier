@@ -1,0 +1,17 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch(); c=b.new_context(viewport={'width':375,'height':1100},timezone_id='Europe/Paris')
+    c.add_init_script("""window.__db={};window.claude={use:async n=>{if(n!=='db')return null;const L=[];const snap=()=>({metadata:{fromCache:false},docs:Object.keys(__db).filter(k=>k.startsWith('jours/')).map(k=>({id:k.slice(6),exists:true,data:()=>__db[k]}))});return{doc:k=>({set:async v=>{__db[k]=JSON.parse(JSON.stringify(v))},onSnapshot:f=>setTimeout(()=>f({exists:k in __db,data:()=>__db[k],metadata:{fromCache:false}}),20)}),collection:()=>({onSnapshot:f=>setTimeout(()=>f(snap()),20)})}}}""")
+    g=c.new_page(); g.on('pageerror',lambda e:print('ERR',e)); g.clock.set_fixed_time('2027-01-16T11:50:00+01:00')
+    g.route('**/fonts.g*',lambda r:r.abort()); g.goto('file:///home/claude/cap/index.html'); g.wait_for_timeout(200)
+    vol=lambda:(g.click('[data-v=vol]'),print([x.replace('\n',' ')[:60] for x in g.inner_text('.vol').split('\n') if 'longue' in x]))
+    vol(); g.screenshot(path='/tmp/a.png')
+    g.click('[data-v=jour]'); g.click('text=Fatigué'); g.wait_for_timeout(150); g.screenshot(path='/tmp/b.png'); vol()
+    g.click('[data-v=jour]'); g.click('text=Pas fait'); g.wait_for_timeout(100); vol()
+    g.click('text=Allégée, −20'); g.wait_for_timeout(100); vol()
+    g.click('[data-v=jour]'); g.click('[aria-label=Suivant]'); g.click('text=Douleur'); g.wait_for_timeout(150); g.screenshot(path='/tmp/c.png')
+    g.click('[data-v=sem]'); g.wait_for_timeout(50); g.screenshot(path='/tmp/d.png')
+    print(g.evaluate('JSON.stringify(__db)'), g.evaluate('document.documentElement.scrollWidth'))
+    g.reload(); g.wait_for_timeout(200); g.click('[data-v=jour]'); print('après rechargement',g.eval_on_selector_all('[aria-pressed=true]','e=>e.map(x=>x.textContent)'))
+    g.clock.set_fixed_time('2027-01-18T09:00:00+01:00'); g.reload(); g.wait_for_timeout(200)
+    print(g.inner_text('#main h3')); g.click('[data-swap]'); g.wait_for_timeout(100); print('échangé:',g.inner_text('.blk h3'))

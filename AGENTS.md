@@ -1,0 +1,48 @@
+# Atelier : consignes pour les agents
+
+Site personnel : veille quotidienne, plan d'entraînement, défis de dessin. Ce fichier dit comment
+travailler dans ce dépôt. Il est court exprès : le détail est dans le code et dans `JOURNAL.md`.
+
+## Carte du dépôt
+
+| Dossier | Rôle |
+|---|---|
+| `site/` | Le site (Astro, TypeScript strict, composants Preact) |
+| `contenu/veille/` | Les notes de veille, un fichier Markdown par article |
+| `pipeline/` | Scripts Python qui produisent et contrôlent le contenu |
+| `ancien/` | Archive de l'ancienne appli. Ne pas modifier |
+
+## Commandes
+
+Dans `site/` :
+
+- `npm ci` : installer
+- `npm run check` : vérifier les types
+- `npm test` : essais unitaires
+- `npm run build` : construire le site dans `site/dist/`
+- `npm run verif` : tout ce qui précède, plus le contrôle de compatibilité avec un vieux Safari
+
+À la racine : `python3 -m pytest -q pipeline/tests`
+
+## Règles
+
+1. **Tout doit passer avant de fusionner** : `npm run verif` et les essais Python.
+2. **Vieux téléphone** : l'appareil de référence est un iPhone X. Pas de « ?. » ni de « ?? » dans le code
+   envoyé au navigateur sans que la construction les convertisse ; `scripts/verifie-syntaxe.mjs` le contrôle.
+   Une page doit rester lisible sans JavaScript.
+3. **Contenu** : une note = un fichier Markdown dont l'en-tête respecte `site/src/content.config.ts`.
+   Ne jamais affaiblir le schéma pour faire passer une note : corriger la note.
+4. **Français** : noms de fichiers de contenu, textes affichés, commentaires et messages de commit sont en français.
+5. **Commits** : sous l'identité `vg2vyyz7kw-dev <vg2vyyz7kw-dev@users.noreply.github.com>`. Aucune ligne
+   « Co-authored-by », aucune mention d'un assistant ou d'un outil d'IA dans les messages de commit.
+6. **Rien de personnel** dans le contenu : ni nom, ni adresse, ni employeur du propriétaire.
+7. **Sources** : un lien cité dans une note a été réellement ouvert. Rien d'inventé.
+8. **Journal** : chaque changement notable ajoute une entrée en tête de `JOURNAL.md` : ce qui change,
+   pourquoi, et quel fichier lire pour comprendre.
+9. **Petits fichiers, une idée par fichier.** Toute fonction de `site/src/lib/` a un essai à côté d'elle.
+
+## Ce qu'il ne faut pas faire
+
+- Ajouter une dépendance sans le noter dans le journal avec sa raison.
+- Écrire dans `ancien/`.
+- Publier quoi que ce soit ailleurs que par la procédure décrite dans `README.md`.

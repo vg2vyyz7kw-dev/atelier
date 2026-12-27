@@ -1,0 +1,63 @@
+/* ---- veille pour apprendre : lire, retenir, prendre du recul, se tester, réviser ---- */
+const VC=[['actu','Actualité'],['energie','Métier'],['culture','Culture générale'],['esprit','Esprit critique'],['travail','Travail et data']];
+const vh=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+const okV=d=>{const it=[],S=(v,n)=>typeof v==='string'?v.slice(0,n).replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0'):'';(Array.isArray(d&&d.items)?d.items:[]).slice(0,24).forEach(x=>{if(!x||typeof x.t!=='string'||!x.t)return;const o={i:vh(x.t),c:VC.some(q=>q[0]===x.c)?x.c:'actu',g:S(x.g,40),t:S(x.t,200),n:S(x.n,80),x:S(x.x,1400),r:S(x.r,320),p:S(x.p,500),q:S(x.q,240),a:S(x.a,320),u:typeof x.u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(x.u)?x.u:'',s:S(x.s,60)};if(!o.a)o.q='';if(!it.some(y=>y.i===o.i))it.push(o)});return{items:it}};
+const DK=/^\d{4}-\d\d-\d\d$/,DI=/^\d{4}-\d\d-\d\d\|[a-z0-9]{1,8}$/;
+const okE=d=>{const r={lu:{},kp:[],sr:{}};if(!d||typeof d!=='object')return r;
+ Object.keys(d.lu||{}).filter(k=>DK.test(k)).sort().slice(-30).forEach(k=>{const a=(Array.isArray(d.lu[k])?d.lu[k]:[]).filter(x=>/^[a-z0-9]{1,8}$/.test(x)).slice(0,24).sort();if(a.length)r.lu[k]=a});
+ (Array.isArray(d.kp)?d.kp:[]).forEach(x=>{if(typeof x==='string'&&DI.test(x)&&r.kp.indexOf(x)<0&&r.kp.length<120)r.kp.push(x)});r.kp.sort();
+ Object.keys(d.sr||{}).filter(k=>DI.test(k)).sort().slice(-500).forEach(k=>{const x=d.sr[k];if(Array.isArray(x)&&x[0]>=0&&x[0]<=5&&DK.test(x[1]))r.sr[k]=[Math.round(x[0]),x[1]]});return r};
+let DBOK=false,VD='',VM='lecture',VT={},VQ={};
+try{const s=JSON.parse(localStorage.getItem('cap-oleron-vpref')||'{}');if(['express','lecture','quiz'].indexOf(s.m)>=0)VM=s.m;if(s.t&&typeof s.t==='object')VC.forEach(c=>{if(s.t[c[0]])VT[c[0]]=1})}catch(e){}
+const vpref=()=>{try{localStorage.setItem('cap-oleron-vpref',JSON.stringify({m:VM,t:VT}))}catch(e){}};
+const veK=()=>Object.keys(VE).filter(k=>VE[k].items.length).sort().reverse();
+const frD=k=>{const a=k.split('-');return+a[2]+' '+M[+a[1]-1]};
+const frDL=k=>cap(J[new Date(k+'T12:00:00').getDay()])+' '+frD(k);
+const vIt=k=>VE[k]?VE[k].items:[];
+const vLu=(k,id)=>(ST.es.lu[k]||[]).indexOf(id)>=0;
+const vKp=(k,id)=>ST.es.kp.indexOf(k+'|'+id)>=0;
+const vSec=x=>Math.max(20,Math.round((x.x+' '+x.r+' '+x.p).split(/\s+/).length/3.3));
+const vMin=L=>Math.max(1,Math.round(L.reduce((t,x)=>t+vSec(x),0)/60));
+const vStat=k=>{const L=vIt(k);return{n:L.length,lu:L.filter(x=>vLu(k,x.i)).length,min:vMin(L),q:L.filter(x=>x.q).length}};
+const vAdd=(a,n)=>{const d=new Date(a+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
+/* révision espacée : ce qui est su revient après 1, 3, 7, 14 puis 30 jours ; ce qui est raté revient le lendemain */
+const SRI=[1,1,3,7,14,30];
+const vDue=()=>{const T=fmtD(today),o=[];veK().forEach(k=>{if(k>=T)return;vIt(k).forEach(x=>{if(!x.q)return;const s=ST.es.sr[k+'|'+x.i];if(s?s[1]<=T:k>=vAdd(T,-7))o.push({k,x,due:s?s[1]:k})})});return o.sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0).slice(0,8)};
+const VOFF='<p class="voff"><b>Copie hors ligne.</b> La veille arrive seulement dans la page en ligne : ouvre le lien claude.ai dans Safari. Le fichier .html téléchargé ne peut pas la recevoir.</p>';
+const vLab=c=>VC.filter(q=>q[0]===c)[0][1];
+const vTag=x=>`<span class="vg c-${x.c}">${esc(x.g||vLab(x.c))}</span>`;
+const vBody=x=>x.x.split(/\n+/).filter(q=>q.trim()).map(q=>`<p>${esc(q)}</p>`).join('');
+const vSrc=x=>x.u?`<p class="vs2">Source : <a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.s||'lire l’article')}</a></p>`:x.s?`<p class="vs2">Source : ${esc(x.s)}</p>`:'';
+const vOp=(c,key,sum,body)=>`<details class="${c}" data-dk="${key}"${OP[key]?' open':''}><summary>${sum}</summary>${body}</details>`;
+const vAct=(k,x)=>`<div class="vx"><button data-vlu="${x.i}" data-vk="${k}" aria-pressed="${vLu(k,x.i)}">${vLu(k,x.i)?'✓ Lu':'Marquer comme lu'}</button><button data-vkp="${x.i}" data-vk="${k}" aria-pressed="${vKp(k,x.i)}">${vKp(k,x.i)?'★ Gardé':'☆ Garder'}</button></div>`;
+const vTime=x=>vSec(x)<45?'30 s':Math.round(vSec(x)/60)+' min';
+const vCard=(k,x,ex)=>{const full=(x.n?`<p class="vn">${esc(x.n)}</p>`:'')+`<div class="vt">${vBody(x)}</div>`,keep=x.r?`<p class="vr"><b>À retenir</b>${esc(x.r)}</p>`:'',
+  tail=(x.p?`<p class="vp"><b>Prendre du recul</b>${esc(x.p)}</p>`:'')+(x.q?vOp('vq','Q'+k+x.i,`<b>Teste-toi.</b> ${esc(x.q)}`,`<p>${esc(x.a)}</p>`):'')+vSrc(x);
+ return`<article class="vc c-${x.c}${vLu(k,x.i)?' lu':''}"><p class="vk">${vTag(x)}<span>${vTime(x)}</span></p><h3>${esc(x.t)}</h3>`+(ex&&x.r?keep+vOp('vm','X'+k+x.i,'Lire l’explication',full+tail):full+keep+tail)+vAct(k,x)+`</article>`};
+const vQC=(k,x,old)=>{const key=k+'|'+x.i,a=VQ[key];
+ if(a)return`<div class="vqd ${a.ok?'ok':'ko'}"><b>${a.ok?'✓':'↻'}</b><span>${esc(x.q)}<i>${a.ok?'Su. Reviendra dans '+a.n+' jour'+(a.n>1?'s':'')+'.':'À revoir. Reviendra demain.'}</i></span></div>`;
+ return`<details class="vq2 c-${x.c}" data-dk="R${key}"${OP['R'+key]?' open':''}><summary><span class="vk">${vTag(x)}${old?`<span>${frD(k)}</span>`:''}</span><b>${esc(x.q)}</b><i>Réponds de tête, puis touche pour vérifier.</i></summary><div class="vqa"><p>${esc(x.a)}</p>${x.r?`<p class="m">${esc(x.r)}</p>`:''}<div class="vx"><button data-vsr="1" data-vk="${k}" data-vi="${x.i}">Je savais</button><button data-vsr="0" data-vk="${k}" data-vi="${x.i}">À revoir</button></div></div></details>`};
+const vHow=()=>`<p class="m vhow">L’édition est écrite chaque matin vers 6 h 15 par ta routine « Veille du jour » : actualité, métier, culture générale, esprit critique, notion data. Tes veilles énergie et offres s’y ajoutent une fois reliées.</p>`;
+const veTab=()=>{const K=veK(),T=fmtD(today);
+ if(!K.length)return`<h2>Veille</h2>`+(DBOK?'<p style="margin-top:14px">Pas encore d’édition. La première arrive demain matin.</p>':VOFF)+vHow();
+ if(!VE[VD]||!VE[VD].items.length)VD=K.filter(k=>k<=T)[0]||K[0];
+ const k=VD,q=K.indexOf(k),st=vStat(k),all=vIt(k),L=all.filter(x=>!VT[x.c]),due=vDue(),nq2=st.q+due.filter(o=>o.k!==k).length;
+ const hd=`<div class="go"><button data-vn="1" aria-label="Édition précédente"${q>=K.length-1?' disabled':''}>‹</button><div><h2>${frDL(k)}</h2><p class="m">${k===T?'Édition du jour':k===vAdd(T,-1)?'Édition d’hier':'Édition passée'} · ${st.n} point${st.n>1?'s':''} · ${st.min} min · ${st.lu} lu${st.lu>1?'s':''}</p></div><button data-vn="-1" aria-label="Édition suivante"${q<=0?' disabled':''}>›</button></div><div class="vbar"><i style="width:${st.n?st.lu/st.n*100:0}%"></i></div>`+(k<T&&!K.some(z=>z===T)?(DBOK?'<p class="m">L’édition de ce matin n’est pas encore arrivée.</p>':VOFF):'');
+ const md=`<p class="vl">Envie du jour</p><div class="seg">${[['express','Express'],['lecture','Lecture'],['quiz','Quiz']].map(m=>`<button data-vm="${m[0]}" aria-pressed="${VM===m[0]}">${m[1]}</button>`).join('')}</div><p class="m">${{express:'L’essentiel en 3 minutes : un titre et une phrase par sujet. Déplie ce qui t’intéresse.',lecture:'Tout lire : le fait, le contexte, ce qu’il faut retenir et de quoi prendre du recul.',quiz:'Réponds de tête, puis vérifie. Ce que tu rates revient demain, ce que tu sais revient de plus en plus tard.'}[VM]}</p>`;
+ const cs=VC.filter(c=>all.some(x=>x.c===c[0])),th=cs.length>1?`<p class="vl">Thèmes</p><div class="ch">${cs.map(c=>`<button data-vt="${c[0]}" aria-pressed="${!VT[c[0]]}">${c[1]}</button>`).join('')}</div>`:'';
+ let body='';
+ if(VM==='quiz'){const A=L.filter(x=>x.q),B=due.filter(o=>o.k!==k&&!VT[o.x.c]),done=Object.keys(VQ).map(z=>z.split('|')).filter(z=>z[0]!==k&&!B.some(o=>o.k===z[0]&&o.x.i===z[1])).map(z=>({k:z[0],x:vIt(z[0]).filter(x=>x.i===z[1])[0]})).filter(o=>o.x),n=Object.keys(VQ).length,ok=Object.keys(VQ).filter(z=>VQ[z].ok).length;
+  body=(n?`<p class="vsc"><b>${ok} sur ${n}</b> su${ok>1?'s':''} pour l’instant.</p>`:'')+`<h3 class="vh"><span>Questions de cette édition</span><span>${A.length}</span></h3>`+(A.length?A.map(x=>vQC(k,x)).join(''):'<p class="m">Pas de question dans cette édition.</p>')+`<h3 class="vh"><span>Révisions du jour</span><span>${B.length+done.length}</span></h3>`+(B.length+done.length?done.map(o=>vQC(o.k,o.x,1)).join('')+B.map(o=>vQC(o.k,o.x,1)).join(''):'<p class="m">Rien à réviser aujourd’hui. Les questions des éditions passées reviendront ici au bon moment.</p>')}
+ else{body=cs.filter(c=>!VT[c[0]]).map(c=>{const Lc=L.filter(x=>x.c===c[0]);return`<h3 class="vh c-${c[0]}"><span>${c[1]}</span><span>${Lc.length} point${Lc.length>1?'s':''}, ${vMin(Lc)} min</span></h3>`+Lc.map(x=>vCard(k,x,VM==='express')).join('')}).join('')
+  +(L.length?'':'<p class="m" style="margin-top:20px">Tous les thèmes sont masqués. Touche un thème pour le réafficher.</p>')
+  +`<div class="vend">${st.lu<st.n?`<button class="cta alt" data-vall="${k}">Tout marquer comme lu</button>`:'<p class="vsc"><b>Édition lue.</b></p>'}${nq2?`<button class="cta" data-vm="quiz">Me tester : ${nq2} question${nq2>1?'s':''}</button>`:''}</div>`}
+ const kp=ST.es.kp.map(z=>z.split('|')).map(z=>({k:z[0],x:vIt(z[0]).filter(x=>x.i===z[1])[0]})).filter(o=>o.x).reverse();
+ const kpH=kp.length?vOp('vf','VKP',`<b>Points gardés</b><span>${kp.length}</span>`,kp.map(o=>`<div class="vkp c-${o.x.c}"><p class="vk">${vTag(o.x)}<span>${frD(o.k)}</span></p><b>${esc(o.x.t)}</b>${o.x.r?`<p>${esc(o.x.r)}</p>`:''}${vSrc(o.x)}<button class="lnk" data-vkp="${o.x.i}" data-vk="${o.k}">Retirer</button></div>`).join('')):'';
+ const ed=K.length>1?vOp('vf','VED',`<b>Toutes les éditions</b><span>${K.length}</span>`,`<div class="ved">${K.slice(0,60).map(z=>{const s=vStat(z);return`<button data-vday="${z}"${z===k?' aria-current="true"':''}><span>${frDL(z)}</span><span>${s.lu>=s.n?'✓ lue':s.lu?s.lu+' sur '+s.n:s.n+' points'}</span></button>`}).join('')}</div>`):'';
+ return hd+md+th+body+kpH+ed+vHow()};
+const veSub=i=>{const s=vStat(fmtD(i));return s.n?s.n+' point'+(s.n>1?'s':'')+', '+s.min+' min':i===today?'Pas encore arrivée':'Pas d’édition'};
+const veAll=i=>{const s=vStat(fmtD(i));return s.n?s.lu>=s.n:null};
+const veBrief=i=>{const k=fmtD(i),L=vIt(k),due=i===today?vDue():[],nq=L.filter(x=>x.q).length+due.length;
+ if(!L.length){const last=veK().filter(x=>x<k)[0];return(i===today?(DBOK?'<p class="m">L’édition de ce matin n’est pas encore arrivée. Elle est écrite chaque jour vers 6 h 15.</p>':VOFF):'<p class="m">Pas d’édition ce jour-là.</p>')+(last&&i===today?`<button class="cta alt" data-vday="${last}">Lire la dernière : ${frD(last)}</button>`:'')+(due.length?`<button class="cta alt" data-vgo="quiz" data-vk="">Réviser : ${due.length} question${due.length>1?'s':''}</button>`:'')}
+ return`<ul class="vb">${L.map(x=>`<li class="c-${x.c}${vLu(k,x.i)?' lu':''}">${vTag(x)}<b>${esc(x.t)}</b>${x.r?`<span>${esc(x.r)}</span>`:''}</li>`).join('')}</ul><button class="cta" data-vgo="lecture" data-vk="${k}">Lire l’édition, ${vMin(L)} min</button>`+(nq?`<button class="cta alt" data-vgo="quiz" data-vk="${k}">Me tester : ${nq} question${nq>1?'s':''}</button>`:'')};
+const vSet=f=>{const e=JSON.parse(JSON.stringify(ST.es));f(e);ST.es=okE(e);touch('es');const y=scrollY;store();draw();scrollTo(0,y);push()};

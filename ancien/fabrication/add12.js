@@ -1,0 +1,33 @@
+/* ---- grimpe : chaque main et chaque pied sur sa prise, orteils vers le mur ---- */
+const H0=[43.7,8],H1=[47,14],H2=[53.5,26],H3=[57.5,34],HK=[66,50],F2=[75,66],F1=[80,75.5];
+const grip=(h,t,q,s)=>{const u=dir(t,25),S=[h[0]+u[0],h[1]+u[1]+2],d=un(S,q);return[q[0]-d[0]*3.2,q[1]-d[1]*3.2,s||1]};
+const toe=(q,s,a)=>{a=a===undefined?115:a;const f=dir(a,1),n=[-f[1],f[0]];return[q[0]-8.2*f[0]-3.2*n[0],q[1]-8.2*f[1]-3.2*n[1],s||-1,a]};
+const heel=(q,s)=>{const f=dir(200,1),n=[-f[1],f[0]];return[q[0]+2.6*f[0]-3.1*n[0],q[1]+2.6*f[1]-3.1*n[1],s||-1,200]};
+const cl=(h,t,a,b,A,B,sa,sb)=>({h,t,a:grip(h,t,a,sa),b:grip(h,t,b,sb),A,B});
+const CUT=cl([45,58],196,H1,H2,[47,91,1,20],[51,90,1,25]);
+X.mpied.p=[['Pieds coupés',CUT],['Pose le pied',cl([55,52],222,H1,H2,toe(F1),[58,85,1,25])]];
+X.mpied.s='Sur le dévers, une main par prise. Ramène la pointe d’un pied sur une prise, tiens 2 s, relâche.';
+VA.mpied.f.p=[['Pieds coupés',CUT],['Monte le genou',cl([48,57],204,H1,H2,[60,73,1,40],[53,90,1,25])]];
+VA.mpied.d.p=[['Pieds coupés',CUT],['Pied haut',cl([54,53],224,H1,H2,toe(F2),[60,84,1,25])]];
+const LK0=(B)=>cl([60,58],232,H2,H3,toe(F1),B||toe(F2));
+X.mlock.p=[['Bras tendus',LK0()],['Bloque et va chercher',cl([62,46.5],224,H2,H0,toe(F1),toe(F2),-1,1)]];
+VA.mlock.f.p=[['Bras tendus',LK0()],['Touche la prise proche',cl([60.5,52],228,H2,H1,toe(F1),toe(F2),-1,1)]];
+VA.mlock.d.p=[['Bras tendus',LK0([62,91,1,25])],['Bloque et va chercher',cl([62,46.5],224,H2,H0,toe(F1),[66,80,1,25],-1,1)]];
+TE[0].no[1]=CUT;TE[0].ok[1]=cl([58,52],228,H1,H2,toe(F1),toe(F2));
+TE[1].no[1]=cl([65,49],222,H2,H3,toe(F1),toe(F2),-1,-1);TE[1].ok[1]=cl([58,59],231,H2,H3,toe(F1),toe(F2));
+TE[2].no[1]=cl([47,62],200,H1,H2,toe(F1),toe(F2));TE[2].ok[1]=cl([64,54],231,H1,H2,toe(F1),toe(F2));
+TE[3].no[1]=cl([50,60],203,H1,H2,toe(F1),[56,91,1,25]);TE[3].ok[1]=cl([52,58],215,H1,H2,heel(HK),toe(F1));
+/* ---- étirements ajoutés ---- */
+const NX=(k,o,ro,fi,why)=>{o.m={P:ro[0],S:ro[1]||[],T:ro[2]||[]};X[k]=o;RO[k]=ro;STR[k]=1;FI[k]=[fi[0],HOLD,fi[1],fi[2]];WHY[k]=why};
+NX('molm',{n:'Mollet au mur',q:'45 s par côté',w:'mollets, tendon d’Achille',bg:G+MUR,p:[['Talon arrière au sol',{h:[52,60],t:166,A:[63,88,1],B:[33,88,1],a:[79,37,1],b:[79,41,1]}]],s:'Mains au mur, une jambe loin derrière, genou tendu. Le talon arrière reste au sol.',e:'Les deux pieds pointent droit vers le mur.'},[['cB'],[],[]],['Cheville arrière : flexion dorsale, genou tendu.','Laisser le talon se lever.','Tourner le pied vers l’extérieur.'],'Mollets et tendon d’Achille encaissent chaque foulée : garde-leur de la longueur.');
+VA.molm={f:{t:'Genou plié',s:'Même position, plie le genou arrière : l’étirement descend vers le tendon d’Achille.',p:[['Genou arrière plié',{h:[50,65],t:168,A:[63,88,1],B:[35,88,1],a:[79,42,1],b:[79,46,1]}]]}};
+NX('quad',{n:'Quadriceps debout',q:'45 s par côté',w:'avant de la cuisse',bg:G+POT,p:[['Talon vers la fesse',{h:[66,54],t:184,A:[66,88,1],B:[53,57,-1,200],a:[89,36,1],b:[54,54,1]}]],s:'Une main au poteau. Attrape une cheville, amène le talon vers la fesse, genoux serrés.',e:'Bassin basculé vers l’arrière, sans cambrer.'},[['qB'],[],['ab']],['Genou : flexion complète. Hanche : légère extension.','Cambrer le bas du dos.','Laisser le genou partir sur le côté.'],'Détend l’avant de la cuisse après les descentes et le renfo jambes.');
+NX('isco',{n:'Jambe au ciel',q:'45 s par côté',w:'arrière de la cuisse',bg:G,p:[['Jambe tendue',{h:[52,86],t:-90,A:[45,53,1,170],B:[85,88,1,90],a:[47,74,-1],b:[48,76,-1]}]],s:'Sur le dos, une jambe au sol. Monte l’autre tendue et tiens-la derrière la cuisse, ou avec l’élastique sous le pied.',e:'Le bas du dos reste au sol. Genou un peu plié si ça tire derrière le genou.'},[['hA'],['cA'],[]],['Hanche : flexion, genou tendu.','Décoller les fesses du sol.','Tirer par à-coups.'],'L’étirement des ischios le plus doux pour le dos : tout le poids est au sol.');
+NX('avbr',{n:'Avant-bras à genoux',q:'30 s',w:'avant-bras, poignets',bg:G,p:[['Doigts vers les genoux',{h:[32,72],t:100,hd:110,A:[15,88,1,-90],B:[16,88,1,-90],a:[56,89,1],b:[57,89,1]}],['Recule les fesses',{h:[27,75],t:97,hd:105,A:[15,88,1,-90],B:[16,88,1,-90],a:[56,89,1],b:[57,89,1]}]],sp:5200,s:'À quatre pattes, paumes au sol, doigts tournés vers les genoux. Recule doucement les fesses.',e:'Les paumes restent à plat. Arrête dès que ça tire fort : les avant-bras se laissent faire lentement.'},[['fa'],[],[]],['Poignet : extension, doigts tendus.','Décoller les paumes.','Forcer d’un coup.'],'Les fléchisseurs des doigts travaillent à chaque prise : les relâcher après le bloc ménage les coudes.');
+FI.avbr[1]='Étirement progressif : tu recules, tu tiens, tu reviens.';
+NX('pecp',{n:'Pectoraux au poteau',q:'30 s par côté',w:'pectoraux, avant de l’épaule',bg:G+POL,p:[['Tourne le buste',{h:[25,54],t:182,A:[30,88,1],B:[21,88,1],a:[7,33,-1],b:[30,52,1]}]],s:'Avant-bras ou main sur le poteau, coude à hauteur d’épaule. Avance d’un pas et tourne le buste à l’opposé.',e:'Épaule basse. Rien ne doit pincer à l’avant de l’épaule.'},[['pe'],['de'],[]],['Épaule : abduction horizontale.','Hausser l’épaule.','Cambrer pour compenser.'],'Le grimpeur tire tout le temps vers l’avant : rouvrir la poitrine garde les épaules en place.');
+NX('dors',{n:'Grand dorsal au poteau',q:'45 s',w:'grand dorsal, côtés du dos',bg:G+POT,p:[['Fesses en arrière',{h:[44,57],t:98,hd:98,A:[47,88,1],B:[43,88,1],a:[90,50,1],b:[90,53,1]}]],s:'Les deux mains sur le poteau à hauteur de hanches. Recule les fesses, dos plat, laisse la poitrine descendre.',e:'Genoux un peu pliés. Tu dois sentir l’étirement sous les aisselles.'},[['la'],['tr'],[]],['Épaule : flexion complète, bras au-dessus de la tête.','Arrondir le dos.','Verrouiller les genoux.'],'Un grand dorsal souple te laisse tendre les bras et te grandir en dévers.');
+NX('enfa',{n:'Posture de l’enfant',q:'1 min',w:'dos, épaules',bg:G,p:[['Front vers le sol',{h:[22,79],t:84,hd:78,cv:-3,A:[17,88,1,-90],B:[18,88,1,-90],a:[67,89,1],b:[68,89,1]}]],s:'À genoux, fesses vers les talons, bras loin devant, front vers le sol. Respire dans le dos.',e:'Genoux écartés si le ventre gêne. Coussin sous les fesses si les genoux tirent.'},[['la','er'],[],[]],['Colonne : flexion douce. Épaules : flexion.','Retenir sa respiration.','Forcer sur les genoux.'],'Relâche tout le dos en une minute, après la grimpe comme avant de dormir.');
+SETS.etirR=['chien','molm','ehan','quad','leza','isco','pige'];
+SETS.etirG=['avbr','dors','pecp','fili','enfa'];
+SETS.etirS=['papi','tors','bebe','enfa','jamu'];

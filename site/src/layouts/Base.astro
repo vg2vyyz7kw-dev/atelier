@@ -1,0 +1,32 @@
+---
+// Gabarit commun à toutes les pages.
+import '../styles/base.css';
+
+interface Props {
+  titre: string;
+}
+const { titre } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>{titre} · Atelier</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="haut">
+        <a class="marque" href={base}>Atelier</a>
+        <nav class="menu">
+          <a href={base}>Veille</a>
+          <a href={`${base}essai/`}>Essai</a>
+        </nav>
+      </header>
+      <slot />
+    </div>
+  </body>
+</html>

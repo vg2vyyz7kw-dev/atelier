@@ -1,0 +1,27 @@
+/* muscles en rouge par exercice, et leur nom sur la planche */
+const AM={pogo:['cA','cB'],bulg:['qA','gA'],moll:['cA'],step:['qA','gA'],pont:['gA','hA'],mpied:['ab'],mlock:['la','bi','ab'],susp:['la','fa'],assi:['la','bi'],tuck:['ab','la'],plan:['ab'],late2:['ab'],creu:['ab'],dead:['ab'],gcou:['ab','de'],rele:['ab'],chien:['cA','hA'],ehan:['qB'],yogi:['gA'],leza:['gA','qB'],eava:['fa'],glis:['hA','gA'],abdu:['gA'],supe:['er','gA'],rowa:['la','tz'],pull:['la','ab'],chaa:['er'],fili:['tz','de'],chio:['de','la'],sphi:['ab'],pinc:['hA'],pige:['gA'],papi:['ad'],tors:['ab'],bebe:['gA'],jamu:[]};
+Object.keys(AM).forEach(k=>X[k].m=AM[k]);
+X.moll.bg=G+MUR+box(49,87.6,20);
+const MN={qA:'quadriceps',qB:'quadriceps',hA:'ischio-jambiers',hB:'ischio-jambiers',gA:'grand fessier',cA:'mollet',cB:'mollet',tA:'tibial antérieur',ab:'abdominaux',er:'érecteurs du rachis',la:'grand dorsal',tz:'trapèze',pe:'pectoraux',de:'deltoïde',bi:'biceps',tr:'triceps',fa:'fléchisseurs des doigts',ad:'adducteurs'};
+const LN={abdu:{gA:'moyen fessier'},late2:{ab:'obliques'},ehan:{qB:'psoas, droit fémoral'},leza:{qB:'psoas'},tors:{ab:'obliques'},eava:{fa:'fléchisseurs du poignet'},chio:{de:'épaules'},fili:{de:'arrière d’épaule'},sphi:{ab:'abdominaux, psoas'}};
+const labs=k=>{const s={};return(X[k].m||[]).map(c=>({c,t:(LN[k]||{})[c]||MN[c]})).filter(o=>!s[o.t]&&(s[o.t]=1))};
+const capt=k=>{const L=labs(k);return L.length?`<p class="cap">En rouge : ${L.map(o=>o.t).join(', ')}.</p>`:''};
+const mark=(x,y,ok)=>`<g transform="translate(${x},${y})"><circle r="6" fill="${ok?'#3f6470':'#b23a22'}"/><path d="${ok?'M-2.6 0l1.8 2.3l3.5-4.4':'M-2.3-2.3l4.6 4.6M2.3-2.3l-4.6 4.6'}" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const FT='font-family="EB Garamond,Georgia,serif"';
+const tx=(x,y,s,o)=>`<text x="${x}" y="${y}" font-size="6.4" ${FT} font-style="italic" text-anchor="middle" fill="${INK}" ${o||''}>${s}</text>`;
+@@ARROW@@
+const LAY={};
+const lead=key=>(LAY[key]||[]).map(o=>{const p=LT[o.c];return p?`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${o.lx} ${o.ly}" stroke="${INK}" stroke-width=".25" fill="none"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r=".7" fill="#fff" stroke="${INK}" stroke-width=".25"/>`:''}).join('');
+const wash=(bb)=>{const cx=(bb[0]+bb[2])/2,cy=(bb[1]+bb[3])/2;return`<g filter="url(#ws)"><ellipse cx="${cx}" cy="${cy}" rx="${(bb[2]-bb[0])/2+6}" ry="${Math.max(16,(bb[3]-bb[1])/2+2)}" fill="#9fc6cc" opacity=".5"/><ellipse cx="${cx}" cy="93.5" rx="${(bb[2]-bb[0])/2+14}" ry="4.6" fill="#e2c489" opacity=".8"/></g>`};
+/* grande planche : lavis, position de départ en filigrane, corps animé, annotations */
+const big=(k,l)=>{const x=gx(k,l),a=x.p[0],b=x.p[1],key=k+'|'+(l||'');
+ if(x.ref&&b){man(a[1],[]);const y0=Math.max(0,Math.min(LT.bb[1],(man(b[1],[]),LT.bb[1]))-12);return`<svg viewBox="0 ${y0} 200 ${116-y0}" role="img" aria-label="Schéma : ${x.n}">${[a,b].map((z,i)=>`<g transform="translate(${i*100},6)">${x.bg}${man(z[1],x.m)}${tx(50,104,z[0])}${mark(10,y0+2,x.inv?!i:!!i)}</g>`).join('')}</svg>`}
+ man((b||a)[1],x.m);const T=LT;let bb=T.bb.slice();if(b){man(a[1],[]);const q=LT.bb;bb=[Math.min(bb[0],q[0]),Math.min(bb[1],q[1]),Math.max(bb[2],q[2]),Math.max(bb[3],q[3])]}
+ const L=labs(k).filter(o=>T[o.c]),tall=bb[3]-bb[1]>56&&(bb[2]-bb[0])/2+5+Math.max(0,...labs(k).map(o=>o.t.length))*2.35<69,cx=(bb[0]+bb[2])/2;let vb;
+ if(tall){[0,1].forEach(s=>{let y=0;L.filter(o=>(T[o.c][0]>=cx)==!!s).sort((p,q)=>T[p.c][1]-T[q.c][1]).forEach(o=>{y=Math.max(T[o.c][1]-4,y+8,14);o.ly=y;o.lx=s?bb[2]+3:bb[0]-3;o.an=s?'start':'end'})});const y0=Math.max(-4,bb[1]-10);vb=[cx-69,y0,138,108-y0]}
+ else{let px=-99;L.sort((p,q)=>T[p.c][0]-T[q.c][0]).forEach(o=>{px=Math.max(T[o.c][0],px+40,12);o.lx=px;o.an='middle'});const ov=px-88;if(ov>0)L.forEach(o=>o.lx-=ov);const y=Math.max(10,bb[1]-9);L.forEach(o=>o.ly=y);vb=[-9,y-10,118,118-y]}
+ LAY[key]=L;const cap=b?(play?'1. '+a[0]:a[0]+', puis '+b[0].toLowerCase()):a[0];
+ return`<svg viewBox="${vb.join(' ')}" role="img" aria-label="Planche : ${x.n}${l?', '+x.t:''}">${wash(bb)}${x.bg}${b?`<g opacity=".24">${(LITE=1,man(a[1],[]))}</g>${(LITE=0,arrow(a[1],b[1]))}`:''}<g${b?` data-k="${k}" data-l="${l||''}"`:''}>${man(b&&play?a[1]:(b||a)[1],x.m,b&&play?0:1)}${lead(key)}</g>${L.map(o=>`<text x="${o.lx+(o.an==='start'?1.2:o.an==='end'?-1.2:0)}" y="${o.ly+(o.an==='middle'?-1.2:1.5)}" text-anchor="${o.an}" font-size="5.6" ${FT} fill="#b23a22">${o.t}</text>`).join('')}<text x="${tall?cx:50}" y="104" font-size="5.6" ${FT} font-style="italic" text-anchor="middle" fill="${INK}" data-lab="1">${cap}</text></svg>`};
+const thumb=(k,l)=>{const x=gx(k,l),z=x.ref?(x.inv?x.p[0]:x.p[1]):x.p[1]||x.p[0];LITE=1;const s=`<svg viewBox="-4 -4 110 104" aria-hidden="true">${x.bg}${man(z[1],x.m)}</svg>`;LITE=0;return s};
+@@TE@@
+const duo=t=>`<svg viewBox="0 0 224 122" role="img" aria-label="${t.no[0]} : à éviter. ${t.ok[0]} : à chercher.">${[t.no,t.ok].map((z,i)=>`<g transform="translate(${i*114},10)"><g clip-path="url(#cw)">${DEV}${man(z[1],['ab'])}</g>${tx(50,107,z[0])}${mark(10,4,!!i)}</g>`).join('')}<defs><clipPath id="cw"><rect x="0" y="-6" width="106" height="100"/></clipPath></defs></svg>`;

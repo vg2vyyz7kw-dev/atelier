@@ -1,0 +1,45 @@
+---
+// Une note de veille. Une page est construite pour chaque fichier Markdown de /contenu/veille.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { dateEnFrancais, minutesDeLecture } from '../../lib/lecture';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('veille');
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const d = note.data;
+---
+
+<Base titre={d.titre}>
+  <article>
+    <p class="etiquette">{d.genre ?? d.rubrique}</p>
+    <h1>{d.titre}</h1>
+    <p class="note">{dateEnFrancais(d.date)} · {minutesDeLecture(note.body ?? '')} min de lecture</p>
+    {d.a_retenir && <blockquote><p><strong>À retenir.</strong> {d.a_retenir}</p></blockquote>}
+    <Content />
+    {
+      d.question && d.reponse && (
+        <details class="carte">
+          <summary><strong>Teste-toi.</strong> {d.question}</summary>
+          <p>{d.reponse}</p>
+        </details>
+      )
+    }
+    {
+      d.sources.length > 0 && (
+        <>
+          <h2>Sources</h2>
+          <ul>
+            {d.sources.map((s) => (
+              <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.titre}</a></li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </article>
+</Base>

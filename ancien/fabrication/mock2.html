@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+@font-face{font-family:Caveat;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+@font-face{font-family:G;font-weight:400;src:url(node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2)}
+@font-face{font-family:G;font-weight:400;font-style:italic;src:url(node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2)}
+@font-face{font-family:G;font-weight:700;src:url(node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-700-normal.woff2)}
+body{margin:0;width:375px;background:#f2eee3;color:#2b2a26;font:17px/1.45 G}
+h1,h2,p,dl,dd{margin:0}svg{display:block;width:100%}.in{padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px 6px}.top h1{font:400 27px/1 G}.top span{font-style:italic}
+nav{display:flex;border-top:1px solid #2b2a26;border-bottom:1px solid #2b2a26;margin:0 20px}nav span{flex:1;text-align:center;padding:9px 0;font-size:16px}nav .on{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.st{font-style:italic;margin-top:20px;font-size:16px}.hx{display:flex;justify-content:space-between;align-items:baseline;margin-top:2px}h2{font:700 27px/1.1 G}.hx b{font:italic 400 20px G;color:#b5452c}
+dl{margin-top:8px;display:grid;grid-template-columns:86px 1fr;gap:3px 10px;font-size:16px;line-height:1.35}dt{font-style:italic;color:#5c5a52}
+.nx{margin-top:20px;border-top:1px solid #2b2a26;padding-top:2px}
+</style></head><body><script>
+const INK='#2b2a26',PAP='#f2eee3',SK='#ece5d5',RU='#b5452c',SL='#4f6b73',BO='#8d8674';
+const ik=(x,y,tx,ty,l,s)=>{let dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy)||1;if(d>2*l){tx=x+dx/d*2*l;ty=y+dy/d*2*l;dx=tx-x;dy=ty-y;d=2*l}const o=Math.sqrt(Math.max(0,l*l-d*d/4))*(s||1);return[[x,y],[x+dx/2+dy/d*o,y+dy/2-dx/d*o],[tx,ty]]};
+const dir=(a,l)=>[Math.sin(a*Math.PI/180)*l,Math.cos(a*Math.PI/180)*l],mid=(p,q,k)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k],f=p=>p[0].toFixed(1)+' '+p[1].toFixed(1),ad=(p,v,k)=>[p[0]+v[0]*k,p[1]+v[1]*k];
+const nr=(a,b,ref)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,v=[-dy/l,dx/l];return!ref||v[0]*ref[0]+v[1]*ref[1]>=0?v:[-v[0],-v[1]]};
+const tap=(a,b,w1,w2)=>{const n=nr(a,b);return`M${f(ad(a,n,w1))}L${f(ad(b,n,w2))}A${w2} ${w2} 0 0 1 ${f(ad(b,n,-w2))}L${f(ad(a,n,-w1))}A${w1} ${w1} 0 0 1 ${f(ad(a,n,w1))}Z`};
+const cur=(a,b,v,w)=>{const d=[b[0]-a[0],b[1]-a[1]];return`M${f(a)}C${f([a[0]+d[0]*.22+v[0]*w*1.3,a[1]+d[1]*.22+v[1]*w*1.3])} ${f([a[0]+d[0]*.7+v[0]*w,a[1]+d[1]*.7+v[1]*w])} ${f(b)}`};
+const mus=(a,b,ref,w,on,t0,t1,off)=>{const v=nr(a,b,ref),A=ad(mid(a,b,t0),v,off||0),B=ad(mid(a,b,t1),v,off||0);return`<path d="${cur(A,B,v,w)}${cur(B,A,v,-w*.18).replace('M'+f(B),'')}Z" fill="${on?RU:'#e8e0cf'}" fill-opacity="${on?.82:.9}" stroke="${INK}" stroke-width=".35"/>`+(on?[.2,.4,.6,.8]:[.33,.66]).map(k=>`<path d="${cur(A,B,v,w*k)}" fill="none" stroke="${on?'#5e1d10':INK}" stroke-width=".22" opacity="${on?.8:.3}"/>`).join('')};
+const bone=(a,b)=>`<path d="${tap(a,b,.9,.7)}" fill="${PAP}" stroke="${BO}" stroke-width=".35"/><circle cx="${a[0]}" cy="${a[1]}" r="1.5" fill="${PAP}" stroke="${BO}" stroke-width=".35"/><circle cx="${b[0]}" cy="${b[1]}" r="1.3" fill="${PAP}" stroke="${BO}" stroke-width=".35"/>`;
+const body=P=>{const h=P.h,n=ad(h,dir(P.t,25),1),H=ad(n,dir(P.t-6,9.5),1),sh=ad(n,dir(P.t,-2.5),1),lA=ik(h[0],h[1],P.A[0],P.A[1],17,1),lB=ik(h[0],h[1],P.B[0],P.B[1],17,1),ar=ik(sh[0],sh[1],P.a[0],P.a[1],12,-1);
+ const foot=(l,a)=>tap(ad(l[2],dir(a,-1.6),1),ad(l[2],dir(a,7.5),1),1.9,1.3);
+ const legS=(l,a)=>[tap(l[0],l[1],4.9,3.5),tap(l[1],l[2],3.5,2),foot(l,a)];
+ const head=`M${f(ad(H,[-1,5],1))}L${f(ad(H,[3,5.9],1))}L${f(ad(H,[4.5,3.2],1))}L${f(ad(H,[5.9,1.5],1))}L${f(ad(H,[4.5,-.6],1))}Z`;
+ const core=[tap(h,ad(h,dir(P.t,20),1),5.3,5.9),`M${f(ad(h,[-5.6,0],1))}a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0`,tap(ad(n,dir(P.t,-3),1),H,2.3,2.2),`M${f(ad(H,[-4.9,0],1))}a4.9 5.3 0 1 0 9.8 0a4.9 5.3 0 1 0 -9.8 0`,head];
+ const armS=[tap(ar[0],ar[1],2.5,2),tap(ar[1],ar[2],2,1.4),`M${f(ad(ar[2],[-1.8,1],1))}a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0`];
+ return{h,n,H,sh,lA,lB,ar,back:legS(lB,P.B[3]),front:[...core,...legS(lA,90)],arm:armS}};
+const sil=(L,o)=>`<g fill="${INK}" stroke="${INK}" stroke-width="${o||1}" stroke-linejoin="round">${L.map(d=>`<path d="${d}"/>`).join('')}</g><g fill="${SK}">${L.map(d=>`<path d="${d}"/>`).join('')}</g>`;
+const legM=(l,on)=>{const m=mid(l[0],l[2],.5),k=[l[1][0]-m[0],l[1][1]-m[1]],b=[-k[0],-k[1]],g1=ad(l[0],nr(l[0],l[1],b),4.2),up=nr(l[1],l[0]);
+ return bone(l[0],l[1])+bone(l[1],l[2])+`<ellipse cx="${ad(l[1],nr(l[0],l[1],k),2.6)[0]}" cy="${ad(l[1],nr(l[0],l[1],k),2.6)[1]}" rx="1.3" ry="1.6" fill="${PAP}" stroke="${BO}" stroke-width=".35"/>`
+ +mus(l[0],l[1],b,3,0,.12,.93,1)+mus(l[0],l[1],k,1.9,on,.3,.95,-.4)+mus(l[0],l[1],k,3.4,on,.06,.9,1)
+ +mus(ad(l[0],[up[1]*-0-2,-5.5],1),mid(l[0],l[1],.34),b,4.6,on,0,1,.6)
+ +mus(l[1],l[2],b,2.9,0,.02,.6,.5)+mus(l[1],l[2],b,1.5,0,.3,.82,.9)+mus(l[1],l[2],k,1.3,0,.08,.74,.9)+`<path d="M${f(ad(mid(l[1],l[2],.6),nr(l[1],l[2],b),1.6))}L${f(ad(l[2],nr(l[1],l[2],b),1.2))}" stroke="${INK}" stroke-width=".3"/>`};
+const fig=()=>{const P0=body({h:[53,54],t:176,A:[60,88],B:[27,72,1,-90],a:[66,38]}),P=body({h:[45,65],t:168,A:[60,88],B:[27,72,1,-90],a:[60,49]}),{h,n,sh,lA,lB,ar}=P,fr=nr(h,n,[1,0]),bk=[-fr[0],-fr[1]];
+ const ribs=[.62,.7,.78,.86].map(t=>{const c=mid(h,n,t);return`<path d="M${f(ad(c,bk,3.6))}Q${f(ad(ad(c,fr,1),nr(fr,[0,0]),0))} ${f(ad(mid(h,n,t-.05),fr,4.2))}" fill="none" stroke="${BO}" stroke-width=".35"/>`}).join('');
+ const kA=[lA[1][0]-mid(lA[0],lA[2],.5)[0],lA[1][1]-mid(lA[0],lA[2],.5)[1]],vq=nr(lA[0],lA[1],kA),Q=ad(mid(lA[0],lA[1],.5),vq,3.6),Hm=ad(mid(lA[0],lA[1],.55),vq,-3.6),G=ad(h,[-4.5,-1],1),Ca=ad(mid(lA[1],lA[2],.3),nr(lA[1],lA[2],[-kA[0],-kA[1]]),2.6),Ab=ad(mid(h,n,.38),fr,4);
+ const lab=(p,t,x,y,on,an)=>`<path d="M${f(p)}L${x} ${y}" stroke="${INK}" stroke-width=".3"/><circle cx="${p[0]}" cy="${p[1]}" r=".7" fill="${INK}"/><text x="${x+(an?-1.4:1.4)}" y="${y+1.7}" text-anchor="${an?'end':'start'}" font-size="5.6" font-family="Caveat" font-weight="700" fill="${on?RU:INK}">${t}</text>`;
+ return`<svg viewBox="-22 20 138 78"><defs><pattern id="dt" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".42" fill="${SL}"/></pattern><pattern id="ht" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 1H2.2" stroke="${INK}" stroke-width=".3"/></pattern><filter id="pc"><feTurbulence baseFrequency=".09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale=".7"/></filter></defs>
+ <ellipse cx="46" cy="93.5" rx="40" ry="3.4" fill="url(#dt)"/><path d="M0 93.2H104" stroke="${INK}" stroke-width=".6"/>
+ <g filter="url(#pc)"><g opacity=".3">${sil([...P0.back,...P0.front,...P0.arm],.7)}</g>
+ <path d="M15 76h19v17h-19z" fill="${PAP}" stroke="${INK}" stroke-width=".7"/><path d="M15 76h19v17h-19z" fill="url(#ht)" opacity=".5"/>
+ <g opacity=".62">${sil(P.back,.9)}${legM(lB,0)}</g>
+ ${sil(P.front,.9)}
+ <path d="M${f(ad(h,bk,3.4))}L${f(ad(n,bk,2.6))}" stroke="${BO}" stroke-width="1.5" stroke-dasharray="1.5 .8" fill="none"/>${ribs}<path d="M${f(ad(h,[-3.6,-4.6],1))}q4 -3.4 8 .6q-1 4 -4.4 4.6z" fill="${PAP}" stroke="${BO}" stroke-width=".35"/>
+ ${mus(h,n,bk,2.3,0,.1,.92,1.6)}${mus(h,n,fr,2.6,0,.1,.58,2.4)}${[.2,.32,.44].map(t=>`<path d="M${f(ad(mid(h,n,t),fr,2.5))}L${f(ad(mid(h,n,t),fr,4.9))}" stroke="${INK}" stroke-width=".3"/>`).join('')}${mus(h,n,fr,2.7,0,.64,.93,2.6)}
+ ${legM(lA,1)}
+ ${sil(P.arm,.9)}${bone(ar[0],ar[1])}${bone(ar[1],ar[2])}${mus(ar[0],ar[1],[1,0],1.5,0,.1,.9,.5)}${mus(ar[0],ar[1],[-1,0],1.4,0,.15,.9,.5)}${mus(ar[1],ar[2],[0,-1],1.2,0,.05,.7,.4)}${mus(ad(sh,[0,-2.2],1),mid(ar[0],ar[1],.5),[1,0],2,0,0,1,.3)}
+ <circle cx="${P.H[0]+2.8}" cy="${P.H[1]+.6}" r=".5" fill="${INK}"/><path d="M${f(ad(P.H,[-1.6,-.6],1))}q-1.6 1.6 0 3" fill="none" stroke="${INK}" stroke-width=".4"/></g>
+ ${lab(Ab,'abdominaux',86,58)}${lab(Q,'quadriceps',88,68,1)}${lab(Ca,'mollet',88,80)}${lab(G,'grand fessier',14,50,1,1)}${lab(Hm,'ischio-jambiers',12,62,0,1)}
+ <path d="M82 30q4.5 8 0 15m0 0l-.4-4.2m.4 4.2l3.4-2.4" fill="none" stroke="${RU}" stroke-width=".8" stroke-linecap="round"/></svg>`};
+const land=()=>`<svg viewBox="0 0 375 92"><defs><pattern id="d2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".9" fill="${SL}"/></pattern><pattern id="d3" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="${SL}"/></pattern></defs>
+ <circle cx="118" cy="40" r="15" fill="url(#d3)"/><circle cx="118" cy="40" r="15" fill="none" stroke="${INK}" stroke-width=".7"/>
+ <g fill="none" stroke="${SL}" stroke-width=".7">${[0,1,2,3,4].map(i=>`<path d="M${-10} ${58-i*7}Q${60+i*6} ${30-i*3} ${150-i*16} ${62-i*5}"/>`).join('')}</g>
+ <path d="M-5 62Q70 52 150 62T380 56" fill="none" stroke="${INK}" stroke-width="1"/><path d="M0 64Q70 54 150 64T375 58V92H0Z" fill="url(#d2)"/>
+ <g fill="none" stroke="${INK}" stroke-width=".8">${[0,1,2].map(i=>`<path d="M${20+i*40} ${72+i*6}q12 -4 24 0t24 0t24 0"/>`).join('')}<path d="M210 30q4 -4 8 0q4 -4 8 0M236 22q3 -3 6 0q3 -3 6 0"/></g>
+ <path d="M318 60L320.6 22H327.4L330 60Z" fill="${PAP}" stroke="${INK}" stroke-width=".9"/><path d="M319.2 45h9.6l-.7-9h-8.2Z" fill="${INK}"/><path d="M319.6 22h8.8v-2.4h-8.8ZM321.4 19.6v-6h5.2v6Z" fill="${PAP}" stroke="${INK}" stroke-width=".8"/><path d="M320.4 13.6l3.6-5l3.6 5Z" fill="${RU}"/><path d="M329 16l26 -6M329 17.5l26 4" stroke="${INK}" stroke-width=".5" stroke-dasharray="2 2"/>
+ ${[40,52,286,300,346].map(x=>`<path d="M${x} 62q-1 -8 -4 -11M${x+2} 62q1 -7 3.6 -9.4" fill="none" stroke="${INK}" stroke-width=".7"/>`).join('')}</svg>`;
+document.body.innerHTML=`<div class="top"><h1>Cap sur Oléron</h1><span>J-102</span></div>${land()}<nav><span class="on">Aujourd’hui</span><span>Plan</span><span>Exos</span><span>Guide</span></nav>
+<div class="in"><p class="st">Jambes fortes, exercice 1 sur 4</p><div class="hx"><h2>Squat bulgare</h2><b>3 × 8 par jambe</b></div></div>${fig()}
+<div class="in"><dl><dt>Comment</dt><dd>Pied arrière sur une chaise. Descends en 3 s, remonte en poussant dans le talon.</dd><dt>À sentir</dt><dd>La cuisse et la fesse de la jambe avant.</dd><dt>Attention</dt><dd>Le genou suit la direction du pied.</dd></dl>
+<div class="nx"><p class="st" style="margin-top:12px">Exercice 2 sur 4</p><div class="hx"><h2 style="opacity:.5">Mollet sur une jambe</h2></div></div></div><div style="height:18px"></div>`;
+</script></body></html>

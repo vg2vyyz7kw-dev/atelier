@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+@font-face{font-family:G;font-weight:400;src:url(node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2)}
+@font-face{font-family:G;font-weight:400;font-style:italic;src:url(node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2)}
+@font-face{font-family:G;font-weight:700;src:url(node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-700-normal.woff2)}
+body{margin:0;width:375px;background:#f4f0e6;color:#2b2a26;font:17px/1.45 G}
+h1,h2,p,dl,dd{margin:0}svg{display:block;width:100%}.in{padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px 4px}.top h1{font:400 27px/1 G}.top span{font-style:italic}
+nav{display:flex;border-top:1px solid #2b2a26;border-bottom:1px solid #2b2a26;margin:0 20px}nav span{flex:1;text-align:center;padding:9px 0;font-size:16px}nav .on{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.st{font-style:italic;margin-top:20px;font-size:16px}.hx{display:flex;justify-content:space-between;align-items:baseline;margin-top:2px}h2{font:700 27px/1.1 G}.hx b{font:italic 400 20px G;color:#b23a22}
+.cap{font-style:italic;font-size:15px;color:#5c5a52;text-align:center;margin-top:2px}
+dl{margin-top:12px;display:grid;grid-template-columns:86px 1fr;gap:3px 10px;font-size:16px;line-height:1.35}dt{font-style:italic;color:#5c5a52}
+.nx{margin-top:20px;border-top:1px solid #2b2a26}
+</style></head><body><script>
+const INK='#2b2a26',PAP='#f4f0e6',RU='#b23a22',SL='#4f6b73';
+const ik=(a,b,l,s)=>{let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1;if(d>2*l){b=[a[0]+dx/d*2*l,a[1]+dy/d*2*l];dx=b[0]-a[0];dy=b[1]-a[1];d=2*l}const o=Math.sqrt(Math.max(0,l*l-d*d/4))*s;return[a,[a[0]+dx/2+dy/d*o,a[1]+dy/2-dx/d*o],b]};
+const dir=(a,l)=>[Math.sin(a*Math.PI/180)*l,Math.cos(a*Math.PI/180)*l],ad=(p,v,k)=>[p[0]+v[0]*k,p[1]+v[1]*k],lp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],un=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/l,(b[1]-a[1])/l]};
+const nrm=(a,b,ref)=>{const u=un(a,b),v=[-u[1],u[0]];return v[0]*ref[0]+v[1]*ref[1]>=0?v:[-v[0],-v[1]]};
+const pf=(A,t)=>{const x=Math.max(0,Math.min(1,t))*(A.length-1),i=Math.min(A.length-2,Math.floor(x));return A[i]+(A[i+1]-A[i])*(x-i)};
+const cr=(p,open)=>{const n=p.length,g=i=>open?p[Math.max(0,Math.min(n-1,i))]:p[(i+n)%n];let d='M'+p[0][0].toFixed(2)+' '+p[0][1].toFixed(2);for(let i=0;i<(open?n-1:n);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);d+=`C${(b[0]+(c[0]-a[0])/6).toFixed(2)} ${(b[1]+(c[1]-a[1])/6).toFixed(2)} ${(c[0]-(e[0]-b[0])/6).toFixed(2)} ${(c[1]-(e[1]-b[1])/6).toFixed(2)} ${c[0].toFixed(2)} ${c[1].toFixed(2)}`}return d+(open?'':'Z')};
+const TH={F:[4.4,5.5,5.9,5.6,4.9,4.1,3.4,3,2.9],B:[5.6,5.6,5,4.5,4,3.5,3,2.7,2.6]},SHK={F:[2.9,2.6,2.3,2.1,1.9,1.7,1.5,1.4,1.4],B:[2.6,3.9,4.7,4.6,3.8,2.8,2,1.6,1.5]},UA={F:[2.3,2.6,3,2.9,2.5,2.1,1.9],B:[2.6,3.1,3.1,2.8,2.4,2,1.9]},FA={F:[2,2.5,2.4,2,1.6,1.4,1.3],B:[2,2.2,2.1,1.8,1.5,1.3,1.2]},TO={F:[4.4,4.9,5,5,5.5,6.4,6.9,6.3,4.4],B:[5.8,4.7,4,3.9,4.5,5.5,6,5.8,4.6]};
+const limb=(a,b,ref,P,c0,c1)=>{const n=nrm(a,b,ref),u=un(a,b),p=[];for(let i=0;i<=10;i++)p.push(ad(lp(a,b,i/10),n,pf(P.F,i/10)));p.push(ad(b,u,c1||1.2));for(let i=10;i>=0;i--)p.push(ad(lp(a,b,i/10),n,-pf(P.B,i/10)));p.push(ad(a,u,-(c0||1.2)));return cr(p)};
+/* faisceau musculaire : fuseau entre deux fractions du profil */
+const band=(a,b,ref,A,sg,t0,t1,i0,o1,c)=>{const n=nrm(a,b,ref),at=(u,k)=>{const t=t0+(t1-t0)*u,w=pf(A,t),e=Math.pow(Math.sin(Math.PI*u),.5),m=w*(i0+o1)/2,h=w*(o1-i0)/2*e;return ad(lp(a,b,t),n,sg*(m+h*k))};const o=[],i=[];for(let k=0;k<=12;k++){o.push(at(k/12,1));i.push(at(k/12,-1))}
+ const d=cr(o.concat(i.reverse()));return`<path d="${d}" fill="${c.f}" fill-opacity="${c.o}" stroke="${c.s}" stroke-width=".3" stroke-opacity=".8"/>`+[-.5,0,.5].map(k=>`<path d="${cr([...Array(13)].map((_,q)=>at(q/12,k)),1)}" fill="none" stroke="${c.s}" stroke-width=".16" opacity=".55"/>`).join('')};
+const PASS={f:'#c9977f',o:.5,s:'#7a5142'},ACT={f:'#c23a1f',o:.92,s:'#6b160a'},TEN={f:'#f3ebd6',o:1,s:'#9a8d76'};
+const loc=(C,fx,dn,P)=>P.map(q=>[C[0]+fx[0]*q[0]+dn[0]*q[1],C[1]+fx[1]*q[0]+dn[1]*q[1]]);
+const HEAD=[[0,-5.1],[-2.6,-4.6],[-4.5,-2.2],[-4.6,.6],[-3.6,3],[-2.7,5],[-2.9,8.6],[1.7,8.6],[1.6,5.6],[3,5.3],[3.9,4.6],[4,3.5],[4.4,3],[4.1,2.3],[5.3,1.7],[4.3,-.2],[4.4,-1.5],[4,-3.3],[2.4,-4.7]];
+const FOOT=[[-1.7,-1.8],[-2.3,.6],[-2.6,2.6],[-1,3.1],[3,3.1],[7.6,3.1],[9,2.6],[8.6,1.5],[5.6,.6],[3,-.6],[1.7,-1.9]];
+const pose=o=>{const h=o.h,u=dir(o.t,1),sh=ad(h,u,24),fr=[-u[1],u[0]][0]>0?[-u[1],u[0]]:[u[1],-u[0]],bk=[-fr[0],-fr[1]];
+ const lA=ik(h,o.A,18.5,1),lB=ik(h,o.B,18.5,1),s2=ad(sh,u,-2.6),ar=ik(s2,o.a,12,-1),hu=dir(o.t-7,1),Hc=ad(sh,hu,7.6);
+ const kn=l=>{const m=lp(l[0],l[2],.5);return[l[1][0]-m[0],l[1][1]-m[1]]};
+ const legS=(l,fa)=>{const k=kn(l),fx=dir(fa,1);return[limb(l[0],l[1],k,TH,2,1),limb(l[1],l[2],k,SHK,1.4,.6),cr(loc(l[2],fx,fa===90?[0,1]:[-fx[1],fx[0]],FOOT))]};
+ return{h,u,sh,s2,fr,bk,lA,lB,ar,kn,
+  back:legS(lB,o.fb),
+  front:[limb(h,sh,fr,TO,3,1.6),cr(loc(Hc,[-hu[1],hu[0]][0]>0?[-hu[1],hu[0]]:[hu[1],-hu[0]],[-hu[0],-hu[1]],HEAD)),...legS(lA,90)],
+  arm:[limb(ar[0],ar[1],[1,.3],UA,1.6,.8),limb(ar[1],ar[2],[0,-1],FA,.8,.4),cr(loc(ar[2],un(ar[1],ar[2]),nrm(ar[1],ar[2],[0,1]),[[-.6,-1.5],[2.6,-1.6],[4.4,-.6],[4.2,1],[2.2,1.7],[-.6,1.4]]))]}};
+const sil=(L,w,fill)=>`<g fill="${INK}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round">${L.map(d=>`<path d="${d}"/>`).join('')}</g><g fill="${fill}">${L.map(d=>`<path d="${d}"/>`).join('')}</g>`;
+const legM=(l,k,on)=>{const A=on?ACT:PASS,b=[-k[0],-k[1]];return band(l[0],l[1],k,TH.B,-1,.2,.95,.12,.9,PASS)
+ +band(l[0],l[1],k,TH.F,1,.04,.86,-.25,.5,A)+band(l[0],l[1],k,TH.F,1,.1,.9,.42,.95,A)+band(l[0],l[1],k,TH.F,1,.84,1.02,.2,.8,TEN)
+ +band(l[0],l[1],k,TH.B,-1,-.32,.34,-.1,.96,A)
+ +band(l[1],l[2],k,SHK.B,-1,.02,.6,.1,.95,PASS)+band(l[1],l[2],k,SHK.B,-1,.34,.8,.0,.8,PASS)+band(l[1],l[2],k,SHK.B,-1,.56,1.02,.25,.9,TEN)+band(l[1],l[2],k,SHK.F,1,.05,.72,.15,.92,PASS)};
+const fig=()=>{const P0=pose({h:[52,55],t:176,A:[64,91.6],B:[21,75],fb:-78,a:[60,36]}),P=pose({h:[43,69],t:167,A:[64,91.6],B:[21,75],fb:-78,a:[59,49]}),{h,sh,fr,bk,lA,lB,ar}=P,kA=P.kn(lA),kB=P.kn(lB);
+ const tgt=(a,b,ref,A,sg,t,k)=>ad(lp(a,b,t),nrm(a,b,ref),sg*pf(A,t)*k);
+ const T={ab:tgt(h,sh,fr,TO.F,1,.36,.7),er:tgt(h,sh,fr,TO.B,-1,.3,.6),qu:tgt(lA[0],lA[1],kA,TH.F,1,.45,.55),gl:tgt(lA[0],lA[1],kA,TH.B,-1,.04,.55),is:tgt(lA[0],lA[1],kA,TH.B,-1,.6,.55),ti:tgt(lA[1],lA[2],kA,SHK.F,1,.35,.55),de:ad(ar[0],[0,1],1.5)};
+ const lab=(p,t,x,y,on,l)=>`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${x} ${y}" stroke="${INK}" stroke-width=".22"/><circle cx="${p[0]}" cy="${p[1]}" r=".65" fill="${on?'#fff':INK}" stroke="${INK}" stroke-width=".25"/><text x="${x+(l?-1.2:1.2)}" y="${y+1.4}" text-anchor="${l?'end':'start'}" font-size="4.5" font-family="G" font-style="${on?'normal':'italic'}" fill="${on?RU:INK}">${t}</text>`;
+ return`<svg viewBox="-19 22 136 78"><defs>
+ <filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 .22" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+ <filter id="ws" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="4" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" result="d"/><feGaussianBlur in="d" stdDeviation=".5" result="b"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 .1" result="a"/><feComposite in="b" in2="a" operator="in"/></filter>
+ <filter id="pc"><feTurbulence baseFrequency=".12" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale=".45"/></filter>
+ <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .22 0"/></filter></defs>
+ <g filter="url(#ws)"><ellipse cx="48" cy="62" rx="33" ry="27" fill="#9fc6cc" opacity=".55"/><ellipse cx="50" cy="93" rx="46" ry="6" fill="#e2c489" opacity=".8"/></g>
+ <g filter="url(#pc)"><path d="M-8 95.2H110" stroke="${INK}" stroke-width=".5"/>
+ <g opacity=".28">${sil([...P0.back,...P0.front,...P0.arm],.5,PAP)}</g>
+ <path d="M8 78.4h23v2.6h-23zM10.5 81v14.2M28.5 81v14.2M10.5 88h18" fill="#eadfc8" stroke="${INK}" stroke-width=".6"/>
+ <g opacity=".7">${sil(P.back,.75,'#ece1cf')}<g filter="url(#wc)">${legM(lB,kB,0)}</g></g>
+ ${sil(P.front,.75,'#efe4d2')}
+ <g filter="url(#wc)">${band(h,sh,fr,TO.B,-1,.04,.5,.3,.92,PASS)}${band(h,sh,fr,TO.B,-1,.34,.9,.05,.92,PASS)}${band(h,sh,fr,TO.B,-1,.8,1.08,.2,.9,PASS)}
+ ${band(h,sh,fr,TO.F,1,.08,.6,.46,.94,PASS)}${band(h,sh,fr,TO.F,1,.12,.6,-.1,.4,PASS)}${band(h,sh,fr,TO.F,1,.62,.95,.2,.95,PASS)}
+ ${legM(lA,kA,1)}</g>
+ ${[.2,.33,.46].map(t=>{const a=tgt(h,sh,fr,TO.F,1,t,.5),b=tgt(h,sh,fr,TO.F,1,t,.92);return`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#f3ebd6" stroke-width=".5"/>`}).join('')}
+ ${sil(P.arm,.75,'#efe4d2')}<g filter="url(#wc)">${band(ar[0],ar[1],[1,.3],UA.F,1,.1,.95,.1,.92,PASS)}${band(ar[0],ar[1],[1,.3],UA.B,-1,.12,.95,.1,.92,PASS)}${band(ar[0],ar[1],[1,.3],UA.F,1,-.25,.5,-.9,.95,PASS)}${band(ar[1],ar[2],[0,-1],FA.F,1,.02,.7,.05,.92,PASS)}${band(ar[1],ar[2],[0,-1],FA.B,-1,.02,.7,.05,.92,PASS)}</g></g>
+ ${lab(T.er,'érecteurs du rachis',21,41,0,1)}${lab(T.gl,'grand fessier',18,55,1,1)}${lab(T.is,'ischio-jambiers',19,64,0,1)}
+ ${lab(T.de,'deltoïde',84,40)}${lab(T.ab,'abdominaux',84,55)}${lab(T.qu,'quadriceps',86,67,1)}${lab(T.ti,'tibial antérieur',84,82)}
+ <path d="M75 26q3.4 6.5 0 12.5m0 0l-.2-3.6m.2 3.6l2.9-2" fill="none" stroke="${RU}" stroke-width=".7" stroke-linecap="round"/>
+ <rect x="-19" y="22" width="136" height="78" filter="url(#gr)" opacity=".5"/></svg>`};
+const land=()=>`<svg viewBox="0 0 375 96"><defs><filter id="lw" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="4" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" result="d"/><feGaussianBlur in="d" stdDeviation="1.2" result="b"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 .05" result="a"/><feComposite in="b" in2="a" operator="in"/></filter></defs>
+ <g filter="url(#lw)"><rect x="20" y="6" width="300" height="34" fill="#b7d6da" opacity=".7"/><circle cx="118" cy="40" r="15" fill="#efc98a"/><path d="M-10 66Q70 50 150 62T385 54V74H-10Z" fill="#e2c489" opacity=".9"/><rect x="-10" y="68" width="395" height="30" fill="#6fa3ab" opacity=".85"/></g>
+ <g fill="none" stroke="${INK}" stroke-width=".6" opacity=".55">${[0,1,2,3].map(i=>`<path d="M-10 ${58-i*7}Q${60+i*6} ${30-i*3} ${150-i*16} ${62-i*5}"/>`).join('')}</g>
+ <path d="M-5 62Q70 52 150 62T380 56" fill="none" stroke="${INK}" stroke-width=".9"/>
+ <g fill="none" stroke="${INK}" stroke-width=".7">${[0,1,2,3].map(i=>`<path d="M${14+i*70} ${74+(i%2)*7}q12 -4 24 0t24 0t24 0"/>`).join('')}<path d="M210 30q4 -4 8 0q4 -4 8 0M236 22q3 -3 6 0q3 -3 6 0"/></g>
+ <path d="M318 60L320.6 22H327.4L330 60Z" fill="${PAP}" stroke="${INK}" stroke-width=".9"/><path d="M319.2 45h9.6l-.7-9h-8.2Z" fill="${INK}"/><path d="M319.6 22h8.8v-2.4h-8.8ZM321.4 19.6v-6h5.2v6Z" fill="${PAP}" stroke="${INK}" stroke-width=".8"/><path d="M320.4 13.6l3.6-5l3.6 5Z" fill="${RU}"/>
+ ${[40,52,286,300,346].map(x=>`<path d="M${x} 62q-1 -8 -4 -11M${x+2} 62q1 -7 3.6 -9.4" fill="none" stroke="${INK}" stroke-width=".7"/>`).join('')}</svg>`;
+document.body.innerHTML=`<div class="top"><h1>Cap sur Oléron</h1><span>J-102</span></div>${land()}<nav><span class="on">Aujourd’hui</span><span>Plan</span><span>Exos</span><span>Guide</span></nav>
+<div class="in"><p class="st">Jambes fortes, exercice 1 sur 4</p><div class="hx"><h2>Squat bulgare</h2><b>3 × 8 par jambe</b></div></div>${fig()}
+<p class="cap">Vue de profil. En rouge, les muscles moteurs.</p>
+<div class="in"><dl><dt>Comment</dt><dd>Pied arrière sur une chaise. Descends en 3 s, remonte en poussant dans le talon.</dd><dt>À sentir</dt><dd>La cuisse et la fesse de la jambe avant.</dd><dt>Attention</dt><dd>Le genou suit la direction du pied.</dd></dl>
+<div class="nx"><p class="st" style="margin-top:12px">Exercice 2 sur 4</p><div class="hx"><h2 style="opacity:.5">Mollet sur une jambe</h2></div></div></div><div style="height:18px"></div>`;
+</script></body></html>
