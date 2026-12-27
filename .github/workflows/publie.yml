@@ -1,0 +1,50 @@
+name: Publication
+
+# Construit le site et l'envoie sur la branche gh-pages, que GitHub Pages sert à l'adresse /atelier/.
+# Lancée à chaque changement sur main, à la main, ou par la tâche « Veille du jour » après la conversion.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'ancien/**'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication
+  cancel-in-progress: true
+
+jobs:
+  publie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Toujours le dernier état de main, y compris les notes que la tâche du matin vient d'enregistrer.
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Vérifie et construit
+        working-directory: site
+        env:
+          BASE_PATH: /atelier/
+        run: |
+          npm ci
+          npm run verif
+      - name: Envoie les pages sur gh-pages
+        working-directory: site/dist
+        run: |
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name "vg2vyyz7kw-dev"
+          git config user.email "vg2vyyz7kw-dev@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Site du $(date -u +%F)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" gh-pages

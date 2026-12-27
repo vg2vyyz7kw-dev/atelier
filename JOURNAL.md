@@ -3,6 +3,24 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 27 décembre 2026 : mise en ligne automatique
+
+**Ce qui change**
+
+- Le dépôt est public. Le site est servi à l'adresse `/atelier/`.
+- Une tâche « Publication » reconstruit et envoie les pages à chaque changement, et chaque matin après la conversion de la veille.
+- L'aperçu qui vivait sous `/training/nouveau/` renvoie désormais vers `/atelier/`.
+
+**Pourquoi**
+
+- Le site fabrique une page par article à l'avance : il faut donc le reconstruire quand de nouveaux articles arrivent.
+  Sans publication automatique, il fallait le faire à la main.
+
+**À lire pour comprendre**
+
+- `.github/workflows/publie.yml` : construire, vérifier, envoyer. Le site n'est envoyé que si les vérifications passent.
+- `.github/workflows/veille.yml` : comment une tâche en appelle une autre (`uses:`), et pourquoi c'est nécessaire.
+
 ## 27 décembre 2026 : l'habillage d'origine est repris
 
 **Ce qui change**

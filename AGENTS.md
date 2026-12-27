@@ -49,4 +49,5 @@ Dans `site/` :
 
 - Ajouter une dépendance sans le noter dans le journal avec sa raison.
 - Écrire dans `ancien/`.
-- Publier quoi que ce soit ailleurs que par la procédure décrite dans `README.md`.
+- Publier quoi que ce soit ailleurs que par la tâche « Publication » décrite dans `README.md`.
+- Écrire à la main sur la branche `gh-pages` : elle est remplacée à chaque publication.

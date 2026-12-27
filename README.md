@@ -43,7 +43,12 @@ Le texte, en Markdown.
 
 Les valeurs permises pour `rubrique` et `theme` sont dans `site/src/lib/listes.ts`.
 
-## Adresse du site
+## Adresse et mise en ligne
+
+Le site est servi par GitHub Pages à l'adresse `/atelier/`, depuis la branche `gh-pages`.
+
+- À chaque changement sur `main`, la tâche « Publication » vérifie, construit et envoie les pages.
+- Chaque matin, la tâche « Veille du jour » convertit les articles du jour puis lance la publication.
 
 Le site se construit pour une adresse donnée avec la variable `BASE_PATH` :
 

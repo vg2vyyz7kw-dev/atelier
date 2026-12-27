@@ -44,3 +44,8 @@ jobs:
             git commit -m "Veille du $(date -u +%F) : notes Markdown"
             git push
           fi
+
+  publie:
+    # Un envoi fait par une tâche GitHub ne déclenche pas les autres tâches : on appelle la publication ici.
+    needs: convertit
+    uses: ./.github/workflows/publie.yml
