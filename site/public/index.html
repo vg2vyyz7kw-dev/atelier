@@ -481,12 +481,14 @@ html[data-app=fil] main>.fdt{margin-top:2px}
 .prc{margin-bottom:26px}.prf>summary{display:block;position:relative;padding-right:30px}.prf>summary b{display:block}.prf>summary span{display:block;margin:4px 0 0;text-align:left;white-space:normal}.prf>summary::after{position:absolute;right:2px;top:14px}.prl{display:flex;align-items:center;box-sizing:border-box;width:100%;margin:0;padding:10px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;text-align:left;font:inherit;color:inherit}.prl i{flex:none;width:30px;height:30px;margin-right:12px;border-radius:50%;background:var(--soft);font:700 14px/30px var(--sans);font-style:normal;text-align:center}.prl b{display:block;font-size:17px;line-height:1.25}.prl .m{display:block;font:500 13px var(--sans)}.prl.lu i{background:#3f8a55;color:#fff}.prl.at{opacity:.62}.prn{margin-top:8px;font-size:15px}
 
 .fpl{display:block;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}.vk+.fpl{border-top:0;padding-top:0;margin-top:8px}.fpl i{display:block;font:700 11.5px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;font-style:normal}.fil .fpl b{margin-top:3px;font-size:19px;line-height:1.2}.fil .fpl .m{margin-top:2px;font:500 13.5px/1.3 var(--sans);color:var(--mut)}
+
+.k-cuisine{color:#7f8a5a}html[data-th=dark] .k-cuisine{color:#b9c48f}.cmo{margin:16px 2px 0;font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
 </style>
 <header><div class="top"><h1><button data-v="fil" aria-label="Cap sur Oléron : retour à l’accueil">Cap sur Oléron</button></h1><button id="thb" aria-label="Passer en mode clair ou sombre"><svg class="su" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.500z"/></svg><svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg></button><p id="left"></p></div><div class="minis" id="minis"><button class="mi-sport" data-mi="sport" data-v="jour"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg></span>Sport</button><button class="mi-veille" data-mi="veille" data-v="veille"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.5-4.5-2-8-2v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V5c-3.5 0-6 .5-8 2zM12 7v13"/></svg></span>Veille</button><a class="mi-dessin" data-mi="dessin" href="dessin/"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5zM14 7l3 3M4.5 19.5h15"/></svg></span>Dessin</a><button class="mi-offres" data-mi="offres" data-v="job"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5.5h6V8M4 13h16"/></svg></span>Offres</button></div><svg id="ridge" aria-hidden="true"></svg></header>
 <nav><div id="nav"></div></nav>
 <main id="main"><p>Chargement du plan. Si rien ne s’affiche, ouvre cette page dans Safari avec son lien, pas depuis un fichier téléchargé.</p></main>
 <div id="pl" style="display:none" role="region" aria-label="Lecteur de séance"></div>
-<footer><p class="thl">Apparence</p><div class="seg ths"><button data-th="auto">Auto</button><button data-th="light">Clair</button><button data-th="dark">Sombre</button></div><button id="anim"></button> <button id="bil">Copier mon bilan</button> <button id="rst">Restaurer un bilan</button><p id="syn2"></p><p id="ver">Version du 27 décembre, 18 h 38</p></footer>
+<footer><p class="thl">Apparence</p><div class="seg ths"><button data-th="auto">Auto</button><button data-th="light">Clair</button><button data-th="dark">Sombre</button></div><button id="anim"></button> <button id="bil">Copier mon bilan</button> <button id="rst">Restaurer un bilan</button><p id="syn2"></p><p id="ver">Version du 27 décembre, 19 h 03</p></footer>
 <script>
 {
   const D0 = [2026, 11, 21], day = (i) => new Date(D0[0], D0[1], D0[2] + i, 12), N = 105, RACE = 103;
@@ -1574,7 +1576,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
   rebuild();
   const MX = 770;
   const $ = (i) => document.getElementById(i);
-  let cur = clamp(today), v = { sport: "jour", veille: "veille", offres: "job", listes: "veille", parcours: "veille", biblio: "veille", quiz: "veille" }[(location.hash || "").slice(1)] || "fil", mo = day(cur).getMonth(), ses = null, exo = null, grp = "jambes", FQ = "", FW = "", tw = 0, SY = "";
+  let cur = clamp(today), v = { sport: "jour", cuisine: "cuisine", veille: "veille", offres: "job", listes: "veille", parcours: "veille", biblio: "veille", quiz: "veille" }[(location.hash || "").slice(1)] || "fil", mo = day(cur).getMonth(), ses = null, exo = null, grp = "jambes", FQ = "", FW = "", tw = 0, SY = "";
   const phase = (w) => w === 15 ? "semaine de course" : w > 12 ? "affûtage" : EASY.includes(w) ? "semaine allégée" : w < 5 ? "base" : w === 12 ? "pic" : "spécifique";
   const rel = (i) => i === today ? "Aujourd’hui" : i === today + 1 ? "Demain" : i === today - 1 ? "Hier" : "";
   const NM = { run: "Course", bloc: "Bloc", renfo: "Renfo et abdos", calm: "Étirements" };
@@ -3027,7 +3029,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
       return '<div class="ts"><div><b>'.concat(t[1], '</b><p class="m">').concat(t[4], '</p></div><div class="sp">').concat(vs.map((z, i) => '<i style="height:'.concat(z ? Math.max(8, z / mx * 100) : 4, '%" class="').concat(i === tw ? "on" : "").concat(z ? "" : " no", '"><span>').concat(z || "", "</span></i>")).join(""), '</div><div class="stp"><button data-te="').concat(t[0], '" data-dl="').concat(-t[3], '" aria-label="Moins">−</button><b>').concat(x[t[0]] ? x[t[0]] + " " + t[2] : "à noter", '</b><button data-te="').concat(t[0], '" data-dl="').concat(t[3], '" aria-label="Plus">+</button></div>').concat(t[5] ? '<p class="m">Ici, moins il y a d’essais, mieux c’est.</p>' : "", "</div>");
     }).join("");
   };
-  const sub = () => '<div class="sub">'.concat([["sem", "Semaine"], ["mois", "Mois"], ["vol", "Volume"], ["prog", "Progrès"]].map((x) => '<button data-v="'.concat(x[0], '" ').concat(v === x[0] ? 'aria-current="page"' : "", ">").concat(x[1], "</button>")).join(""), "</div>");
+  const sub = () => '<div class="sub">'.concat([["sem", "Semaine"], ["mois", "Mois"], ["vol", "Volume"], ["prog", "Progrès"], ["guide", "Guide"]].map((x) => '<button data-v="'.concat(x[0], '" ').concat(v === x[0] ? 'aria-current="page"' : "", ">").concat(x[1], "</button>")).join(""), "</div>");
   const A = (u, t) => '<a href="'.concat(u, '">').concat(t, "</a>");
   const GU = [
     ["risk", "Ce qui peut faire rater ce plan", [
@@ -3115,7 +3117,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
         return (g ? '<p class="gap"><b>Délai conseillé.</b> '.concat(g, "</p>") : "") + fold("S" + cur + "-" + s.k, ico(s.c), s.b, s.m ? hm(s.m) : "", (s.c === "run" && s.m && !s.free ? prof(s, p.w) : "") + (li.length ? '<ul class="li">'.concat(li.map((z) => "<li>".concat(z, "</li>")).join(""), "</ul>") : "") + (s.c === "bloc" && (s.b === "Bloc en dévers" || s.b === "Bloc technique") ? tech(TE[(TI(p.w) + (s.b === "Bloc en dévers" ? 0 : 2)) % 4], 1) : "") + (s.k === "tests" ? tests() : "") + (L.length && s.k !== "tests" ? '<button class="cta" data-pl="'.concat(s.k, '">').concat(on ? "Séance en cours" : "Lancer la séance", '</button><p class="m pli">En plein écran : décompte, bips et aperçu de l’exercice suivant.</p>') : "") + L.map((k, z) => exB(k, s, z, cur)).join("") + (s.m && cur <= today ? '<div class="nt">'.concat(l2 ? '<p class="m">Noté : '.concat(hm(l2.d), ", effort ").concat(l2.e || "?", " sur 10").concat(l2.p ? ", douleur " + PN[l2.p].toLowerCase() : "", ".</p>") : "", '<button class="cta alt" data-open="').concat(s.k, '">').concat(l2 ? "Modifier la note" : "Séance finie : noter", '</button><button class="lnk qd" data-qd="').concat(s.k, '">').concat(sDn(cur, s) ? "Marquer comme pas faite" : "Juste cocher comme faite", "</button></div>") : "") + swUI(s) + mvUI(s, l2), s.m ? sDn(cur, s) : null, "s-b-" + s.k, q === first || on || MV === cur + "." + s.k);
       };
       const tp = tipsOf(cur);
-      return go(cap(J[d.getDay()]) + " " + d.getDate() + " " + M[d.getMonth()].replace("décembre", "déc.").replace("janvier", "janv.").replace("février", "févr."), (r ? r + ", " : "") + "semaine " + p.w + ", " + phase(p.w)) + '<div class="wkp"><p>Semaine '.concat(p.w, " : <b>").concat(hm(W[p.w - 1].ok), "</b> faites sur ").concat(hm(W[p.w - 1].tot), '</p><div class="vbar"><i style="width:').concat(Math.min(100, W[p.w - 1].tot ? W[p.w - 1].ok / W[p.w - 1].tot * 100 : 0).toFixed(0), '%"></i></div></div>') + (W8.length > 1 ? '<p class="sum">'.concat(hm(x.tot), " de sport en ").concat(W8.length, " séances. Touche une ligne pour l’ouvrir.</p>") : "") + (sj(cur).m === "fatigue" || sj(cur).m === "douleur" ? '<p class="no">'.concat(p.note, "</p>") : "") + pilot(cur)[0] + '<h3 class="dh">Corps</h3>' + (WN[p.w - 1] || []).filter((x2) => x2[0] === cur).map((x2) => '<p class="al wn">'.concat(x2[1], "</p>")).join("") + p.s.map(sec).join("") + fxUI() + '<h3 class="dh">Esprit</h3>' + fold("V" + cur, icx("news"), "Veille du jour", veSub(cur), veBrief(cur), veAll(cur)) + '<h3 class="dh">Autour</h3>' + fold("T" + cur, icx("tip"), "Conseils du jour", tp.length + " astuces", '<ul class="tp">'.concat(tp.map((t) => "<li><b>".concat(t[0], ".</b> ").concat(t[1], "</li>")).join(""), "</ul>")) + fold("E" + cur, icx("eat"), "Repas et recettes", food(cur)[1], meal(cur) + (p.lg ? fuel(150) : "") + '<p style="margin-top:14px"><b>Idées pour aujourd’hui</b></p>' + recDay(cur) + '<button class="lnk" data-goto="eat">Toutes les recettes</button>') + fold("Z" + cur, icx("zzz"), "Sommeil de ce soir", "", zz(cur)) + (pilot(cur)[1] ? fold("A" + cur, icx("adj"), cur === today ? "Adapter ma journée" : "Adapter cette journée", { fatigue: "Fatigué", douleur: "Douleur" }[sj(cur).m] || (kOf(cur) === "n" ? "Pas fait" : ""), pilot(cur)[1]) : "");
+      return go(cap(J[d.getDay()]) + " " + d.getDate() + " " + M[d.getMonth()].replace("décembre", "déc.").replace("janvier", "janv.").replace("février", "févr."), (r ? r + ", " : "") + "semaine " + p.w + ", " + phase(p.w)) + '<div class="wkp"><p>Semaine '.concat(p.w, " : <b>").concat(hm(W[p.w - 1].ok), "</b> faites sur ").concat(hm(W[p.w - 1].tot), '</p><div class="vbar"><i style="width:').concat(Math.min(100, W[p.w - 1].tot ? W[p.w - 1].ok / W[p.w - 1].tot * 100 : 0).toFixed(0), '%"></i></div></div>') + (W8.length > 1 ? '<p class="sum">'.concat(hm(x.tot), " de sport en ").concat(W8.length, " séances. Touche une ligne pour l’ouvrir.</p>") : "") + (sj(cur).m === "fatigue" || sj(cur).m === "douleur" ? '<p class="no">'.concat(p.note, "</p>") : "") + pilot(cur)[0] + '<h3 class="dh">Corps</h3>' + (WN[p.w - 1] || []).filter((x2) => x2[0] === cur).map((x2) => '<p class="al wn">'.concat(x2[1], "</p>")).join("") + p.s.map(sec).join("") + fxUI() + '<h3 class="dh">Esprit</h3>' + fold("V" + cur, icx("news"), "Veille du jour", veSub(cur), veBrief(cur), veAll(cur)) + '<h3 class="dh">Autour</h3>' + fold("T" + cur, icx("tip"), "Conseils du jour", tp.length + " astuces", '<ul class="tp">'.concat(tp.map((t) => "<li><b>".concat(t[0], ".</b> ").concat(t[1], "</li>")).join(""), "</ul>")) + fold("E" + cur, icx("eat"), "Repas et recettes", food(cur)[1], meal(cur) + (p.lg ? fuel(150) : "") + '<p style="margin-top:14px"><b>Idées pour aujourd’hui</b></p>' + recDay(cur) + '<button class="lnk" data-v="cuisine">Toutes les recettes</button>') + fold("Z" + cur, icx("zzz"), "Sommeil de ce soir", "", zz(cur)) + (pilot(cur)[1] ? fold("A" + cur, icx("adj"), cur === today ? "Adapter ma journée" : "Adapter cette journée", { fatigue: "Fatigué", douleur: "Douleur" }[sj(cur).m] || (kOf(cur) === "n" ? "Pas fait" : ""), pilot(cur)[1]) : "");
     },
     veille() {
       return veTab();
@@ -3191,8 +3193,55 @@ html[data-app=fil] main>.fdt{margin-top:2px}
   };
   V.job = () => veJob();
   V.dessin = () => veDes();
+  Object.assign(SETS, {
+    etirM1: ["chaa", "chien", "ehan", "leza", "yogi", "fili"],
+    etirM2: ["yogi", "leza", "ehan", "pinc", "pige", "papi"],
+    etirM3: ["eepa", "chaa", "fili", "chio", "pecp", "dors"],
+    etirM4: ["enfa", "sphi", "tors", "bebe", "papi", "jamu"],
+    mxA: ["plan", "late2", "dead", "shtp"],
+    mxD: ["bird", "dead", "pont", "supe", "ours"],
+    mxH: ["pomp", "efac", "epre", "ebrt", "dips"],
+    mxP: ["pogo", "moll", "step", "etke", "abdu"],
+    mxV: ["pogo", "glis", "pont", "pomp", "plan", "bird"]
+  });
+  Object.assign(SEQ, {
+    etirM1: ["Réveil en mouvement", ["Une fois, sans pause : chaque posture s’enchaîne avec la suivante.", "Bouge doucement dans chaque position plutôt que de rester figé."]],
+    etirM2: ["Hanches mobiles", ["Avant une course ou après une journée assis.", "Respire dans chaque posture, sans forcer l’amplitude."]],
+    etirM3: ["Épaules et dos du grimpeur", ["Avant ou après le bloc. L’élastique d’abord, pour réveiller les épaules."]],
+    etirM4: ["Le soir, au sol", ["Avant de dormir : lumière basse, respiration longue.", "Tout se fait allongé ou à genoux."]],
+    mxA: ["Gainage express", ["Sans matériel. 2 tours, 45 s de repos entre les tours."]],
+    mxD: ["Dos tranquille", ["Lent et contrôlé : un dos qui travaille est un dos qui va mieux.", "Douleur qui irradie dans la jambe : arrête et parles-en à un médecin."]],
+    mxH: ["Haut du corps à l’élastique", ["2 tours. Équilibre la grimpe : on pousse autant qu’on tire."]],
+    mxP: ["Pieds, chevilles et genoux du coureur", ["2 tours. Les bonds en premier, frais."]],
+    mxV: ["Sans matériel, n’importe où", ["Pour les jours de voyage : un tapis ou une serviette suffit. 2 tours."]]
+  });
+  FAMS.splice(4, 0, ["Mobilité en mouvement", ["etirM1", "etirM2", "etirM3", "etirM4"]], ["Séances toutes prêtes", ["mxA", "mxD", "mxP", "mxH", "mxV"]]);
+  RCP.push(
+    ["midi", "Buddha bowl pois chiches rôtis, boulgour, carottes", 30, "environ 22 g", "150 g de pois chiches cuits, 60 g de boulgour cru, 1 carotte, 1/2 avocat, 1 c. à s. de tahini, citron, paprika", ["Rôtis les pois chiches 20 min à 200 °C avec huile et paprika.", "Cuis le boulgour 10 min.", "Râpe la carotte, coupe l’avocat, arrose de tahini allongé au citron."]],
+    ["midi", "Pâtes complètes aux lentilles, tomate et basilic", 20, "environ 28 g", "80 g de pâtes complètes crues, 100 g de lentilles vertes cuites, 200 g de coulis de tomate, ail, basilic, parmesan ou levure maltée", ["Cuis les pâtes.", "Chauffe coulis, ail et lentilles 8 min.", "Mélange, basilic et parmesan au moment de servir."]],
+    ["soir", "Shakshuka aux pois chiches", 25, "environ 24 g", "2 œufs, 100 g de pois chiches cuits, 1/2 poivron, 1/2 oignon, 200 g de tomates concassées, cumin, pain complet", ["Fais revenir oignon et poivron 5 min, ajoute tomates, pois chiches et cumin, laisse 8 min.", "Creuse deux puits, casse les œufs, couvre 6 min.", "Sers avec le pain."]],
+    ["soir", "Gratin de chou-fleur, haricots blancs et emmental", 35, "environ 26 g", "1/2 chou-fleur, 150 g de haricots blancs cuits, 40 g d’emmental râpé, 100 ml de lait, muscade", ["Cuis le chou-fleur 10 min à la vapeur.", "Mets-le dans un plat avec les haricots, le lait et la muscade, couvre de fromage.", "20 min au four à 200 °C."]],
+    ["soir", "Soupe miso, tofu, nouilles et légumes", 15, "environ 20 g", "1 c. à s. de miso, 100 g de tofu ferme, 50 g de nouilles de riz, 1 poignée d’épinards, 1 carotte, 1 oignon nouveau", ["Chauffe 500 ml d’eau avec la carotte en fines rondelles 5 min.", "Ajoute nouilles, tofu en dés et épinards 3 min.", "Hors du feu, délaie le miso dans un peu de bouillon puis verse."]],
+    ["coll", "Pain complet, beurre de cacahuète et banane", 3, "environ 10 g", "2 tranches de pain complet, 1 c. à s. de beurre de cacahuète, 1 banane", ["Tartine, ajoute la banane en rondelles."]],
+    ["coll", "Fromage blanc, fruits rouges et noix", 3, "environ 15 g", "200 g de fromage blanc ou de skyr, 1 poignée de fruits rouges surgelés, quelques noix", ["Mélange. Les fruits surgelés décongèlent en 10 min."]]
+  );
+  const MKEY = ["midi", "coll", "soir", "veil", "long"];
+  const recPick = (i) => {
+    const f = P[i].f, m = RD[f] || ["midi", "soir"];
+    return m.map((k, q) => {
+      const L = RCP.filter((r) => r[0] === k);
+      return [k, L[(i + q) % L.length]];
+    });
+  };
+  V.cuisine = () => {
+    const c = clamp(today), R = recPick(c);
+    let o = '<h2>Cuisine</h2><p class="vst">Végétarien, sans poudre. Quantités pour une personne, protéines approximatives.</p><h3 class="lih">Aujourd’hui · '.concat(esc(P[c].s.filter((s) => s.m)[0] ? P[c].s.filter((s) => s.m).map((s) => s.b.toLowerCase()).join(", ") : "repos"), "</h3>") + R.map((z) => '<p class="m cmo">'.concat(RM[z[0]], "</p>") + recV(z[1])).join("");
+    o += '<div class="xfr vrf"><div class="xsc">'.concat([["", "Tout"]].concat(MKEY.map((k) => [k, RM[k]])).map((z) => '<button data-cuf="'.concat(z[0], '" aria-pressed="').concat(CUF === z[0], '">').concat(z[1], "</button>")).join(""), "</div></div>") + MKEY.filter((k) => !CUF || CUF === k).map((k) => '<h3 class="lih">'.concat(RM[k], " · ").concat(RCP.filter((r) => r[0] === k).length, "</h3>") + RCP.filter((r) => r[0] === k).map(recV).join("")).join("");
+    return o;
+  };
+  let CUF = "";
   const PV = ["sem", "mois", "vol", "prog"];
-  const QI = { "jour": '<path d="M4 11l8-6.5 8 6.5M6 10v9h12v-9M10 19v-5h4v5"/>', "sport": '<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>', "veille": '<path d="M12 7c-2-1.5-4.5-2-8-2v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V5c-3.5 0-6 .5-8 2zM12 7v13"/>', "dessin": '<path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5zM14 7l3 3M4.5 19.5h15"/>', "offres": '<path d="M4 8h16v11H4zM9 8V5.5h6V8M4 13h16"/>', "mur": '<path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/>', "parcours": '<path d="M5 19c4 0 3-6 7-6s3-6 7-6"/><circle cx="5" cy="19" r="1.5"/><circle cx="19" cy="7" r="1.5"/>', "series": '<path d="M5 7h10v12H5zM8 4h11v12"/>', "biblio": '<path d="M4 20h16M6 20V6h3v14M11 20V4h3v16M15.5 20l-1-13 3-.4 1.5 13.4"/>', "quiz": '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9M12 16.6v.1"/>', "gardes": '<path d="M7 4h10v16l-5-3.5L7 20z"/>', "avoir": '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/>', "retenues": '<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/>', "postule": '<path d="M20 4L3.5 11l6 2.5 2.5 6zM9.5 13.5L20 4"/>', "entretien": '<path d="M4 5h16v11H10l-4 3.5V16H4z"/>' }, NV0 = { "jour": '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>', "sem": '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>', "exos": '<path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/>', "guide": '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>' };
+  const QI = { "jour": '<path d="M4 11l8-6.5 8 6.5M6 10v9h12v-9M10 19v-5h4v5"/>', "sport": '<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>', "veille": '<path d="M12 7c-2-1.5-4.5-2-8-2v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V5c-3.5 0-6 .5-8 2zM12 7v13"/>', "dessin": '<path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5zM14 7l3 3M4.5 19.5h15"/>', "offres": '<path d="M4 8h16v11H4zM9 8V5.5h6V8M4 13h16"/>', "mur": '<path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/>', "parcours": '<path d="M5 19c4 0 3-6 7-6s3-6 7-6"/><circle cx="5" cy="19" r="1.5"/><circle cx="19" cy="7" r="1.5"/>', "series": '<path d="M5 7h10v12H5zM8 4h11v12"/>', "biblio": '<path d="M4 20h16M6 20V6h3v14M11 20V4h3v16M15.5 20l-1-13 3-.4 1.5 13.4"/>', "quiz": '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9M12 16.6v.1"/>', "gardes": '<path d="M7 4h10v16l-5-3.5L7 20z"/>', "avoir": '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/>', "retenues": '<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/>', "postule": '<path d="M20 4L3.5 11l6 2.5 2.5 6zM9.5 13.5L20 4"/>', "entretien": '<path d="M4 5h16v11H10l-4 3.5V16H4z"/>', "cuisine": '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.500-3 4-3 7v4h3"/>' }, NV0 = { "jour": '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>', "sem": '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>', "exos": '<path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/>', "guide": '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>' };
   const APP = () => v === "fil" ? "fil" : v === "veille" ? "veille" : v === "job" ? "offres" : "sport";
   const NB = (at, ic, lab, on, n) => "<button ".concat(at).concat(on ? ' aria-current="page"' : "", '><svg viewBox="0 0 24 24" aria-hidden="true">').concat(ic, "</svg><span>").concat(lab, "</span>").concat(n ? '<i class="nb">'.concat(n, "</i>") : "", "</button>");
   const navB = () => {
@@ -3201,7 +3250,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
     let o = "";
     if (a !== "fil") {
       o = '<button class="maison" data-v="fil" aria-label="Retour à l’accueil"><svg viewBox="0 0 24 24" aria-hidden="true">'.concat(QI.jour, "</svg><span>Accueil</span></button>");
-      if (a === "sport") o += NB('data-v="jour"', NV0.jour, "Séance", v === "jour" || v === "seance") + NB('data-v="sem"', NV0.sem, "Plan", PV.indexOf(v) >= 0) + NB('data-v="exos"', NV0.exos, "Exos", v === "exos" || v === "exo") + NB('data-v="guide"', NV0.guide, "Guide", v === "guide");
+      if (a === "sport") o += NB('data-v="jour"', NV0.jour, "Séance", v === "jour" || v === "seance") + NB('data-v="sem"', NV0.sem, "Plan", PV.indexOf(v) >= 0 || v === "guide") + NB('data-v="exos"', NV0.exos, "Exos", v === "exos" || v === "exo") + NB('data-v="cuisine"', QI.cuisine, "Cuisine", v === "cuisine");
       else if (a === "veille") {
         const s = VS === "of" ? "ed" : VS;
         o += NB('data-vs="ed"', QI.veille, "Édition", s === "ed") + NB('data-vs="arch"', QI.biblio, "Biblio", s === "arch") + NB('data-vs="quiz"', QI.quiz, "Quiz", s === "quiz", vDue().length) + NB('data-vs="kp"', QI.gardes, "Listes", s === "kp");
@@ -3237,6 +3286,10 @@ html[data-app=fil] main>.fdt{margin-top:2px}
       } else if (R.length) o += '<b>C’est fait pour aujourd’hui</b><span class="m">'.concat(R.map((s) => s.b).join(", "), '</span><button class="cta alt" data-v="sem">Voir la semaine</button>');
       else o += "<b>".concat(S2[0] ? S2[0].b : "Repos", '</b><span class="m">Pas de séance aujourd’hui.</span><button class="cta alt" data-v="sem">Voir la semaine</button>');
       o += "</div>";
+    }
+    {
+      const R = recPick(cur);
+      if (R.length) o += '<p class="titre-m">À table</p><button class="fil" data-v="cuisine"><span class="vk"><span class="vg k-cuisine">Cuisine</span><span>'.concat(R.length, " repas · végétarien</span></span>").concat(R.map((z) => '<span class="fpl"><i>'.concat(RM[z[0]], "</i><b>").concat(esc(z[1][1]), '</b><span class="m">').concat(z[1][2], " min · protéines ").concat(esc(z[1][3]), "</span></span>")).join(""), "</button>");
     }
     if (PRC && Array.isArray(PRC.parcours) && PRC.pistes) {
       const rows = Object.keys(PRC.pistes).map((ps) => {
@@ -3536,6 +3589,13 @@ html[data-app=fil] main>.fdt{margin-top:2px}
       draw();
       const e9 = $("dte-" + t.dte);
       if (e9) scrollTo(0, e9.getBoundingClientRect().top + scrollY - 70);
+      return;
+    }
+    if (t.cuf !== void 0) {
+      CUF = t.cuf;
+      const y = scrollY;
+      draw();
+      scrollTo(0, y);
       return;
     }
     if (t.vgo2) {
@@ -4328,7 +4388,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
     try {
       fetch("version.txt?" + Date.now(), { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((t) => {
         t = (t || "").trim();
-        if (/^\d{9,11}$/.test(t) && +t > 1798393093 && sessionStorage.getItem("cap-ver") !== t) {
+        if (/^\d{9,11}$/.test(t) && +t > 1798394611 && sessionStorage.getItem("cap-ver") !== t) {
           sessionStorage.setItem("cap-ver", t);
           location.replace(location.pathname + "?v=" + t);
         }

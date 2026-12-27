@@ -3,6 +3,19 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 27 décembre 2026, soir : exos, cuisine, piste Argent
+
+**Ce qui change**
+
+- Exos : deux familles d'enchaînements guidés. « Mobilité en mouvement » (réveil, hanches, épaules du grimpeur,
+  le soir) et « Séances toutes prêtes » (gainage express, dos tranquille, pieds et genoux du coureur, haut du corps
+  à l'élastique, sans matériel). Elles réutilisent les exercices dessinés existants.
+- Cuisine : écran dans la barre de Sport (à la place de Guide, qui passe dans les onglets du Plan), carte
+  « À table » sur l'accueil, 23 recettes.
+- Veille : piste « Argent » dans les parcours, un mardi sur deux à partir du 5 janvier (10 leçons).
+
+**Après ça : gel des nouveautés**, sauf le suivi de consommation électrique, prévu avec le Raspberry Pi.
+
 ## 27 décembre 2026, nuit : apprendre dans l'ordre, noter, garder des références
 
 **Ce qui change**
