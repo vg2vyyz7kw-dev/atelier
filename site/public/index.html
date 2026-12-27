@@ -465,12 +465,26 @@ html[data-app=fil] nav{display:none}html[data-app=fil] main{padding-bottom:60px}
 .k-sport{color:var(--run)}.k-veille{color:#4f7a5a}.k-dessin{color:var(--bloc)}.k-offres{color:#a8791f}
 html[data-th=dark] .k-veille{color:#a9c3a0}html[data-th=dark] .k-offres{color:#e0b352}
 html[data-app=fil] main>.fdt{margin-top:2px}
+
+/* références, listes, notes, parcours */
+.vrfb{margin-top:22px;padding:14px 16px;border-radius:16px;background:var(--soft)}.vrfb>b{display:block;font:700 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.vrfi{padding:10px 0;border-top:1px solid var(--line)}.vrfb>b+.vrfi{border-top:0}.vrfi p{margin:3px 0 0;font-size:17px;line-height:1.3}.vrfi p.m{font-size:15.5px}.vrfi .lnk{margin-top:6px}.vrfi .lnk[disabled]{color:var(--mut);text-decoration:none}
+.lkd{font:700 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--bloc)}
+.vnob{margin-top:22px}.vnob label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}.vnob label b{font:700 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}.vnob label span{font:500 13px var(--sans);color:var(--mut)}
+.vnob textarea,.lav,.lnf input,.lnf select{display:block;box-sizing:border-box;width:100%;margin:0;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:17px/1.4 var(--ser);-webkit-appearance:none;appearance:none}
+.vnob textarea{min-height:108px;resize:vertical}
+.lic{margin-top:14px;padding:15px 16px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh1)}.lic h3{font-size:22px;line-height:1.16;margin:5px 0 2px}.lik{display:flex;justify-content:space-between;margin:0;font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--bloc)}.lik i{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;color:var(--mut)}
+.liw{margin:6px 0 0;font-size:16px;line-height:1.4}.lis{margin-top:12px}.lis button{font-size:14px}.lav{margin-top:10px;font-size:16px}.lif{display:flex;justify-content:space-between;margin-top:8px}.ls-f h3{color:var(--mut)}
+.lih{margin:30px 2px 6px;font:700 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.lnw{margin-top:14px}.lnw summary{font:600 15px var(--sans);color:var(--run);list-style:none;cursor:pointer}.lnw summary::-webkit-details-marker{display:none}.lnf>*{margin-top:8px!important}.lnf .cta{width:100%}
+.noc{margin-top:12px;padding:13px 15px;border-radius:14px;background:var(--card);box-shadow:var(--sh1)}.noc b{display:block;font-size:18px;line-height:1.25;margin-top:2px}.noc p{margin:6px 0 4px;white-space:pre-wrap;font-size:17px;line-height:1.4}.noc .m{font:500 13px var(--sans)}
+.prc{margin-bottom:26px}.prf>summary{display:block;position:relative;padding-right:30px}.prf>summary b{display:block}.prf>summary span{display:block;margin:4px 0 0;text-align:left;white-space:normal}.prf>summary::after{position:absolute;right:2px;top:14px}.prl{display:flex;align-items:center;box-sizing:border-box;width:100%;margin:0;padding:10px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;text-align:left;font:inherit;color:inherit}.prl i{flex:none;width:30px;height:30px;margin-right:12px;border-radius:50%;background:var(--soft);font:700 14px/30px var(--sans);font-style:normal;text-align:center}.prl b{display:block;font-size:17px;line-height:1.25}.prl .m{display:block;font:500 13px var(--sans)}.prl.lu i{background:#3f8a55;color:#fff}.prl.at{opacity:.62}.prn{margin-top:8px;font-size:15px}
 </style>
 <header><div class="top"><h1><button data-v="fil" aria-label="Cap sur Oléron : retour à l’accueil">Cap sur Oléron</button></h1><button id="thb" aria-label="Passer en mode clair ou sombre"><svg class="su" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.500z"/></svg><svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg></button><p id="left"></p></div><div class="minis" id="minis"><button class="mi-sport" data-mi="sport" data-v="jour"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg></span>Sport</button><button class="mi-veille" data-mi="veille" data-v="veille"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.5-4.5-2-8-2v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V5c-3.5 0-6 .5-8 2zM12 7v13"/></svg></span>Veille</button><a class="mi-dessin" data-mi="dessin" href="dessin/"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5zM14 7l3 3M4.5 19.5h15"/></svg></span>Dessin</a><button class="mi-offres" data-mi="offres" data-v="job"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5.5h6V8M4 13h16"/></svg></span>Offres</button></div><svg id="ridge" aria-hidden="true"></svg></header>
 <nav><div id="nav"></div></nav>
 <main id="main"><p>Chargement du plan. Si rien ne s’affiche, ouvre cette page dans Safari avec son lien, pas depuis un fichier téléchargé.</p></main>
 <div id="pl" style="display:none" role="region" aria-label="Lecteur de séance"></div>
-<footer><p class="thl">Apparence</p><div class="seg ths"><button data-th="auto">Auto</button><button data-th="light">Clair</button><button data-th="dark">Sombre</button></div><button id="anim"></button> <button id="bil">Copier mon bilan</button> <button id="rst">Restaurer un bilan</button><p id="syn2"></p><p id="ver">Version du 27 décembre, 17 h 53</p></footer>
+<footer><p class="thl">Apparence</p><div class="seg ths"><button data-th="auto">Auto</button><button data-th="light">Clair</button><button data-th="dark">Sombre</button></div><button id="anim"></button> <button id="bil">Copier mon bilan</button> <button id="rst">Restaurer un bilan</button><p id="syn2"></p><p id="ver">Version du 27 décembre, 18 h 31</p></footer>
 <script>
 {
   const D0 = [2026, 11, 21], day = (i) => new Date(D0[0], D0[1], D0[2] + i, 12), N = 105, RACE = 103;
@@ -1362,7 +1376,8 @@ html[data-app=fil] main>.fdt{margin-top:2px}
     if ((w === 13 || w === 14) && d === 0) note = "Affûtage : le volume baisse pour arriver frais. Pas de séance de rattrapage.";
     return { w, s, f, note };
   };
-  const ST = { j: {}, lv: {}, nv: {}, te: {}, fv: {}, es: { lu: {}, kp: [], sr: {}, vu: {}, of: {}, oi: {} } };
+  const LKS = ["livre", "film", "serie", "podcast", "doc"], LKN = { livre: "Livre", film: "Film", serie: "Série", podcast: "Podcast", doc: "Documentaire" };
+  const ST = { j: {}, lv: {}, nv: {}, te: {}, fv: {}, es: { lu: {}, kp: [], sr: {}, vu: {}, of: {}, oi: {}, li: [], no: {} } };
   const lo = (i, k) => (sj(i).lo || {})[k];
   const sj = (i) => ST.j[i] || {};
   const org = (i) => {
@@ -2444,6 +2459,10 @@ html[data-app=fil] main>.fdt{margin-top:2px}
         const M2 = [35, 30, 15, 10, 10];
         o.k = x.k.map((n, q) => Math.max(0, Math.min(M2[q], Math.round(+n) || 0)));
       }
+      if (Array.isArray(x.rf)) {
+        const R9 = x.rf.slice(0, 3).map((z) => z && typeof z.t === "string" && z.t && LKS.indexOf(z.k) >= 0 ? { k: z.k, t: S2(z.t, 140), a: S2(z.a, 80), y: +z.y > 1e3 && +z.y < 2100 ? Math.round(+z.y) : 0, w: S2(z.w, 200), u: typeof z.u === "string" && /^https:\/\/[^\s"'<>]+$/.test(z.u) ? z.u : "" } : null).filter(Boolean);
+        if (R9.length) o.rf = R9;
+      }
       if (!o.a) o.q = "";
       if (!it.some((y) => y.i === o.i)) it.push(o);
     });
@@ -2451,7 +2470,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
   };
   const DK = /^\d{4}-\d\d-\d\d$/, DI = /^\d{4}-\d\d-\d\d\|[a-z0-9]{1,8}$/;
   const okE = (d) => {
-    const r = { lu: {}, kp: [], sr: {}, vu: {}, of: {}, oi: {} };
+    const r = { lu: {}, kp: [], sr: {}, vu: {}, of: {}, oi: {}, li: [], no: {} };
     if (!d || typeof d !== "object") return r;
     Object.keys(d.oi || {}).filter((k) => DI.test(k)).sort().slice(-300).forEach((k) => {
       const n = Math.round(+d.oi[k]);
@@ -2475,6 +2494,13 @@ html[data-app=fil] main>.fdt{margin-top:2px}
     Object.keys(d.sr || {}).filter((k) => DI.test(k)).sort().slice(-500).forEach((k) => {
       const x = d.sr[k];
       if (Array.isArray(x) && x[0] >= 0 && x[0] <= 5 && DK.test(x[1])) r.sr[k] = [Math.round(x[0]), x[1]];
+    });
+    (Array.isArray(d.li) ? d.li : []).slice(0, 300).forEach((z) => {
+      if (z && typeof z.t === "string" && z.t && typeof z.i === "string" && /^[a-z0-9]{1,10}$/.test(z.i) && LKS.indexOf(z.k) >= 0 && !r.li.some((y) => y.i === z.i)) r.li.push({ i: z.i, k: z.k, t: vS(z.t, 140), a: vS(z.a, 80), y: +z.y > 1e3 && +z.y < 2100 ? Math.round(+z.y) : 0, w: vS(z.w, 200), u: typeof z.u === "string" && /^https:\/\/[^\s"'<>]+$/.test(z.u) ? z.u : "", s: /^[ecf]$/.test(z.s) ? z.s : "e", n: typeof z.n === "string" ? z.n.slice(0, 280) : "", o: typeof z.o === "string" && DI.test(z.o) ? z.o : "", d: typeof z.d === "string" && DK.test(z.d) ? z.d : "" });
+    });
+    Object.keys(d.no || {}).filter((k) => DI.test(k)).sort().slice(-400).forEach((k) => {
+      const v9 = d.no[k];
+      if (typeof v9 === "string" && v9.trim()) r.no[k] = v9.slice(0, 1200);
     });
     return r;
   };
@@ -2655,7 +2681,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
   };
   const vArt = (k, x) => {
     const L = vEd(k).filter((z) => !VT[z.c] && (!VCD[z.c] || z.i === x.i)), HD = x.x.split(/\n+/).map((z) => z.trim()).filter((z) => /^#{1,3}\s+/.test(z)).map((z) => z.replace(/^#{1,3}\s+/, "")), q = L.map((z) => z.i).indexOf(x.i), nx = L[q + 1], pv = L[q - 1], lu = vLu(k, x.i), c = VC.filter((z) => z[0] === x.c)[0];
-    return '<div class="vab"><button class="lnk" data-va=""'.concat(VBK ? ' data-vbk="1"' : "", ">‹ ").concat(VBK ? "Bibliothèque" : frDL(k), "</button><span>").concat(q + 1, " sur ").concat(L.length, '</span></div><article class="vart c-').concat(x.c, '"><p class="vak">').concat(vIc(x.c), "<b>").concat(c ? c[1] : "", "</b>").concat(x.g ? "<span>".concat(esc(x.g), "</span>") : "", "</p><h2>").concat(esc(x.t), '</h2><p class="vam">').concat(vTime(x), " de lecture").concat(x.s ? " · " + esc(x.s) : "", "</p>").concat(x.r ? '<p class="vch">'.concat(esc(x.r), "</p>") : "").concat(x.n ? '<p class="vn">'.concat(esc(x.n), "</p>") : "").concat(HD.length > 3 ? '<div class="vtoc"><b>Dans cet article</b>'.concat(HD.map((z, q2) => '<button data-vhd="'.concat(q2, '">').concat(esc(z), "</button>")).join(""), "</div>") : "").concat(vImg(x)).concat(vViz(x.v), '<div class="vt">').concat(vBody(x), "</div>").concat(x.m ? '<p class="vmn"><b>Pour t’en souvenir</b>'.concat(esc(x.m), "</p>") : "").concat(x.p ? '<p class="vp"><b>Prendre du recul</b>'.concat(esc(x.p), "</p>") : "").concat(x.q ? vOp("vq", "Q" + k + x.i, "<b>Teste-toi.</b> ".concat(esc(x.q)), "<p>".concat(esc(x.a), "</p>")) : "").concat(vSrc(x), '</article><div class="vaf"><button class="cta" data-vnx="').concat(x.i, '" data-vk="').concat(k, '" data-vto="').concat(nx ? nx.i : "", '">').concat(lu ? "" : "Lu · ").concat(nx ? "article suivant ›" : "retour à l’édition", '</button><div class="vx"><button data-vkp="').concat(x.i, '" data-vk="').concat(k, '" aria-pressed="').concat(vKp(k, x.i), '">').concat(vKp(k, x.i) ? "★ Gardé" : "☆ Garder", "</button>").concat(lu ? '<button data-vlu="'.concat(x.i, '" data-vk="').concat(k, '" aria-pressed="true">✓ Lu</button>') : "").concat(pv ? '<button data-va="'.concat(pv.i, '">‹ Précédent</button>') : "", "</div></div>");
+    return '<div class="vab"><button class="lnk" data-va=""'.concat(VBK ? ' data-vbk="1"' : "", ">‹ ").concat(VBK ? "Bibliothèque" : frDL(k), "</button><span>").concat(q + 1, " sur ").concat(L.length, '</span></div><article class="vart c-').concat(x.c, '"><p class="vak">').concat(vIc(x.c), "<b>").concat(c ? c[1] : "", "</b>").concat(x.g ? "<span>".concat(esc(x.g), "</span>") : "", "</p><h2>").concat(esc(x.t), '</h2><p class="vam">').concat(vTime(x), " de lecture").concat(x.s ? " · " + esc(x.s) : "", "</p>").concat(x.r ? '<p class="vch">'.concat(esc(x.r), "</p>") : "").concat(x.n ? '<p class="vn">'.concat(esc(x.n), "</p>") : "").concat(HD.length > 3 ? '<div class="vtoc"><b>Dans cet article</b>'.concat(HD.map((z, q2) => '<button data-vhd="'.concat(q2, '">').concat(esc(z), "</button>")).join(""), "</div>") : "").concat(vImg(x)).concat(vViz(x.v), '<div class="vt">').concat(vBody(x), "</div>").concat(x.m ? '<p class="vmn"><b>Pour t’en souvenir</b>'.concat(esc(x.m), "</p>") : "").concat(x.p ? '<p class="vp"><b>Prendre du recul</b>'.concat(esc(x.p), "</p>") : "").concat(x.q ? vOp("vq", "Q" + k + x.i, "<b>Teste-toi.</b> ".concat(esc(x.q)), "<p>".concat(esc(x.a), "</p>")) : "").concat(vRf(k, x)).concat(vNo(k, x)).concat(vSrc(x), '</article><div class="vaf"><button class="cta" data-vnx="').concat(x.i, '" data-vk="').concat(k, '" data-vto="').concat(nx ? nx.i : "", '">').concat(lu ? "" : "Lu · ").concat(nx ? "article suivant ›" : "retour à l’édition", '</button><div class="vx"><button data-vkp="').concat(x.i, '" data-vk="').concat(k, '" aria-pressed="').concat(vKp(k, x.i), '">').concat(vKp(k, x.i) ? "★ Gardé" : "☆ Garder", "</button>").concat(lu ? '<button data-vlu="'.concat(x.i, '" data-vk="').concat(k, '" aria-pressed="true">✓ Lu</button>') : "").concat(pv ? '<button data-va="'.concat(pv.i, '">‹ Précédent</button>') : "", "</div></div>");
   };
   let VJS = "c";
   const VJK = [["Métier", 35], ["Logiciel et data", 30], ["Niveau", 15], ["Lieu et télétravail", 10], ["Salaire et employeur", 10]];
@@ -2727,7 +2753,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
       const h = BH.filter((z) => z[0] === VBT)[0];
       return vSub() + '<div class="vab"><button class="lnk" data-bth="">‹ Toutes les étagères</button></div>' + (h ? '<div class="bhd h-'.concat(VBT, '">').concat(bIc(VBT), "<h2>").concat(h[1], "</h2></div>") : "<h2>Recherche</h2>") + sr + '<div id="blist">'.concat(bList(), "</div>");
     }
-    return vSub() + '<h2>Bibliothèque</h2><p class="vst"><b>'.concat(BIB.length, " articles</b> rangés par thème. Tout ce que la veille écrit reste ici.</p>") + sr + '<div class="bsh">'.concat(BH.map((h) => {
+    return vSub() + prcV() + '<h2>Bibliothèque</h2><p class="vst"><b>'.concat(BIB.length, " articles</b> rangés par thème. Tout ce que la veille écrit reste ici.</p>") + sr + '<div class="bsh">'.concat(BH.map((h) => {
       const L = BIB.filter((o) => o.h === h[0]), nl = L.filter((o) => vLu(o.k, o.i)).length;
       return L.length ? '<button class="bt h-'.concat(h[0], '" data-bth="').concat(h[0], '">').concat(bIc(h[0]), "<b>").concat(h[1], "</b><span>").concat(L.length, " article").concat(L.length > 1 ? "s" : "").concat(nl ? " · " + nl + " lu" + (nl > 1 ? "s" : "") : "", "</span><i>").concat(esc(L[0].t), "</i></button>") : "";
     }).join(""), "</div>") + arch + vHow();
@@ -2837,6 +2863,88 @@ html[data-app=fil] main>.fdt{margin-top:2px}
     }).join(""), "</div></details>") : "";
     return '<h2>Dessin</h2><p class="vst">Dis ton envie et le temps que tu as : un défi sort, avec la technique à travailler. <b>'.concat(nd, "</b> fait").concat(nd > 1 ? "s" : "", " sur ").concat(DDF.length, ".</p>") + chips + seg2 + card + tech2 + done2 + '<p class="m dnt">Les liens ouvrent une recherche YouTube sur la technique : choisis une vidéo courte et refais l’exercice juste après.</p>';
   };
+  let VLK = "", PRC = null, NOT9 = 0;
+  const lId = (r) => vh(r.k + "|" + r.t), LST = { e: "Envie", c: "En cours", f: "Fini" };
+  const lArt = (o) => {
+    const z = (o || "").split("|");
+    return z[1] && vIt(z[0]).some((x) => x.i === z[1]);
+  };
+  const vRf = (k, x) => x.rf && x.rf.length ? '<div class="vrfb"><b>Pour aller plus loin</b>'.concat(x.rf.map((r, q) => {
+    const on = ST.es.li.some((z) => z.i === lId(r));
+    return '<div class="vrfi"><span class="lkd">'.concat(LKN[r.k], "</span><p><b>").concat(esc(r.t), "</b>").concat(r.a ? " · " + esc(r.a) : "").concat(r.y ? " · " + r.y : "", "</p>").concat(r.w ? '<p class="m">'.concat(esc(r.w), "</p>") : "", '<button class="lnk" data-lad="').concat(q, '" data-lk="').concat(k, '" data-lid="').concat(x.i, '"').concat(on ? " disabled" : "", ">").concat(on ? "✓ Dans tes listes" : "+ Ajouter à mes listes", "</button></div>");
+  }).join(""), "</div>") : "";
+  const vNo = (k, x) => x.c === "offres" ? "" : '<div class="vnob"><label for="vno"><b>Ma note</b><span>Ce que j’en retiens, avec mes mots</span></label><textarea id="vno" data-vno="'.concat(k, "|").concat(x.i, '" rows="4" maxlength="1200" placeholder="Trois lignes suffisent. Elle se garde toute seule.">').concat(esc(ST.es.no[k + "|" + x.i] || ""), "</textarea></div>");
+  const liCard = (z) => '<div class="lic ls-'.concat(z.s, '"><p class="lik"><span>').concat(LKN[z.k], "</span>").concat(z.s === "f" ? "<i>✓ fini</i>" : z.s === "c" ? "<i>en cours</i>" : "", "</p><h3>").concat(esc(z.t), "</h3>").concat(z.a || z.y ? '<p class="m">'.concat(esc(z.a)).concat(z.a && z.y ? " · " : "").concat(z.y || "", "</p>") : "").concat(z.w ? '<p class="liw">'.concat(esc(z.w), "</p>") : "", '<div class="seg lis">').concat(["e", "c", "f"].map((s) => '<button data-lst="'.concat(z.i, '" data-ls="').concat(s, '" aria-pressed="').concat(z.s === s, '">').concat(LST[s], "</button>")).join(""), '</div><input class="lav" data-lav="').concat(z.i, '" maxlength="280" placeholder="Ton avis en une ligne" value="').concat(esc(z.n), '"><div class="lif">').concat(lArt(z.o) ? '<button class="lnk" data-lop="'.concat(z.o, '">D’où ça vient</button>') : "<span></span>", '<button class="lnk" data-ldel="').concat(z.i, '">Retirer</button></div></div>');
+  const noCard = (k) => {
+    const z = k.split("|"), x = vIt(z[0]).filter((y) => y.i === z[1])[0];
+    return '<div class="noc"><span class="m">'.concat(frD(z[0]), "</span>").concat(x ? "<b>".concat(esc(x.t), "</b>") : "", "<p>").concat(esc(ST.es.no[k]), "</p>").concat(x ? '<button class="lnk" data-lop="'.concat(k, '">Relire l’article</button>') : "", "</div>");
+  };
+  const veLi = () => {
+    const L = ST.es.li, F = VLK, kp = ST.es.kp.map((z) => z.split("|")).map((z) => ({ k: z[0], x: vIt(z[0]).filter((x) => x.i === z[1])[0] })).filter((o2) => o2.x).reverse(), N2 = Object.keys(ST.es.no).sort().reverse(), is = (z, k) => k === "film" ? z.k === "film" || z.k === "doc" : z.k === k, n = (k) => L.filter((z) => is(z, k)).length, R = { c: 0, e: 1, f: 2 };
+    const S2 = L.filter((z) => !F || is(z, F)).slice().sort((a, b) => R[a.s] - R[b.s] || (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
+    let o = '<h2>Listes</h2><p class="vst">Ce que tu veux lire, voir, écouter, et ce que tu en as pensé.</p><div class="xfr vrf"><div class="xsc">'.concat([["", "Tout"], ["livre", "Livres · " + n("livre")], ["film", "Films · " + n("film")], ["serie", "Séries · " + n("serie")], ["podcast", "Podcasts · " + n("podcast")], ["art", "Articles · " + kp.length], ["note", "Notes · " + N2.length]].map((c) => '<button data-lkf="'.concat(c[0], '" aria-pressed="').concat(F === c[0], '">').concat(c[1], "</button>")).join(""), "</div></div>");
+    if (F !== "art" && F !== "note") o += '<details class="lnw" data-dk="LNW"'.concat(OP.LNW ? " open" : "", '><summary>+ Ajouter un titre</summary><div class="lnf"><select id="ln-k" aria-label="Type">').concat(LKS.map((k) => '<option value="'.concat(k, '"').concat((F === "film" ? "film" : F) === k ? " selected" : "", ">").concat(LKN[k], "</option>")).join(""), '</select><input id="ln-t" maxlength="140" placeholder="Titre" aria-label="Titre"><input id="ln-a" maxlength="80" placeholder="Auteur ou réalisateur (facultatif)" aria-label="Auteur ou réalisateur"><button class="cta" data-lnew="1">Ajouter</button></div></details>') + (S2.length ? S2.map(liCard).join("") : '<p class="m" style="margin-top:14px">Rien pour l’instant. Ajoute un titre, ou touche « + Ajouter à mes listes » à la fin d’un grand format ou d’une leçon.</p>');
+    if (!F || F === "art") o += '<h3 class="lih">Articles gardés</h3>' + (kp.length ? kp.map((q) => q.x.c === "offres" ? vJob(q.k, q.x) : vItem(q.k, q.x)).join("") : '<p class="m">Touche « Garder » sous un sujet ou une offre pour le retrouver ici.</p>');
+    if (!F || F === "note") o += '<h3 class="lih">Mes notes</h3>' + (N2.length ? N2.map(noCard).join("") : '<p class="m">Écris « Ma note » à la fin d’un article : elle arrive ici.</p>');
+    return o;
+  };
+  const prcX = (l2) => vIt(l2.date).filter((z) => z.c === "fond" && /^Parcours/.test(z.g))[0];
+  const prcV = () => {
+    if (!PRC || !Array.isArray(PRC.parcours) || !PRC.pistes) return "";
+    const T2 = fmtD(today);
+    const o = Object.keys(PRC.pistes).map((ps) => {
+      const A2 = PRC.parcours.filter((q) => q && q.piste === ps && Array.isArray(q.lecons) && q.lecons.length), cur2 = A2.filter((q) => q.lecons[q.lecons.length - 1].date >= T2)[0] || A2[A2.length - 1];
+      if (!cur2) return "";
+      const row2 = (l2) => {
+        const x = prcX(l2), lu = x && vLu(l2.date, x.i);
+        return x ? '<button class="prl'.concat(lu ? " lu" : "", '" data-lop="').concat(l2.date, "|").concat(x.i, '"><i>').concat(lu ? "✓" : +l2.n || "", "</i><span><b>").concat(esc(x.t), '</b><span class="m">').concat(frD(l2.date)).concat(lu ? " · lue" : " · à lire", "</span></span></button>") : '<div class="prl at"><i>'.concat(+l2.n || "", "</i><span><b>").concat(esc(l2.titre), '</b><span class="m">').concat(DK.test(l2.date) ? l2.date < T2 ? "parue le " + frD(l2.date) : frDL(l2.date) : "", "</span></span></div>");
+      };
+      const dn = cur2.lecons.filter((l2) => {
+        const x = prcX(l2);
+        return x && vLu(l2.date, x.i);
+      }).length, nxt = A2[A2.indexOf(cur2) + 1];
+      return vFold("vrb prf", "PR" + ps, "<b>".concat(esc(PRC.pistes[ps].nom), " · ").concat(esc(cur2.nom), "</b><span>").concat(dn, " lue").concat(dn > 1 ? "s" : "", " sur ").concat(cur2.lecons.length, " · le ").concat(esc(PRC.pistes[ps].jour), "</span>"), '<div class="prls">'.concat(cur2.lecons.filter((l2) => l2 && DK.test(l2.date)).map(row2).join(""), "</div>").concat(nxt ? '<p class="m prn">Ensuite : '.concat(esc(nxt.nom), ", à partir du ").concat(frD(nxt.lecons[0].date), ".</p>") : ""), true);
+    }).join("");
+    return o ? '<section class="prc"><h2>Parcours</h2><p class="vst">Une leçon par semaine et par piste. Chaque leçon s’appuie sur la précédente.</p>'.concat(o, "</section>") : "";
+  };
+  const liSave = (f) => {
+    const e = JSON.parse(JSON.stringify(ST.es));
+    f(e);
+    ST.es = okE(e);
+    touch("es");
+    store();
+    push();
+  };
+  document.addEventListener("input", (ev) => {
+    const t = ev.target;
+    if (t && t.dataset && t.dataset.vno) {
+      clearTimeout(NOT9);
+      const k = t.dataset.vno, val = t.value;
+      NOT9 = setTimeout(() => liSave((e) => {
+        if (val.trim()) e.no[k] = val;
+        else delete e.no[k];
+      }), 700);
+    }
+  });
+  document.addEventListener("change", (ev) => {
+    const t = ev.target;
+    if (!t || !t.dataset) return;
+    if (t.dataset.vno) {
+      clearTimeout(NOT9);
+      const k = t.dataset.vno, val = t.value;
+      liSave((e) => {
+        if (val.trim()) e.no[k] = val;
+        else delete e.no[k];
+      });
+    } else if (t.dataset.lav) {
+      const id = t.dataset.lav, val = t.value;
+      liSave((e) => {
+        e.li.forEach((z) => {
+          if (z.i === id) z.n = val;
+        });
+      });
+    }
+  });
   const veTab = () => {
     const K = veK(), T2 = fmtD(today);
     if (VS === "of") VS = "ed";
@@ -2853,7 +2961,8 @@ html[data-app=fil] main>.fdt{margin-top:2px}
       const A2 = L.filter((x) => x.q), B = due.filter((o) => o.k !== k && !VT[o.x.c]), done2 = Object.keys(VQ).map((z) => z.split("|")).filter((z) => z[0] !== k && !B.some((o) => o.k === z[0] && o.x.i === z[1])).map((z) => ({ k: z[0], x: vIt(z[0]).filter((x) => x.i === z[1])[0] })).filter((o) => o.x), n = Object.keys(VQ).length, ok = Object.keys(VQ).filter((z) => VQ[z].ok).length;
       return vSub() + hd + '<p class="m">Réponds de tête, puis vérifie. Ce que tu rates revient demain. Ce que tu sais revient après 1, 3, 7, 14 puis 30 jours.</p>' + (n ? '<p class="vsc"><b>'.concat(ok, " sur ").concat(n, "</b> su").concat(ok > 1 ? "s" : "", " pour l’instant.</p>") : "") + '<h3 class="vh"><span>Révisions du jour</span><span>'.concat(B.length + done2.length, "</span></h3>") + (B.length + done2.length ? done2.map((o) => vQC(o.k, o.x, 1)).join("") + B.map((o) => vQC(o.k, o.x, 1)).join("") : '<p class="m">Rien à réviser aujourd’hui. Les questions des éditions passées reviendront ici au bon moment.</p>') + '<h3 class="vh"><span>Questions de cette édition</span><span>'.concat(A2.length, "</span></h3>") + (A2.length ? A2.map((x) => vQC(k, x)).join("") : '<p class="m">Pas de question dans cette édition.</p>');
     }
-    if (VS === "kp") {
+    if (VS === "kp") return veLi();
+    if (VS === "kp0") {
       const kp = ST.es.kp.map((z) => z.split("|")).map((z) => ({ k: z[0], x: vIt(z[0]).filter((x) => x.i === z[1])[0] })).filter((o) => o.x).reverse();
       return vSub() + "<h2>Gardés</h2>" + (kp.length ? kp.map((o) => o.x.c === "offres" ? vJob(o.k, o.x) : vItem(o.k, o.x)).join("") : '<p class="m" style="margin-top:14px">Rien pour l’instant. Touche « Garder » sous un sujet ou une offre pour le retrouver ici.</p>');
     }
@@ -3093,7 +3202,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
       if (a === "sport") o += NB('data-v="jour"', NV0.jour, "Séance", v === "jour" || v === "seance") + NB('data-v="sem"', NV0.sem, "Plan", PV.indexOf(v) >= 0) + NB('data-v="exos"', NV0.exos, "Exos", v === "exos" || v === "exo") + NB('data-v="guide"', NV0.guide, "Guide", v === "guide");
       else if (a === "veille") {
         const s = VS === "of" ? "ed" : VS;
-        o += NB('data-vs="ed"', QI.veille, "Édition", s === "ed") + NB('data-vs="arch"', QI.biblio, "Biblio", s === "arch") + NB('data-vs="quiz"', QI.quiz, "Quiz", s === "quiz", vDue().length) + NB('data-vs="kp"', QI.gardes, "Gardés", s === "kp");
+        o += NB('data-vs="ed"', QI.veille, "Édition", s === "ed") + NB('data-vs="arch"', QI.biblio, "Biblio", s === "arch") + NB('data-vs="quiz"', QI.quiz, "Quiz", s === "quiz", vDue().length) + NB('data-vs="kp"', QI.gardes, "Listes", s === "kp");
       } else {
         const A2 = vOfAll(), n = (c) => A2.filter((z) => (ST.es.of[z.k + "|" + z.x.i] || "a") === c).length;
         o += [["a", "avoir", "À voir"], ["i", "retenues", "Retenues"], ["p", "postule", "Postulé"], ["e", "entretien", "Entretien"]].map((z) => NB('data-vofl="'.concat(VOF === z[0] ? "t" : z[0], '"'), QI[z[1]], z[2], VOF === z[0], n(z[0]))).join("");
@@ -3114,7 +3223,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
       const k = K.indexOf(T2) >= 0 ? T2 : K[0];
       if (k) {
         const st = vStat(k), L = vEd(k), a = L.filter((x) => x.c === "actu")[0] || L[0], f = L.filter((x) => x.c === "fond")[0];
-        o += '<p class="titre-m">'.concat(k === T2 ? "Ce matin · à lire" : "À lire · édition " + (k === vAdd(T2, -1) ? "d’hier" : "du " + frD(k)), '</p><button class="fil" data-fgo="').concat(k, '"><span class="vk"><span class="vg k-veille">Veille</span><span>').concat(st.n, " sujet").concat(st.n > 1 ? "s" : "", " · ").concat(st.min, " min").concat(st.lu ? " · " + st.lu + " lu" + (st.lu > 1 ? "s" : "") : "", "</span></span><b>").concat(a ? esc(a.t) : "L’édition du jour", "</b>").concat(f && f !== a ? '<span class="m">Grand format : '.concat(esc(f.t), "</span>") : "", "</button>");
+        o += '<p class="titre-m">'.concat(k === T2 ? "Ce matin · à lire" : "À lire · édition " + (k === vAdd(T2, -1) ? "d’hier" : "du " + frD(k)), '</p><button class="fil" data-fgo="').concat(k, '"><span class="vk"><span class="vg k-veille">Veille</span><span>').concat(st.n, " sujet").concat(st.n > 1 ? "s" : "", " · ").concat(st.min, " min").concat(st.lu ? " · " + st.lu + " lu" + (st.lu > 1 ? "s" : "") : "", "</span></span><b>").concat(a ? esc(a.t) : "L’édition du jour", "</b>").concat(f ? '<span class="m">'.concat(/^Parcours · /.test(f.g) ? esc(f.g.replace(/^Parcours · /, "Leçon · ")) : "Grand format").concat(f !== a ? " : " + esc(f.t) : "", "</span>") : "", "</button>");
       } else o += '<p class="titre-m">À lire</p><button class="fil" data-fgo=""><span class="vk"><span class="vg k-veille">Veille</span></span><b>La prochaine édition arrive demain matin</b></button>';
     }
     {
@@ -3411,6 +3520,61 @@ html[data-app=fil] main>.fdt{margin-top:2px}
       draw();
       const e9 = $("dte-" + t.dte);
       if (e9) scrollTo(0, e9.getBoundingClientRect().top + scrollY - 70);
+      return;
+    }
+    if (t.lkf !== void 0) {
+      VLK = t.lkf;
+      const y = scrollY;
+      draw();
+      scrollTo(0, y);
+      return;
+    }
+    if (t.lop) {
+      const z9 = t.lop.split("|");
+      v = "veille";
+      VS = "ed";
+      VD = z9[0];
+      VAR9 = z9[1];
+      draw();
+      scrollTo(0, 0);
+      return;
+    }
+    if (t.lad !== void 0) {
+      const x9 = vIt(t.lk).filter((z) => z.i === t.lid)[0], r9 = x9 && x9.rf && x9.rf[+t.lad];
+      if (r9) {
+        const id9 = lId(r9), T9 = fmtD(today), o9 = t.lk + "|" + t.lid;
+        vSet((e2) => {
+          if (!e2.li.some((z) => z.i === id9)) e2.li.push({ i: id9, k: r9.k, t: r9.t, a: r9.a, y: r9.y, w: r9.w, u: r9.u, s: "e", n: "", o: o9, d: T9 });
+        });
+      }
+      return;
+    }
+    if (t.lst) {
+      const id9 = t.lst, s9 = t.ls;
+      vSet((e2) => {
+        e2.li.forEach((z) => {
+          if (z.i === id9) z.s = s9;
+        });
+      });
+      return;
+    }
+    if (t.ldel) {
+      const id9 = t.ldel;
+      vSet((e2) => {
+        e2.li = e2.li.filter((z) => z.i !== id9);
+      });
+      return;
+    }
+    if (t.lnew) {
+      const K9 = $("ln-k"), T8 = $("ln-t"), A9 = $("ln-a"), tt = T8 ? T8.value.trim() : "";
+      if (!tt) {
+        if (T8) T8.focus();
+        return;
+      }
+      const r9 = { k: K9 ? K9.value : "livre", t: tt, a: A9 ? A9.value.trim() : "" }, id9 = lId(r9), T9 = fmtD(today);
+      vSet((e2) => {
+        if (!e2.li.some((z) => z.i === id9)) e2.li.push({ i: id9, k: r9.k, t: r9.t, a: r9.a, y: 0, w: "", u: "", s: "e", n: "", o: "", d: T9 });
+      });
       return;
     }
     if (t.fgo !== void 0) {
@@ -4138,7 +4302,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
     try {
       fetch("version.txt?" + Date.now(), { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((t) => {
         t = (t || "").trim();
-        if (/^\d{9,11}$/.test(t) && +t > 1798390437 && sessionStorage.getItem("cap-ver") !== t) {
+        if (/^\d{9,11}$/.test(t) && +t > 1798392708 && sessionStorage.getItem("cap-ver") !== t) {
           sessionStorage.setItem("cap-ver", t);
           location.replace(location.pathname + "?v=" + t);
         }
@@ -4150,6 +4314,17 @@ html[data-app=fil] main>.fdt{margin-top:2px}
       if (d && Array.isArray(d.defis)) {
         DFJ = d;
         if (v === "fil") {
+          const y = scrollY;
+          draw();
+          scrollTo(0, y);
+        }
+      }
+    }).catch(() => {
+    });
+    fetch(VB + "veille/parcours.json?" + Math.floor(Date.now() / 36e5)).then((r) => r.ok ? r.json() : null).then((d) => {
+      if (d && Array.isArray(d.parcours)) {
+        PRC = d;
+        if (v === "veille" && VS === "arch") {
           const y = scrollY;
           draw();
           scrollTo(0, y);

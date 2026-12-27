@@ -3,6 +3,32 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 27 décembre 2026, nuit : apprendre dans l'ordre, noter, garder des références
+
+**Ce qui change**
+
+- Veille : l'écran « Gardés » devient « Listes » (livres, films, séries, podcasts, articles gardés, notes).
+- Chaque grand format, zoom ou leçon peut porter des références « pour aller plus loin » (champ `rf`),
+  qu'un bouton ajoute aux listes. Chaque article a une zone « Ma note ».
+- Parcours de leçons : deux pistes, « Dehors » le mercredi et « Corps » le samedi, une leçon par semaine.
+  Le programme est dans le dépôt `training` (`veille/parcours.json`) ; la Biblio l'affiche en tête avec l'avancement.
+- L'édition du jour est allégée (métier : 3 textes ; langue : 2 expressions et 1 mot ; 1 concept ; effet waw court).
+
+**Pourquoi**
+
+- Le but de l'appli est de comprendre, de structurer ce qu'on apprend, de le retenir et de se tester.
+  Un savoir stable (le corps, l'océan, la montagne) s'apprend en leçons ordonnées, pas au fil de l'actualité.
+
+**À lire pour comprendre**
+
+- `ancien/fabrication/p37.py` : listes, notes, références, parcours.
+- Les consignes des tâches du matin décrivent le format d'une leçon (intertitres, champs `pc`, `pn`, `pt`, `rf`).
+
+**Limites connues**
+
+- Listes et notes restent dans la mémoire du téléphone : rien de personnel ne va dans le dépôt public.
+- Une leçon plus ancienne que les éditions gardées sur le téléphone s'affiche dans le parcours sans lien direct.
+
 ## 27 décembre 2026, soir : une appli, quatre mini-applis, un fil du jour
 
 **Ce qui change**

@@ -1,0 +1,68 @@
+# --- apprendre et retenir : références « pour aller plus loin », listes (livres, films, séries), notes personnelles, parcours de leçons ---
+# 1. données : le champ rf (références) est gardé ; l'état garde les listes (li) et les notes (no)
+p=RA(p,"const ST={j:{},lv:{},nv:{},te:{},fv:{},es:{lu:{},kp:[],sr:{},vu:{},of:{},oi:{}}};","const LKS=['livre','film','serie','podcast','doc'],LKN={livre:'Livre',film:'Film',serie:'Série',podcast:'Podcast',doc:'Documentaire'};\nconst ST={j:{},lv:{},nv:{},te:{},fv:{},es:{lu:{},kp:[],sr:{},vu:{},of:{},oi:{},li:[],no:{}}};")
+p=RA(p,"const okE=d=>{const r={lu:{},kp:[],sr:{},vu:{},of:{},oi:{}};","const okE=d=>{const r={lu:{},kp:[],sr:{},vu:{},of:{},oi:{},li:[],no:{}};")
+p=RA(p,"r.sr[k]=[Math.round(x[0]),x[1]]});return r};",r"""r.sr[k]=[Math.round(x[0]),x[1]]});
+ (Array.isArray(d.li)?d.li:[]).slice(0,300).forEach(z=>{if(z&&typeof z.t==='string'&&z.t&&typeof z.i==='string'&&/^[a-z0-9]{1,10}$/.test(z.i)&&LKS.indexOf(z.k)>=0&&!r.li.some(y=>y.i===z.i))r.li.push({i:z.i,k:z.k,t:vS(z.t,140),a:vS(z.a,80),y:(+z.y>1000&&+z.y<2100)?Math.round(+z.y):0,w:vS(z.w,200),u:typeof z.u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(z.u)?z.u:'',s:/^[ecf]$/.test(z.s)?z.s:'e',n:typeof z.n==='string'?z.n.slice(0,280):'',o:typeof z.o==='string'&&DI.test(z.o)?z.o:'',d:typeof z.d==='string'&&DK.test(z.d)?z.d:''})});
+ Object.keys(d.no||{}).filter(k=>DI.test(k)).sort().slice(-400).forEach(k=>{const v9=d.no[k];if(typeof v9==='string'&&v9.trim())r.no[k]=v9.slice(0,1200)});return r};""")
+p=RA(p,"if(!o.a)o.q='';if(!it.some(y=>y.i===o.i))it.push(o)",r"""if(Array.isArray(x.rf)){const R9=x.rf.slice(0,3).map(z=>z&&typeof z.t==='string'&&z.t&&LKS.indexOf(z.k)>=0?{k:z.k,t:S(z.t,140),a:S(z.a,80),y:(+z.y>1000&&+z.y<2100)?Math.round(+z.y):0,w:S(z.w,200),u:typeof z.u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(z.u)?z.u:''}:null).filter(Boolean);if(R9.length)o.rf=R9}if(!o.a)o.q='';if(!it.some(y=>y.i===o.i))it.push(o)""")
+# 2. vues
+JS=r"""/* ---- listes, notes, parcours ---- */
+let VLK='',PRC=null,NOT9=0;
+const lId=r=>vh(r.k+'|'+r.t),LST={e:'Envie',c:'En cours',f:'Fini'};
+const lArt=o=>{const z=(o||'').split('|');return z[1]&&vIt(z[0]).some(x=>x.i===z[1])};
+const vRf=(k,x)=>x.rf&&x.rf.length?`<div class="vrfb"><b>Pour aller plus loin</b>${x.rf.map((r,q)=>{const on=ST.es.li.some(z=>z.i===lId(r));return`<div class="vrfi"><span class="lkd">${LKN[r.k]}</span><p><b>${esc(r.t)}</b>${r.a?' · '+esc(r.a):''}${r.y?' · '+r.y:''}</p>${r.w?`<p class="m">${esc(r.w)}</p>`:''}<button class="lnk" data-lad="${q}" data-lk="${k}" data-lid="${x.i}"${on?' disabled':''}>${on?'✓ Dans tes listes':'+ Ajouter à mes listes'}</button></div>`}).join('')}</div>`:'';
+const vNo=(k,x)=>x.c==='offres'?'':`<div class="vnob"><label for="vno"><b>Ma note</b><span>Ce que j’en retiens, avec mes mots</span></label><textarea id="vno" data-vno="${k}|${x.i}" rows="4" maxlength="1200" placeholder="Trois lignes suffisent. Elle se garde toute seule.">${esc(ST.es.no[k+'|'+x.i]||'')}</textarea></div>`;
+const liCard=z=>`<div class="lic ls-${z.s}"><p class="lik"><span>${LKN[z.k]}</span>${z.s==='f'?'<i>✓ fini</i>':z.s==='c'?'<i>en cours</i>':''}</p><h3>${esc(z.t)}</h3>${z.a||z.y?`<p class="m">${esc(z.a)}${z.a&&z.y?' · ':''}${z.y||''}</p>`:''}${z.w?`<p class="liw">${esc(z.w)}</p>`:''}<div class="seg lis">${['e','c','f'].map(s=>`<button data-lst="${z.i}" data-ls="${s}" aria-pressed="${z.s===s}">${LST[s]}</button>`).join('')}</div><input class="lav" data-lav="${z.i}" maxlength="280" placeholder="Ton avis en une ligne" value="${esc(z.n)}"><div class="lif">${lArt(z.o)?`<button class="lnk" data-lop="${z.o}">D’où ça vient</button>`:'<span></span>'}<button class="lnk" data-ldel="${z.i}">Retirer</button></div></div>`;
+const noCard=k=>{const z=k.split('|'),x=vIt(z[0]).filter(y=>y.i===z[1])[0];return`<div class="noc"><span class="m">${frD(z[0])}</span>${x?`<b>${esc(x.t)}</b>`:''}<p>${esc(ST.es.no[k])}</p>${x?`<button class="lnk" data-lop="${k}">Relire l’article</button>`:''}</div>`};
+const veLi=()=>{const L=ST.es.li,F=VLK,kp=ST.es.kp.map(z=>z.split('|')).map(z=>({k:z[0],x:vIt(z[0]).filter(x=>x.i===z[1])[0]})).filter(o=>o.x).reverse(),N=Object.keys(ST.es.no).sort().reverse(),is=(z,k)=>k==='film'?(z.k==='film'||z.k==='doc'):z.k===k,n=k=>L.filter(z=>is(z,k)).length,R={c:0,e:1,f:2};
+ const S=L.filter(z=>!F||is(z,F)).slice().sort((a,b)=>R[a.s]-R[b.s]||(a.d<b.d?1:a.d>b.d?-1:0));
+ let o=`<h2>Listes</h2><p class="vst">Ce que tu veux lire, voir, écouter, et ce que tu en as pensé.</p><div class="xfr vrf"><div class="xsc">${[['','Tout'],['livre','Livres · '+n('livre')],['film','Films · '+n('film')],['serie','Séries · '+n('serie')],['podcast','Podcasts · '+n('podcast')],['art','Articles · '+kp.length],['note','Notes · '+N.length]].map(c=>`<button data-lkf="${c[0]}" aria-pressed="${F===c[0]}">${c[1]}</button>`).join('')}</div></div>`;
+ if(F!=='art'&&F!=='note')o+=`<details class="lnw" data-dk="LNW"${OP.LNW?' open':''}><summary>+ Ajouter un titre</summary><div class="lnf"><select id="ln-k" aria-label="Type">${LKS.map(k=>`<option value="${k}"${(F==='film'?'film':F)===k?' selected':''}>${LKN[k]}</option>`).join('')}</select><input id="ln-t" maxlength="140" placeholder="Titre" aria-label="Titre"><input id="ln-a" maxlength="80" placeholder="Auteur ou réalisateur (facultatif)" aria-label="Auteur ou réalisateur"><button class="cta" data-lnew="1">Ajouter</button></div></details>`+(S.length?S.map(liCard).join(''):`<p class="m" style="margin-top:14px">Rien pour l’instant. Ajoute un titre, ou touche « + Ajouter à mes listes » à la fin d’un grand format ou d’une leçon.</p>`);
+ if(!F||F==='art')o+=`<h3 class="lih">Articles gardés</h3>`+(kp.length?kp.map(q=>q.x.c==='offres'?vJob(q.k,q.x):vItem(q.k,q.x)).join(''):'<p class="m">Touche « Garder » sous un sujet ou une offre pour le retrouver ici.</p>');
+ if(!F||F==='note')o+=`<h3 class="lih">Mes notes</h3>`+(N.length?N.map(noCard).join(''):'<p class="m">Écris « Ma note » à la fin d’un article : elle arrive ici.</p>');
+ return o};
+const prcX=l=>vIt(l.date).filter(z=>z.c==='fond'&&/^Parcours/.test(z.g))[0];
+const prcV=()=>{if(!PRC||!Array.isArray(PRC.parcours)||!PRC.pistes)return'';const T=fmtD(today);
+ const o=Object.keys(PRC.pistes).map(ps=>{const A=PRC.parcours.filter(q=>q&&q.piste===ps&&Array.isArray(q.lecons)&&q.lecons.length),cur=A.filter(q=>q.lecons[q.lecons.length-1].date>=T)[0]||A[A.length-1];if(!cur)return'';
+  const row=l=>{const x=prcX(l),lu=x&&vLu(l.date,x.i);return x?`<button class="prl${lu?' lu':''}" data-lop="${l.date}|${x.i}"><i>${lu?'✓':+l.n||''}</i><span><b>${esc(x.t)}</b><span class="m">${frD(l.date)}${lu?' · lue':' · à lire'}</span></span></button>`:`<div class="prl at"><i>${+l.n||''}</i><span><b>${esc(l.titre)}</b><span class="m">${DK.test(l.date)?(l.date<T?'parue le '+frD(l.date):frDL(l.date)):''}</span></span></div>`};
+  const dn=cur.lecons.filter(l=>{const x=prcX(l);return x&&vLu(l.date,x.i)}).length,nxt=A[A.indexOf(cur)+1];
+  return vFold('vrb prf','PR'+ps,`<b>${esc(PRC.pistes[ps].nom)} · ${esc(cur.nom)}</b><span>${dn} lue${dn>1?'s':''} sur ${cur.lecons.length} · le ${esc(PRC.pistes[ps].jour)}</span>`,`<div class="prls">${cur.lecons.filter(l=>l&&DK.test(l.date)).map(row).join('')}</div>${nxt?`<p class="m prn">Ensuite : ${esc(nxt.nom)}, à partir du ${frD(nxt.lecons[0].date)}.</p>`:''}`,true)}).join('');
+ return o?`<section class="prc"><h2>Parcours</h2><p class="vst">Une leçon par semaine et par piste. Chaque leçon s’appuie sur la précédente.</p>${o}</section>`:''};
+const liSave=f=>{const e=JSON.parse(JSON.stringify(ST.es));f(e);ST.es=okE(e);touch('es');store();push()};
+document.addEventListener('input',ev=>{const t=ev.target;if(t&&t.dataset&&t.dataset.vno){clearTimeout(NOT9);const k=t.dataset.vno,val=t.value;NOT9=setTimeout(()=>liSave(e=>{if(val.trim())e.no[k]=val;else delete e.no[k]}),700)}});
+document.addEventListener('change',ev=>{const t=ev.target;if(!t||!t.dataset)return;if(t.dataset.vno){clearTimeout(NOT9);const k=t.dataset.vno,val=t.value;liSave(e=>{if(val.trim())e.no[k]=val;else delete e.no[k]})}else if(t.dataset.lav){const id=t.dataset.lav,val=t.value;liSave(e=>{e.li.forEach(z=>{if(z.i===id)z.n=val})})}});
+"""
+p=RA(p,"const veTab=()=>{const K=veK(),T=fmtD(today);",JS+"const veTab=()=>{const K=veK(),T=fmtD(today);")
+p=RA(p," if(VS==='kp'){const kp="," if(VS==='kp')return veLi();\n if(VS==='kp0'){const kp=")
+p=RA(p,"${vSrc(x)}</article>","${vRf(k,x)}${vNo(k,x)}${vSrc(x)}</article>")
+p=RA(p,"return vSub()+`<h2>Bibliothèque</h2><p class=\"vst\"><b>${BIB.length} articles</b>","return vSub()+prcV()+`<h2>Bibliothèque</h2><p class=\"vst\"><b>${BIB.length} articles</b>")
+p=RA(p,"NB('data-vs=\"kp\"',QI.gardes,'Gardés',s==='kp')","NB('data-vs=\"kp\"',QI.gardes,'Listes',s==='kp')")
+p=RA(p,"${f&&f!==a?`<span class=\"m\">Grand format : ${esc(f.t)}</span>`:''}","${f?`<span class=\"m\">${/^Parcours · /.test(f.g)?esc(f.g.replace(/^Parcours · /,'Leçon · ')):'Grand format'}${f!==a?' : '+esc(f.t):''}</span>`:''}")
+open('plan9.js','w').write(p)
+# 3. gestes
+h=RA(h," if(t.fgo!==undefined){",r""" if(t.lkf!==undefined){VLK=t.lkf;const y=scrollY;draw();scrollTo(0,y);return}
+ if(t.lop){const z9=t.lop.split('|');v='veille';VS='ed';VD=z9[0];VAR9=z9[1];draw();scrollTo(0,0);return}
+ if(t.lad!==undefined){const x9=vIt(t.lk).filter(z=>z.i===t.lid)[0],r9=x9&&x9.rf&&x9.rf[+t.lad];if(r9){const id9=lId(r9),T9=fmtD(today),o9=t.lk+'|'+t.lid;vSet(e=>{if(!e.li.some(z=>z.i===id9))e.li.push({i:id9,k:r9.k,t:r9.t,a:r9.a,y:r9.y,w:r9.w,u:r9.u,s:'e',n:'',o:o9,d:T9})})}return}
+ if(t.lst){const id9=t.lst,s9=t.ls;vSet(e=>{e.li.forEach(z=>{if(z.i===id9)z.s=s9})});return}
+ if(t.ldel){const id9=t.ldel;vSet(e=>{e.li=e.li.filter(z=>z.i!==id9)});return}
+ if(t.lnew){const K9=$('ln-k'),T8=$('ln-t'),A9=$('ln-a'),tt=T8?T8.value.trim():'';if(!tt){if(T8)T8.focus();return}const r9={k:K9?K9.value:'livre',t:tt,a:A9?A9.value.trim():''},id9=lId(r9),T9=fmtD(today);vSet(e=>{if(!e.li.some(z=>z.i===id9))e.li.push({i:id9,k:r9.k,t:r9.t,a:r9.a,y:0,w:'',u:'',s:'e',n:'',o:'',d:T9})});return}
+ if(t.fgo!==undefined){""")
+h=RA(h,"\n syn(2);const bust=","\n fetch(VB+'veille/parcours.json?'+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.parcours)){PRC=d;if(v==='veille'&&VS==='arch'){const y=scrollY;draw();scrollTo(0,y)}}}).catch(()=>{});\n syn(2);const bust=")
+CSS="""
+/* références, listes, notes, parcours */
+.vrfb{margin-top:22px;padding:14px 16px;border-radius:16px;background:var(--soft)}.vrfb>b{display:block;font:700 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.vrfi{padding:10px 0;border-top:1px solid var(--line)}.vrfb>b+.vrfi{border-top:0}.vrfi p{margin:3px 0 0;font-size:17px;line-height:1.3}.vrfi p.m{font-size:15.5px}.vrfi .lnk{margin-top:6px}.vrfi .lnk[disabled]{color:var(--mut);text-decoration:none}
+.lkd{font:700 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--bloc)}
+.vnob{margin-top:22px}.vnob label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}.vnob label b{font:700 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}.vnob label span{font:500 13px var(--sans);color:var(--mut)}
+.vnob textarea,.lav,.lnf input,.lnf select{display:block;box-sizing:border-box;width:100%;margin:0;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:17px/1.4 var(--ser);-webkit-appearance:none;appearance:none}
+.vnob textarea{min-height:108px;resize:vertical}
+.lic{margin-top:14px;padding:15px 16px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh1)}.lic h3{font-size:22px;line-height:1.16;margin:5px 0 2px}.lik{display:flex;justify-content:space-between;margin:0;font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--bloc)}.lik i{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;color:var(--mut)}
+.liw{margin:6px 0 0;font-size:16px;line-height:1.4}.lis{margin-top:12px}.lis button{font-size:14px}.lav{margin-top:10px;font-size:16px}.lif{display:flex;justify-content:space-between;margin-top:8px}.ls-f h3{color:var(--mut)}
+.lih{margin:30px 2px 6px;font:700 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.lnw{margin-top:14px}.lnw summary{font:600 15px var(--sans);color:var(--run);list-style:none;cursor:pointer}.lnw summary::-webkit-details-marker{display:none}.lnf>*{margin-top:8px!important}.lnf .cta{width:100%}
+.noc{margin-top:12px;padding:13px 15px;border-radius:14px;background:var(--card);box-shadow:var(--sh1)}.noc b{display:block;font-size:18px;line-height:1.25;margin-top:2px}.noc p{margin:6px 0 4px;white-space:pre-wrap;font-size:17px;line-height:1.4}.noc .m{font:500 13px var(--sans)}
+.prc{margin-bottom:26px}.prf>summary{display:block;position:relative;padding-right:30px}.prf>summary b{display:block}.prf>summary span{display:block;margin:4px 0 0;text-align:left;white-space:normal}.prf>summary::after{position:absolute;right:2px;top:14px}.prl{display:flex;align-items:center;box-sizing:border-box;width:100%;margin:0;padding:10px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;text-align:left;font:inherit;color:inherit}.prl i{flex:none;width:30px;height:30px;margin-right:12px;border-radius:50%;background:var(--soft);font:700 14px/30px var(--sans);font-style:normal;text-align:center}.prl b{display:block;font-size:17px;line-height:1.25}.prl .m{display:block;font:500 13px var(--sans)}.prl.lu i{background:#3f8a55;color:#fff}.prl.at{opacity:.62}.prn{margin-top:8px;font-size:15px}
+"""
+i=h.rindex('</style>');h=h[:i]+CSS+h[i:]
+open('shell9.html','w').write(h)
