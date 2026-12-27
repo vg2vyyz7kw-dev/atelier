@@ -1,0 +1,34 @@
+# Variantes autour de la mosaïque (proposition B). Reprend les briques de mk_listes.py.
+src=open('/home/claude/w/mk_listes.py').read()
+exec(src[:src.index("T={'A'")])
+TOUS=[('La Horde du Contrevent','Alain Damasio',EC)]+[(a,b,'') for a,b in ENV[1:4]]+[(a,b,OK) for a,b in F26]
+g3=lambda L:''.join(cv(x[0],x[1],x[2]) for x in L)
+# B1 : mosaïque « à la une » + aperçu rapide
+UNE=f'<span class="couv une" style="--cc:{PAL[5]}"><em class="lab">En cours</em><b>La Horde du Contrevent</b><i>Alain Damasio · page 280 sur 700</i>{EC}</span>'
+B1a='<h2>Listes</h2>'+CHIPS('Tout')+'<div class="tb"><span class="tri">Trier : récents ▾</span><span class="f">Filtres</span></div><div class="mos">'+UNE+g3(TOUS[1:3])+g3(TOUS[3:13])+'</div>'
+B1b=B1a+f'''<div class="dim"></div><div class="sheet pk"><div class="pkh">{cv('Je suis Pilgrim','Terry Hayes','')}<div><span class="k">Livre · fini le 27 décembre</span><h3>Je suis Pilgrim</h3><span class="m">Terry Hayes · 2013</span><p class="pkn">« Tes notes : un thriller d’espionnage… »</p></div></div><div class="seg"><button aria-pressed="false">Envie</button><button aria-pressed="false">En cours</button><button aria-pressed="true">Fini</button></div><div class="go"><span>Mes notes</span><span class="p">Ouvrir la fiche</span></div></div>'''
+# B2 : mosaïque dense, filtres rapides sur deux lignes, regroupement par année
+SEG='<div class="seg s3"><button aria-pressed="{}">Envies · 14</button><button aria-pressed="{}">En cours · 1</button><button aria-pressed="{}">Finis · 35</button></div>'
+d4=lambda L:'<div class="mos d4">'+''.join(cv(x[0],'',OK) for x in L)+'</div>'
+B2a='<h2>Listes</h2>'+CHIPS('Tout')+SEG.format('false','false','true')+'<div class="tb"><span class="tri">35 titres · récents ▾</span><span class="tri">Regrouper : aucun ▾</span></div>'+d4(F26+F25+F24[:4])
+B2b='<h2>Listes</h2>'+CHIPS('Tout')+SEG.format('false','false','true')+'<div class="tb"><span class="tri">35 titres · récents ▾</span><span class="f">Regrouper : année</span></div>'+'<div class="grp"><b>2026</b><span>12 livres · 1 film</span></div>'+d4(F26)+'<div class="grp"><b>2025</b><span>14 livres</span></div>'+d4(F25)+'<div class="grp"><b>2024</b><span>9 livres</span></div>'+d4(F24)
+# B3 : collections en un geste + ajout par recherche avec couvertures
+COL=[('À lire ensuite','14',0),('Finis en 2026','13',1),('Recos de Diego','1',2),('Films à voir','1',4),('Sans note','41',5)]
+cols=lambda on:'<div class="cols">'+''.join(f'<span class="col{" on" if i==on else ""}" style="--cc:{PAL[k]}"><b>{t}</b><i>{n}</i></span>' for i,(t,n,k) in enumerate(COL))+'</div>'
+B3a='<h2>Listes</h2>'+cols(0)+'<div class="tb"><span class="tri">14 envies · ajout récent ▾</span><span class="f">＋ Ajouter</span></div><div class="mos">'+''.join(cv(a,b,'') for a,b in ENV)+cv('Des diables et des saints','J.-B. Andrea')+cv('La Vallée de la Lune','Jack London')+cv('Sénèque','')+cv('À cause des dollars','')+cv('Perfect Days','Wim Wenders · film')+'</div>'
+res=lambda t,a,m,k,on=False:f'<div class="res">{cv(t,"","",k)}<span class="tx"><b>{t}</b><span>{a}</span><span>{m}</span></span><span class="add{" on" if on else ""}">{"✓ Ajouté" if on else "＋ Ajouter"}</span></div>'
+B3b='<div class="vab"><button class="lnk">‹ Listes</button><span>Ajouter</span></div><div class="champ rech act2">dune<u></u></div><div class="xfr vrf"><div class="xsc"><button aria-pressed="true">Tout</button><button aria-pressed="false">Livres</button><button aria-pressed="false">Films</button><button aria-pressed="false">Séries</button></div></div>'+res('Dune','Frank Herbert','Livre · 1965',3,True)+res('Dune','Denis Villeneuve','Film · 2021',6)+res('Le Messie de Dune','Frank Herbert','Livre · 1969',8)+res('Dune : Prophecy','','Série · 2024',4)+res('Dune, deuxième partie','Denis Villeneuve','Film · 2024',0)+'<p class="m sm" style="margin-top:16px">Couvertures : Open Library et Wikipédia. Tu choisis la bonne édition, donc la bonne image.</p>'
+CSS2='''
+.mos .une{grid-column:span 2;grid-row:span 2;padding:14px 13px 16px}.une b{font-size:26px!important;line-height:1.08!important;margin-top:26px}.une i{font-size:12px!important}.une .lab{position:absolute;left:10px;top:10px;padding:4px 8px;border-radius:9px;background:rgba(30,36,34,.82);color:#fff;font:700 10.5px/1 var(--sans);font-style:normal;letter-spacing:.06em;text-transform:uppercase}.une .ec{height:7px}
+.pk{padding-bottom:22px}.pkh{display:flex;gap:14px;margin-bottom:14px}.pkh .couv{flex:0 0 84px}.pkh .k{font:700 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--bloc)}.pkh h3{margin:6px 0 2px!important}.pkn{margin:8px 0 0;font:italic 15.5px/1.35 var(--ser);color:var(--mut)}
+.d4{grid-template-columns:repeat(4,1fr)!important;gap:7px!important}.d4 .couv{padding:7px 6px}.d4 .couv b{font-size:11.5px}.d4 .couv i{display:none}.d4 .ok{width:15px;height:15px;font-size:9.5px;line-height:15px;right:4px;bottom:4px}
+.grp{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 0}.grp b{font:700 26px/1 var(--ser)}.grp span{font:600 13px var(--sans);color:var(--mut)}
+.cols{display:flex;gap:8px;margin:12px -16px 4px;padding:2px 16px;overflow:hidden}.col{flex:0 0 118px;height:62px;box-sizing:border-box;padding:9px 10px;border-radius:14px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(110% 80% at 85% 0%,rgba(255,255,255,.6),transparent 60%),var(--cc);color:#1e2422}.col b{font:700 15px/1.1 var(--ser)}.col i{font:700 12px var(--sans);font-style:normal;opacity:.7}.col.on{box-shadow:0 0 0 2.5px var(--ink)}
+.res{display:flex;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.res .couv{flex:0 0 46px;padding:5px;margin-right:12px}.res .couv b{font-size:8.5px}.res .couv i{display:none}.res .tx{flex:1;min-width:0}.res .tx b{display:block;font:700 18px/1.15 var(--ser)}.res .tx span{display:block;font:500 12.5px/1.35 var(--sans);color:var(--mut)}.res .add{flex:none;padding:8px 11px;border-radius:16px;background:var(--ink);color:var(--bg);font:700 12.5px var(--sans)}.res .add.on{background:#e3eedf;color:#24462c}
+.act2{color:var(--ink)!important;border-color:var(--ink)!important}.act2 u{display:inline-block;width:1.5px;height:20px;margin-left:2px;background:var(--bloc);vertical-align:-4px}
+'''
+CSS=CSS+CSS2
+T={'B1':('B1 · La mosaïque à la une','L’œuvre en cours en grande tuile, le reste en mur. À droite : toucher une couverture ouvre un aperçu, sans quitter le mur.',[('1a',B1a,'kp'),('1b',B1b,'kp')]),
+   'B2':('B2 · La mosaïque dense','Quatre colonnes, deux lignes de filtres toujours visibles (type, statut). À droite : regroupée par année.',[('2a',B2a,'kp'),('2b',B2b,'kp')]),
+   'B3':('B3 · Les collections','Des collections toutes prêtes à toucher à la place des filtres. À droite : ajouter en cherchant, avec la bonne couverture.',[('3a',B3a,'kp'),('3b',B3b,'kp')])}
+exec(src[src.index("srv=subprocess.Popen"):].replace("Listes-Proposition-{L}","Mosaique-{L}"))

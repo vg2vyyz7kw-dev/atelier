@@ -3,6 +3,24 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 27 décembre 2026, 21 h : listes en mosaïque, parcours en séries
+
+**Ce qui change**
+
+- Listes : un mur de couvertures sur trois colonnes, l'œuvre en cours en grande tuile, deux lignes de filtres
+  (type, puis envies / en cours / finis), tri et regroupement par année. Toucher une couverture ouvre un aperçu ;
+  la fiche porte le statut, « recommandé par » et les notes.
+- Ajout par recherche : livres sur Open Library, films et séries sur Wikipédia (image seulement si le fichier est
+  sur Wikimedia Commons). Sans image, la couverture est dessinée : couleur, titre, auteur.
+- Parcours : une page par parcours (bandeau, avancement, leçons), ouverte depuis l'accueil et la Biblio.
+
+**Pourquoi**
+
+- La liste en cartes saccadait : chaque couverture reçue redessinait toute la page. Désormais une image se pose
+  seule dans sa tuile, en fondu, et la couverture dessinée tient la place en attendant.
+
+**À lire** : `ancien/fabrication/p45.py`, essai `t39.py` (réponses réseau simulées).
+
 ## 27 décembre 2026, soir : exos, cuisine, piste Argent
 
 **Ce qui change**

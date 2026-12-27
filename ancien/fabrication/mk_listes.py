@@ -1,0 +1,75 @@
+# Maquettes « Listes » et « Parcours » dans l'habillage réel de l'appli : on charge l'appli, puis on remplace le contenu.
+import subprocess,time
+from playwright.sync_api import sync_playwright
+from PIL import Image,ImageDraw,ImageFont
+PAL=['#7ab8c6','#a9c3a0','#d98a72','#e0b352','#b3aee0','#c9a48a','#8fb6a8','#b9c48f','#d6a57c','#9db8c9']
+OK='<em class="ok">✓</em>'; EC='<em class="ec"><u></u></em>'
+def cv(t,a='',b='',k=None):
+    i=sum(map(ord,t))%len(PAL) if k is None else k
+    return f'<span class="couv" style="--cc:{PAL[i]}"><b>{t}</b><i>{a}</i>{b}</span>'
+ENV=[('La Horde du Contrevent','Alain Damasio'),('Ironopolis','Glen James Brown'),('Le Livre de sable','J. L. Borges'),('Zone','Mathias Énard'),('Istanbul','Orhan Pamuk'),('Never','Ken Follett'),('Au bonheur des ogres','Daniel Pennac')]
+F26=[('Le Mage du Kremlin','G. da Empoli'),('Je suis Pilgrim','Terry Hayes'),('Paresse pour tous','Hadrien Klent'),('Veiller sur elle','J.-B. Andrea'),('Océan mer','A. Baricco'),('L’Art de perdre','Alice Zeniter'),('Ravage','René Barjavel'),('Notre-Dame de Paris','Victor Hugo'),('La Guerre d’hiver',''),('Bienvenue en 2055',''),('Le Chant de la rivière',''),('L’Ami du prince','')]
+F25=[('Circé','Madeline Miller'),('Vango','T. de Fombelle'),('Petit Pays','Gaël Faye'),('Magellan','Stefan Zweig'),('Le Docteur Jivago','B. Pasternak'),('Le Fil du rasoir','S. Maugham'),('Le Prince des marées','Pat Conroy'),('Au bonheur des dames','Émile Zola')]
+F24=[('Courir','Jean Echenoz'),('Humus','Gaspard Koenig'),('Jours barbares','W. Finnegan'),('Le Comte de Monte-Cristo','A. Dumas')]
+CHIPS=lambda on:'<div class="xfr vrf"><div class="xsc">'+''.join(f'<button aria-pressed="{str(c==on).lower()}">{c}</button>' for c in ['Tout','Livres','Films','Séries','Podcasts','Notes'])+'</div></div>'
+row=lambda t,n,L,b='':f'<div class="rg"><div class="rgh"><b>{t}</b><span>{n} ›</span></div><div class="rgs">'+''.join(cv(x[0],x[1],b) for x in L)+'</div></div>'
+A1='<h2>Listes</h2>'+CHIPS('Tout')+f'''<div class="hero">{cv('La Horde du Contrevent','Alain Damasio',EC)}<div><span class="k">En cours · livre</span><h3>La Horde du Contrevent</h3><span class="m">Alain Damasio</span><div class="bar"><u></u></div><span class="m sm">Page 280 sur 700</span><div class="bts"><span>Mes notes</span><span>Fini</span></div></div></div>'''+row('Mes envies','14',ENV[1:])+row('Finis en 2026','12',F26,OK)+row('Films et podcasts','3',[('Perfect Days','Wim Wenders'),('Alteris','Podcast'),('Poisson Fécond','Podcast')])
+A2=f'''<div class="vab"><button class="lnk">‹ Listes</button><span>Livre</span></div><div class="fo" style="--cc:{PAL[2]}">{cv('Le Mage du Kremlin','Giuliano da Empoli','',2)}</div><h2 class="ft">Le Mage du Kremlin</h2><p class="m fa">Giuliano da Empoli · 2022 · roman</p><div class="seg"><button aria-pressed="false">Envie</button><button aria-pressed="false">En cours</button><button aria-pressed="true">Fini</button></div><p class="m sm fd">Fini le 27 décembre 2026</p><p class="llb">Recommandé par</p><div class="champ">Diego</div><p class="llb">Tes notes</p><div class="champ haut">La politique comme mise en scène : Baranov vient du théâtre.<br>À rapprocher de la fiche du 27 décembre.</div><p class="llb">Dans ta bibliothèque</p><div class="lien"><b>Le Mage du Kremlin : le roman, le film et ce qu’ils disent du pouvoir russe</b><span>Fiche · 27 décembre ›</span></div>'''
+B1='<h2>Listes</h2>'+CHIPS('Livres')+'<div class="tb"><span class="tri">Trier : récents ▾</span><span class="f">Filtres · 2</span></div><div class="act"><span>Finis ×</span><span>2026 ×</span></div><p class="m sm cnt">12 livres</p><div class="mos">'+''.join(cv(x[0],x[1],OK) for x in F26)+'</div>'
+B2=B1+'''<div class="dim"></div><div class="sheet"><h3>Filtres</h3><p class="l">Statut</p><div class="o"><span>Envie</span><span>En cours</span><span class="on">Fini</span></div><p class="l">Année</p><div class="o"><span class="on">2026</span><span>2025</span><span>2024</span></div><p class="l">Recommandé par</p><div class="o"><span>Diego</span><span>La veille</span><span>Sans reco</span></div><p class="l">Trier</p><div class="o"><span class="on">Récents</span><span>Titre</span><span>Auteur</span></div><div class="go"><span>Effacer</span><span class="p">Voir 12 livres</span></div></div>'''
+eta=lambda L:'<div class="eta">'+''.join(cv(x[0],'',OK) for x in L)+'</div>'
+C1='<h2>Listes</h2><div class="seg s3"><button aria-pressed="false">Envies · 14</button><button aria-pressed="false">En cours · 1</button><button aria-pressed="true">Finis · 35</button></div><div class="champ rech">Chercher un titre, un auteur…</div>'+'<div class="an"><b>2026</b><span>12 livres · 1 film</span></div>'+eta(F26[:4])+eta(F26[4:8])+'<div class="an"><b>2025</b><span>14 livres</span></div>'+eta(F25[:4])+eta(F25[4:8])+'<div class="an"><b>2024</b><span>9 livres</span></div>'+eta(F24)
+LE=[('Comment un arbre fait monter l’eau à trente mètres sans pompe','Mercredi 30 décembre','dans 3 jours'),('Reconnaître un arbre en hiver','Mercredi 6 janvier',''),('Sous la forêt : le sol, les racines, les champignons','Mercredi 13 janvier',''),('Feuillus et résineux : deux stratégies','Mercredi 20 janvier',''),('La forêt française : âge, gestion, santé','Mercredi 27 janvier','')]
+C2='''<div class="vab"><button class="lnk">‹ Biblio</button><span>Parcours</span></div><div class="ban"><span class="k">Dehors · le mercredi</span><h2>Arbres et forêts</h2><p class="m">Cinq leçons pour regarder un arbre autrement : la sève, l’écorce, le sol, les saisons, la forêt.</p><div class="bar"><u style="width:0"></u></div><p class="m sm">0 leçon lue sur 5 · 2 notions à réviser par leçon</p><span class="cta">Prochaine leçon : mercredi 30 décembre</span></div>'''+''.join(f'<div class="ep"><span class="th" style="--cc:{PAL[(i*3+1)%10]}">{i+1}</span><span class="tx"><b>{t}</b><span>{d} · 7 min</span></span><span class="st">{s or "à venir"}</span></div>' for i,(t,d,s) in enumerate(LE))+f'''<p class="titre-m">Tes autres parcours</p><div class="aut"><span class="pp" style="--cc:{PAL[2]}"><b>Le corps à l’effort</b><i>Corps · 0 sur 8</i></span><span class="pp" style="--cc:{PAL[3]}"><b>L’argent en France</b><i>Argent · 0 sur 10</i></span></div>'''
+CSS='''
+.couv{position:relative;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;aspect-ratio:2/3;padding:9px 8px 8px;border-radius:7px;background:radial-gradient(120% 80% at 85% 0%,rgba(255,255,255,.55),transparent 60%),radial-gradient(90% 70% at 0% 100%,rgba(30,36,34,.18),transparent 65%),var(--cc);box-shadow:var(--sh1);color:#1e2422;overflow:hidden;text-align:left}
+.couv b{font:700 14px/1.12 var(--ser)}.couv i{font:500 9.5px/1.2 var(--sans);font-style:normal;opacity:.75;padding-right:20px}
+.ok{position:absolute;right:5px;bottom:5px;width:18px;height:18px;border-radius:50%;background:#3f8a55;color:#fff;font:700 11px/18px var(--sans);text-align:center;font-style:normal}
+.ec{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(30,36,34,.25)}.ec u{display:block;height:100%;width:40%;background:var(--bloc)}
+.rg{margin:22px 0 0}.rgh{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 9px}.rgh b{font:700 20px/1 var(--ser)}.rgh span{font:600 13px var(--sans);color:var(--mut)}
+.rgs{display:flex;gap:10px;margin:0 -16px;padding:2px 16px 6px;overflow:hidden}.rgs .couv{flex:0 0 100px}
+.hero{display:flex;gap:14px;margin-top:14px;padding:14px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh1)}.hero .couv{flex:0 0 96px}.hero .k{font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--bloc)}.hero h3{font:700 23px/1.1 var(--ser);margin:6px 0 3px}
+.bar{height:5px;border-radius:3px;background:var(--soft);margin:10px 0 6px}.bar u{display:block;height:100%;width:40%;border-radius:3px;background:var(--bloc)}.sm{font:500 12.5px var(--sans)!important}
+.bts{display:flex;gap:8px;margin-top:10px}.bts span{padding:8px 12px;border-radius:10px;font:700 13px var(--sans);background:var(--ink);color:var(--bg)}.bts span+span{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.mos .couv,.eta .couv{width:100%}.fa{display:block!important}.mos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.tb{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:600 14px var(--sans)}.tb .f{padding:8px 13px;border-radius:19px;background:var(--card);box-shadow:var(--sh1)}.tb .tri{color:var(--mut)}
+.act{display:flex;gap:6px;margin-top:10px}.act span{padding:6px 10px;border-radius:14px;background:var(--ink);color:var(--bg);font:600 12.5px var(--sans)}.cnt{margin:10px 2px 0}
+.dim{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(16,24,28,.45);z-index:19}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);padding:10px 18px 26px}.sheet::before{content:'';display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font:700 22px var(--ser);margin:0 0 4px}.sheet .l{font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:15px 0 8px}
+.sheet .o{display:flex;flex-wrap:wrap;gap:7px}.sheet .o span{padding:8px 13px;border-radius:18px;border:1.5px solid var(--line);font:600 14px var(--sans)}.sheet .o .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sheet .go{display:flex;gap:10px;margin-top:20px}.sheet .go span{flex:1;text-align:center;padding:13px 0;border-radius:14px;font:700 15px var(--sans);border:1.5px solid var(--line)}.sheet .go .p{background:var(--ink);color:var(--bg);border-color:var(--ink);flex:2}
+.s3{margin-top:12px}.s3 button{font-size:13.5px}.champ{margin-top:7px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:17px/1.4 var(--ser)}.rech{margin-top:12px;color:var(--mut)}.haut{min-height:74px}
+.an{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 10px}.an b{font:700 30px/1 var(--ser)}.an span{font:600 13px var(--sans);color:var(--mut)}
+.eta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 4px 7px;margin-bottom:12px;background:linear-gradient(#dcc596,#bf9f66) bottom/100% 6px no-repeat;border-radius:0 0 4px 4px}.eta .couv{padding:7px 6px}.eta .couv b{font-size:11.5px}.eta .couv i{display:none}.eta .ok{width:15px;height:15px;font-size:9.5px;line-height:15px;right:4px;bottom:4px}
+.fo{margin:6px -16px 0;padding:20px 16px 18px;background:linear-gradient(var(--cc),transparent);opacity:1}.fo .couv{width:140px;margin:0 auto;padding:13px 12px}.fo .couv b{font-size:21px}.fo .couv i{font-size:11px}
+.ft{text-align:center;font-size:27px;margin-top:4px}.fa{text-align:center;margin:4px 0 12px}.fd{text-align:center;margin-top:8px}.llb{display:block;margin:16px 2px 0;font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.lien{margin-top:7px;padding:12px 14px;border-radius:14px;background:var(--soft)}.lien b{display:block;font:700 17px/1.2 var(--ser)}.lien span{font:600 12.5px var(--sans);color:var(--mut)}
+.ban{margin:8px -16px 6px;padding:22px 18px 20px;background:radial-gradient(70% 90% at 85% 10%,#cfe3c9,transparent 70%),radial-gradient(80% 80% at 5% 95%,#b9d9d6,transparent 70%),#e9f0e2}.ban .k{font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#4f7a5a}.ban h2{font-size:34px;line-height:1.05;margin:8px 0 6px}.ban .bar{background:rgba(30,36,34,.12)}.ban .cta{display:flex;align-items:center;justify-content:center;line-height:1;margin-top:12px;min-height:46px;font-size:14.5px;white-space:nowrap}
+.ep{display:flex;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.ep:first-of-type{border-top:0}.ep .th{flex:0 0 54px;height:54px;margin-right:12px;border-radius:10px;background:radial-gradient(110% 80% at 85% 0%,rgba(255,255,255,.6),transparent 60%),var(--cc);font:700 22px/54px var(--ser);text-align:center;color:#1e2422}.ep .tx{flex:1;min-width:0}.ep b{display:block;font:700 16.5px/1.2 var(--ser)}.ep span span{font:500 12.5px var(--sans);color:var(--mut)}.ep .st{flex:none;margin-left:8px;font:600 12px var(--sans);color:var(--mut)}
+.aut{display:flex;gap:10px}.pp{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:96px;padding:11px;border-radius:14px;background:radial-gradient(110% 80% at 85% 0%,rgba(255,255,255,.6),transparent 60%),var(--cc);color:#1e2422}.pp b{font:700 18px/1.1 var(--ser)}.pp i{font:600 11.5px var(--sans);font-style:normal;opacity:.75;margin-top:3px}
+'''
+T={'A':('A · Les rangées','Comme un accueil de streaming : une œuvre en cours en grand, puis des rangées qui défilent. À droite : la fiche d’une œuvre.',[('A1',A1,'kp'),('A2',A2,'kp')]),
+   'B':('B · La mosaïque','Un mur de couvertures sur trois colonnes, et un seul bouton « Filtres » qui ouvre un panneau. À droite : le panneau ouvert.',[('B1',B1,'kp'),('B2',B2,'kp')]),
+   'C':('C · Les étagères par année','Envies, en cours, finis ; les finis rangés par année sur des étagères. À droite : un parcours présenté comme une série.',[('C1',C1,'kp'),('C2',C2,'arch')])}
+srv=subprocess.Popen(['python3','-m','http.server','8773'],cwd='/tmp/s5',stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
+F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',30); f2=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',21)
+try:
+    with sync_playwright() as p:
+        b=p.chromium.launch(); c=b.new_context(viewport={'width':375,'height':812},device_scale_factor=2); g=c.new_page(); E=[]; g.on('pageerror',lambda e:E.append(str(e)))
+        g.clock.install(time='2026-12-27T21:00:00+01:00'); g.goto('http://localhost:8773/atelier/#listes'); g.clock.run_for(2500); g.wait_for_timeout(800)
+        g.add_style_tag(content=CSS)
+        for L,(ti,su,S) in T.items():
+            ims=[]
+            for n,body,vs in S:
+                g.evaluate("([h,vs])=>{document.querySelector('main').innerHTML=h;scrollTo(0,0);document.querySelectorAll('#nav button').forEach(b=>b.dataset.vs===vs?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}",[body,vs]); g.wait_for_timeout(250)
+                print(n,'large',g.evaluate("document.documentElement.scrollWidth")); g.screenshot(path=f'/tmp/L{n}.png'); ims.append(Image.open(f'/tmp/L{n}.png'))
+            W=sum(i.width for i in ims)+60; H=ims[0].height+170; s=Image.new('RGB',(W,H),'#e9e4d8'); d=ImageDraw.Draw(s); d.text((24,24),ti,font=F,fill='#1e2422')
+            words=su.split(' '); l1='';l2=''
+            for w in words:
+                if d.textlength(l1+' '+w,font=f2)<W-60 and not l2: l1=(l1+' '+w).strip()
+                else: l2=(l2+' '+w).strip()
+            d.text((24,74),l1,font=f2,fill='#5c5a52'); d.text((24,104),l2,font=f2,fill='#5c5a52'); x=20
+            for i in ims: s.paste(i,(x,150)); x+=i.width+20
+            s.resize((W//2,H//2),Image.LANCZOS).save(f'/home/claude/w/Listes-Proposition-{L}.png')
+        print(E)
+finally: srv.terminate()
