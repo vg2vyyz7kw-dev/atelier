@@ -1,17 +1,17 @@
 # --- Exos : mobilité en mouvement et séances toutes prêtes ; Cuisine : écran dans Sport et carte « à table » sur l'accueil ---
 JS=r"""/* ---- mobilité en mouvement, séances toutes prêtes ---- */
 Object.assign(SETS,{etirM1:['chaa','chien','ehan','leza','yogi','fili'],etirM2:['yogi','leza','ehan','pinc','pige','papi'],etirM3:['eepa','chaa','fili','chio','pecp','dors'],etirM4:['enfa','sphi','tors','bebe','papi','jamu'],
- mxA:['plan','late2','dead','shtp'],mxD:['bird','dead','pont','supe','ours'],mxH:['pomp','efac','epre','ebrt','dips'],mxP:['pogo','moll','step','etke','abdu'],mxV:['pogo','glis','pont','pomp','plan','bird']});
+ mxGE:['plan','late2','dead','shtp'],mxDT:['bird','dead','pont','supe','ours'],mxHE:['pomp','efac','epre','ebrt','dips'],mxPC:['pogo','moll','step','etke','abdu'],mxSM:['pogo','glis','pont','pomp','plan','bird']});
 Object.assign(SEQ,{etirM1:['Réveil en mouvement',['Une fois, sans pause : chaque posture s’enchaîne avec la suivante.','Bouge doucement dans chaque position plutôt que de rester figé.']],
  etirM2:['Hanches mobiles',['Avant une course ou après une journée assis.','Respire dans chaque posture, sans forcer l’amplitude.']],
  etirM3:['Épaules et dos du grimpeur',['Avant ou après le bloc. L’élastique d’abord, pour réveiller les épaules.']],
  etirM4:['Le soir, au sol',['Avant de dormir : lumière basse, respiration longue.','Tout se fait allongé ou à genoux.']],
- mxA:['Gainage express',['Sans matériel. 2 tours, 45 s de repos entre les tours.']],
- mxD:['Dos tranquille',['Lent et contrôlé : un dos qui travaille est un dos qui va mieux.','Douleur qui irradie dans la jambe : arrête et parles-en à un médecin.']],
- mxH:['Haut du corps à l’élastique',['2 tours. Équilibre la grimpe : on pousse autant qu’on tire.']],
- mxP:['Pieds, chevilles et genoux du coureur',['2 tours. Les bonds en premier, frais.']],
- mxV:['Sans matériel, n’importe où',['Pour les jours de voyage : un tapis ou une serviette suffit. 2 tours.']]});
-FAMS.splice(4,0,['Mobilité en mouvement',['etirM1','etirM2','etirM3','etirM4']],['Séances toutes prêtes',['mxA','mxD','mxP','mxH','mxV']]);
+ mxGE:['Gainage express',['Sans matériel. 2 tours, 45 s de repos entre les tours.']],
+ mxDT:['Dos tranquille',['Lent et contrôlé : un dos qui travaille est un dos qui va mieux.','Douleur qui irradie dans la jambe : arrête et parles-en à un médecin.']],
+ mxHE:['Haut du corps à l’élastique',['2 tours. Équilibre la grimpe : on pousse autant qu’on tire.']],
+ mxPC:['Pieds, chevilles et genoux du coureur',['2 tours. Les bonds en premier, frais.']],
+ mxSM:['Sans matériel, n’importe où',['Pour les jours de voyage : un tapis ou une serviette suffit. 2 tours.']]});
+FAMS.splice(4,0,['Mobilité en mouvement',['etirM1','etirM2','etirM3','etirM4']],['Séances toutes prêtes',['mxGE','mxDT','mxPC','mxHE','mxSM']]);
 /* ---- cuisine ---- */
 RCP.push(
 ['midi','Buddha bowl pois chiches rôtis, boulgour, carottes',30,'environ 22 g','150 g de pois chiches cuits, 60 g de boulgour cru, 1 carotte, 1/2 avocat, 1 c. à s. de tahini, citron, paprika',['Rôtis les pois chiches 20 min à 200 °C avec huile et paprika.','Cuis le boulgour 10 min.','Râpe la carotte, coupe l’avocat, arrose de tahini allongé au citron.']],

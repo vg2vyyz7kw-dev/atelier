@@ -488,7 +488,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
 <nav><div id="nav"></div></nav>
 <main id="main"><p>Chargement du plan. Si rien ne s’affiche, ouvre cette page dans Safari avec son lien, pas depuis un fichier téléchargé.</p></main>
 <div id="pl" style="display:none" role="region" aria-label="Lecteur de séance"></div>
-<footer><p class="thl">Apparence</p><div class="seg ths"><button data-th="auto">Auto</button><button data-th="light">Clair</button><button data-th="dark">Sombre</button></div><button id="anim"></button> <button id="bil">Copier mon bilan</button> <button id="rst">Restaurer un bilan</button><p id="syn2"></p><p id="ver">Version du 27 décembre, 19 h 14</p></footer>
+<footer><p class="thl">Apparence</p><div class="seg ths"><button data-th="auto">Auto</button><button data-th="light">Clair</button><button data-th="dark">Sombre</button></div><button id="anim"></button> <button id="bil">Copier mon bilan</button> <button id="rst">Restaurer un bilan</button><p id="syn2"></p><p id="ver">Version du 27 décembre, 19 h 51</p></footer>
 <script>
 {
   const D0 = [2026, 11, 21], day = (i) => new Date(D0[0], D0[1], D0[2] + i, 12), N = 105, RACE = 103;
@@ -566,7 +566,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
   const HAND = [[-0.6, -1.4], [2.4, -1.5], [4, -0.6], [3.8, 0.9], [2, 1.6], [-0.6, 1.3]];
   const sil = (L, w, fill) => '<g fill="'.concat(INK, '" stroke="').concat(INK, '" stroke-width="').concat(w, '" stroke-linejoin="round">').concat(L.map((d) => '<path d="'.concat(d, '"/>')).join(""), '</g><g fill="').concat(fill || SKIN, '">').concat(L.map((d) => '<path d="'.concat(d, '"/>')).join(""), "</g>");
   const wcg = (s) => LITE ? s : '<g filter="url(#wc)">'.concat(s, "</g>");
-  const elas = (p, P2) => (p.bl ? pl([P2.lA[2], P2.lB[2]], HOT, 1.3) : "") + (p.bd && P2.aA ? pl([P2.aA[2], p.bd], HOT, 1.3) : "") + (p.bf && P2.aA ? pl([P2.aA[2], P2.lA[2]], HOT, 1.3) : "") + (p.bk && P2.lA ? pl([p.bk, P2.lA[1]], HOT, 1.3) : "") + (p.ba && P2.lA ? pl([p.ba, P2.lA[2]], HOT, 1.3) : "") + (p.ro ? ROL(p.ro[0], p.ro[1]) : "") + (p.bp ? pl([[50, 9], mid(P2.lA[2], P2.lB[2], 0.5)], HOT, 1.3) : "");
+  const elas = (p, P2) => (p.bl ? pl([P2.lA[2], P2.lB[2]], HOT, 1.3) : "") + (p.bd && P2.aA ? pl([P2.aA[2], p.bd], HOT, 1.3) : "") + (p.bf && P2.aA ? pl([P2.aA[2], P2.lA[2]], HOT, 1.3) : "") + (p.bh && P2.aA && P2.aB ? pl([P2.aA[2], P2.aB[2]], HOT, 1.3) : "") + (p.bk && P2.lA ? pl([p.bk, P2.lA[1]], HOT, 1.3) : "") + (p.ba && P2.lA ? pl([p.ba, P2.lA[2]], HOT, 1.3) : "") + (p.ro ? ROL(p.ro[0], p.ro[1]) : "") + (p.bp ? pl([[50, 9], mid(P2.lA[2], P2.lB[2], 0.5)], HOT, 1.3) : "");
   const man = (p0, mu, kk) => {
     const p = Object.assign({}, p0), on = {};
     if (Array.isArray(mu)) mu.forEach((c) => on[c] = "P");
@@ -603,7 +603,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
     LT = T2;
     const AM_ = (a, r) => band(a[0], a[1], r.fU, UA.F, 1, 0.1, 0.95, 0.1, 0.92, C("bi")) + band(a[0], a[1], r.fU, UA.B, -1, 0.12, 0.95, 0.1, 0.92, C("tr")) + band(a[0], a[1], r.fU, UA.F, 1, -0.25, 0.5, -0.9, 0.95, C("de")) + band(a[1], a[2], r.fF, FA.F, 1, 0.02, 0.7, 0.05, 0.92, C("fa")) + band(a[1], a[2], r.fF, FA.B, -1, 0.02, 0.7, 0.05, 0.92, C("fa"));
     const fc = fr, bag = p.bag ? ((q) => pl(q, INK, (p.bag > 1 ? 10 : 7) + 1) + pl(q, "#9aa77c", p.bag > 1 ? 10 : 7))([ad(ad(h, u, 9), fc, -9), ad(ad(h, u, 20), fc, -9)]) : "";
-    return (aB ? '<g opacity=".8">'.concat(sil(rB.s, 0.6, "#e7dcc8"), "</g>") : "") + '<g opacity=".72">'.concat(sil(gB.s, 0.7, "#ece1cf")).concat(wcg(LM(lB, gB, C("qB"), C("hB"), PASS, C("cB"), PASS)), "</g>") + bag + sil(core.concat(gA.s), 0.7) + wcg(tm) + tl + wcg(LM(lA, gA, C("qA"), C("hA"), C("gA"), C("cA"), C("tA"))) + (aA ? sil(rA.s, 0.7) + wcg(AM_(aA, rA)) : "") + elas(p, { lA, lB, aA });
+    return (aB ? '<g opacity=".8">'.concat(sil(rB.s, 0.6, "#e7dcc8"), "</g>") : "") + '<g opacity=".72">'.concat(sil(gB.s, 0.7, "#ece1cf")).concat(wcg(LM(lB, gB, C("qB"), C("hB"), PASS, C("cB"), PASS)), "</g>") + bag + sil(core.concat(gA.s), 0.7) + wcg(tm) + tl + wcg(LM(lA, gA, C("qA"), C("hA"), C("gA"), C("cA"), C("tA"))) + (aA ? sil(rA.s, 0.7) + wcg(AM_(aA, rA)) : "") + elas(p, { lA, lB, aA, aB });
   };
   const manF = (p, on, C) => {
     const h = p.h, n = [h[0], h[1] - 25], w = p.sw, sd = p.sd || 0, sL = [n[0] - w, n[1] + sd], sR = [n[0] + w, n[1] + sd], hL = [h[0] - 3.5, h[1]], hR = [h[0] + 3.5, h[1]], H = [n[0], n[1] - 7.4];
@@ -627,7 +627,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
     T2.bb = [Math.min(...pts.map((q) => q[0])) - 6, Math.min(...pts.map((q) => q[1])) - 6, Math.max(...pts.map((q) => q[0])) + 6, Math.max(...pts.map((q) => q[1])) + 5];
     LT = T2;
     const face = p.face ? dot([H[0] - 1.6, H[1] + 0.4], 0.45, INK) + dot([H[0] + 1.6, H[1] + 0.4], 0.45, INK) + '<path d="M'.concat(H[0] - 4.1, " ").concat(H[1] - 1, 'a4.2 5 0 0 1 8.2 0q-4.1 -3 -8.2 0" fill="#4a3a2e"/>') : "", bag = p.bag ? '<rect x="'.concat(n[0] - 5, '" y="').concat(n[1] + sd + 5, '" width="10" height="13" rx="2.5" fill="#9aa77c" stroke="').concat(INK, '" stroke-width=".5"/>') : "";
-    return sil([torso, neck, head].concat(LG(lA, p.A), LG(lB, p.B), AR(aA), AR(aB)), 0.7) + wcg(tm + LM(lA) + LM(lB) + AM_(aA) + AM_(aB)) + face + bag + elas(p, { lA, lB, aA });
+    return sil([torso, neck, head].concat(LG(lA, p.A), LG(lB, p.B), AR(aA), AR(aB)), 0.7) + wcg(tm + LM(lA) + LM(lB) + AM_(aA) + AM_(aB)) + face + bag + elas(p, { lA, lB, aA, aB });
   };
   const nu = (x, y, k) => typeof x === "number" ? x + (y - x) * k : x;
   const mix = (p, q, k) => {
@@ -3198,24 +3198,24 @@ html[data-app=fil] main>.fdt{margin-top:2px}
     etirM2: ["yogi", "leza", "ehan", "pinc", "pige", "papi"],
     etirM3: ["eepa", "chaa", "fili", "chio", "pecp", "dors"],
     etirM4: ["enfa", "sphi", "tors", "bebe", "papi", "jamu"],
-    mxA: ["plan", "late2", "dead", "shtp"],
-    mxD: ["bird", "dead", "pont", "supe", "ours"],
-    mxH: ["pomp", "efac", "epre", "ebrt", "dips"],
-    mxP: ["pogo", "moll", "step", "etke", "abdu"],
-    mxV: ["pogo", "glis", "pont", "pomp", "plan", "bird"]
+    mxGE: ["plan", "late2", "dead", "shtp"],
+    mxDT: ["bird", "dead", "pont", "supe", "ours"],
+    mxHE: ["pomp", "efac", "epre", "ebrt", "dips"],
+    mxPC: ["pogo", "moll", "step", "etke", "abdu"],
+    mxSM: ["pogo", "glis", "pont", "pomp", "plan", "bird"]
   });
   Object.assign(SEQ, {
     etirM1: ["Réveil en mouvement", ["Une fois, sans pause : chaque posture s’enchaîne avec la suivante.", "Bouge doucement dans chaque position plutôt que de rester figé."]],
     etirM2: ["Hanches mobiles", ["Avant une course ou après une journée assis.", "Respire dans chaque posture, sans forcer l’amplitude."]],
     etirM3: ["Épaules et dos du grimpeur", ["Avant ou après le bloc. L’élastique d’abord, pour réveiller les épaules."]],
     etirM4: ["Le soir, au sol", ["Avant de dormir : lumière basse, respiration longue.", "Tout se fait allongé ou à genoux."]],
-    mxA: ["Gainage express", ["Sans matériel. 2 tours, 45 s de repos entre les tours."]],
-    mxD: ["Dos tranquille", ["Lent et contrôlé : un dos qui travaille est un dos qui va mieux.", "Douleur qui irradie dans la jambe : arrête et parles-en à un médecin."]],
-    mxH: ["Haut du corps à l’élastique", ["2 tours. Équilibre la grimpe : on pousse autant qu’on tire."]],
-    mxP: ["Pieds, chevilles et genoux du coureur", ["2 tours. Les bonds en premier, frais."]],
-    mxV: ["Sans matériel, n’importe où", ["Pour les jours de voyage : un tapis ou une serviette suffit. 2 tours."]]
+    mxGE: ["Gainage express", ["Sans matériel. 2 tours, 45 s de repos entre les tours."]],
+    mxDT: ["Dos tranquille", ["Lent et contrôlé : un dos qui travaille est un dos qui va mieux.", "Douleur qui irradie dans la jambe : arrête et parles-en à un médecin."]],
+    mxHE: ["Haut du corps à l’élastique", ["2 tours. Équilibre la grimpe : on pousse autant qu’on tire."]],
+    mxPC: ["Pieds, chevilles et genoux du coureur", ["2 tours. Les bonds en premier, frais."]],
+    mxSM: ["Sans matériel, n’importe où", ["Pour les jours de voyage : un tapis ou une serviette suffit. 2 tours."]]
   });
-  FAMS.splice(4, 0, ["Mobilité en mouvement", ["etirM1", "etirM2", "etirM3", "etirM4"]], ["Séances toutes prêtes", ["mxA", "mxD", "mxP", "mxH", "mxV"]]);
+  FAMS.splice(4, 0, ["Mobilité en mouvement", ["etirM1", "etirM2", "etirM3", "etirM4"]], ["Séances toutes prêtes", ["mxGE", "mxDT", "mxPC", "mxHE", "mxSM"]]);
   RCP.push(
     ["midi", "Buddha bowl pois chiches rôtis, boulgour, carottes", 30, "environ 22 g", "150 g de pois chiches cuits, 60 g de boulgour cru, 1 carotte, 1/2 avocat, 1 c. à s. de tahini, citron, paprika", ["Rôtis les pois chiches 20 min à 200 °C avec huile et paprika.", "Cuis le boulgour 10 min.", "Râpe la carotte, coupe l’avocat, arrose de tahini allongé au citron."]],
     ["midi", "Pâtes complètes aux lentilles, tomate et basilic", 20, "environ 28 g", "80 g de pâtes complètes crues, 100 g de lentilles vertes cuites, 200 g de coulis de tomate, ail, basilic, parmesan ou levure maltée", ["Cuis les pâtes.", "Chauffe coulis, ail et lentilles 8 min.", "Mélange, basilic et parmesan au moment de servir."]],
@@ -3243,6 +3243,18 @@ html[data-app=fil] main>.fdt{margin-top:2px}
   SETS.etirC = ["eepa", "chaa", "chien", "molm", "ehan", "leza", "pinc", "isco", "pige", "papi", "fili", "chio", "sphi", "tors", "enfa"];
   SEQ.etirC = ["Étirements complets", ["De la tête aux pieds, environ 20 minutes. Une seule fois, sans pause entre les postures.", "L’élastique sert aux épaules et à la jambe au ciel ; sans élastique, prends une serviette ou une ceinture.", "Respire lentement, tu dois pouvoir parler : un étirement ne fait jamais mal."]];
   FAMS.filter((f) => f[0] === "Étirements et rouleau").forEach((f) => f[1].unshift("etirC"));
+  NX("eisc", { n: "Ischios à l’élastique", q: "45 s par côté", w: "arrière de la cuisse, mollet", bg: G, p: [["Jambe tendue, pied vers toi", { h: [52, 86], t: -90, A: [47, 52, 1, 165], B: [85, 88, 1, 90], a: [42, 70, -1], b: [43, 72, -1], bf: 1 }]], s: "Sur le dos, élastique sous le pied. Monte la jambe tendue et tire doucement le pied vers toi, l’autre jambe allongée au sol.", e: "Le bas du dos et la tête restent au sol. Plie un peu le genou si ça tire derrière." }, [["hA"], ["cA"], []], ["Hanche : flexion, genou tendu, cheville fléchie.", "Décoller le bassin.", "Tirer par à-coups."], "Avec l’élastique, tu tiens l’étirement sans tirer sur le cou ni les épaules.");
+  NX("emol", { n: "Mollet à l’élastique, assis", q: "45 s par côté", w: "mollet, tendon d’Achille, plante du pied", bg: G, p: [["Tire l’avant du pied", { h: [34, 84], t: 172, A: [67, 87, 1, 150], B: [48, 88, 1], a: [50, 66, -1], bf: 1 }]], s: "Assis, une jambe tendue devant, élastique autour de l’avant du pied. Tire le pied vers toi, buste grand.", e: "Le genou reste tendu, sans bloquer. Va chercher l’étirement jusque sous le pied." }, [["cA"], ["tA"], []], ["Cheville : flexion dorsale, genou tendu.", "Arrondir le dos.", "Plier le genou."], "Le mollet encaisse chaque foulée : le garder long protège le tendon d’Achille.");
+  NX("equa", { n: "Quadriceps à l’élastique", q: "45 s par côté", w: "avant de la cuisse, hanche", bg: G, p: [["Talon vers la fesse", { h: [46, 87], t: 96, hd: 110, A: [33, 62, -1, 40], B: [12, 89, 1, -70], a: [36, 64, 1], bf: 1 }]], s: "À plat ventre, élastique autour de la cheville et passé par-dessus l’épaule. Tire pour amener le talon vers la fesse.", e: "Le pubis reste collé au sol : pas de cambrure." }, [["qA"], [], ["ab"]], ["Genou : flexion complète, hanche en extension.", "Cambrer le bas du dos.", "Écarter le genou."], "L’avant de la cuisse travaille dans chaque descente : il se raccourcit vite.");
+  NX("epdo", { n: "Pectoraux, élastique dans le dos", q: "40 s", w: "pectoraux, avant des épaules", bg: G, p: [["Bras tendus derrière", { h: [50, 56], t: 183, hd: 178, A: [53, 88, 1, 90], B: [46, 88, 1, 90], a: [30, 54, 1], b: [38, 64, 1], bh: 1 }]], s: "Debout, élastique tenu dans le dos, mains écartées. Bras tendus, éloigne-les du dos et ouvre la poitrine.", e: "Les épaules descendent loin des oreilles, le ventre reste serré." }, [["pe", "de"], ["bi"], ["ab"]], ["Épaule : extension et rétraction des omoplates.", "Pencher le buste en avant.", "Hausser les épaules."], "Le grimpeur ferme la poitrine toute la séance : ici, tu la rouvres.");
+  NX("etow", { n: "Épaules en serviette", q: "30 s par côté", w: "triceps, rotateurs de l’épaule", bg: G, p: [["Une main en haut, une en bas", { h: [50, 56], t: 180, A: [53, 88, 1, 90], B: [46, 88, 1, 90], a: [45, 18, -1], b: [42, 50, 1], bh: 1 }]], s: "Debout, élastique dans le dos : une main derrière la tête, l’autre au bas du dos. La main du bas tire doucement vers le bas, puis inverse.", e: "Reste droit, sans cambrer. Mains rapprochées seulement si c’est facile." }, [["tr"], ["de"], []], ["Épaule du haut : flexion et rotation externe. Épaule du bas : rotation interne.", "Cambrer.", "Pencher la tête."], "Les épaules qui tirent toute la journée perdent leurs rotations : ce geste les entretient.");
+  NX("edoe", { n: "Grand dorsal à l’élastique", q: "45 s", w: "grand dorsal, côtés du dos", bg: G + POT, p: [["Fesses en arrière", { h: [44, 57], t: 98, hd: 98, A: [47, 88, 1], B: [43, 88, 1], a: [76, 50, 1], b: [76, 53, 1], bd: [93, 52] }]], s: "Élastique accroché au poteau à hauteur de hanches. Tiens-le bras tendus, recule les fesses, laisse la poitrine descendre.", e: "Genoux un peu pliés. L’élastique tire, tu te laisses faire." }, [["la"], ["tr"], []], ["Épaule : flexion complète, bras au-dessus de la tête.", "Arrondir le dos.", "Verrouiller les genoux."], "Plus d’amplitude que contre le poteau : l’élastique allonge encore le bras.");
+  NX("ebic", { n: "Avant de l’épaule à l’élastique", q: "30 s par côté", w: "biceps, avant de l’épaule, pectoraux", bg: G + POL, p: [["Bras tendu derrière", { h: [44, 54], t: 180, A: [48, 88, 1, 90], B: [40, 88, 1, 90], a: [22, 44, 1], bd: [4, 42] }]], s: "Dos au poteau, élastique accroché à hauteur d’épaule et tenu bras tendu derrière toi. Avance d’un pas jusqu’à sentir l’avant de l’épaule.", e: "Paume vers le bas, épaule basse. Rien ne doit pincer devant." }, [["bi", "de"], ["pe"], []], ["Épaule : extension, coude tendu.", "Pencher le buste en avant.", "Plier le coude."], "Après les tractions et les blocages, l’avant de l’épaule a besoin de longueur.");
+  Object.assign(TG, { eisc: { o: ["course", "recu"], m: ["ela", "sol"] }, emol: { o: ["course", "recu"], m: ["ela", "sol"] }, equa: { o: ["course", "genou", "recu"], m: ["ela", "sol"] }, epdo: { o: ["epau", "dos"], m: ["ela"] }, etow: { o: ["epau"], m: ["ela"] }, edoe: { o: ["dev", "dos"], m: ["ela", "pot"] }, ebic: { o: ["epau", "dev"], m: ["ela", "pot"] } });
+  SETS.etirE = ["eepa", "epdo", "etow", "ebic", "edoe", "emol", "eisc", "equa", "pige", "papi"];
+  SEQ.etirE = ["Étirements à l’élastique", ["Haut puis bas du corps, environ 15 minutes. Une fois, sans pause.", "Sans poteau : accroche l’élastique à une poignée de porte fermée ou à un pied de table lourd."]];
+  SETS.etirC = ["eepa", "epdo", "etow", "chaa", "chien", "emol", "ehan", "leza", "eisc", "equa", "pige", "papi", "fili", "tors", "enfa"];
+  FAMS.filter((f) => f[0] === "Étirements et rouleau").forEach((f) => f[1].splice(1, 0, "etirE"));
   const PV = ["sem", "mois", "vol", "prog"];
   const QI = { "jour": '<path d="M4 11l8-6.5 8 6.5M6 10v9h12v-9M10 19v-5h4v5"/>', "sport": '<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>', "veille": '<path d="M12 7c-2-1.5-4.5-2-8-2v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V5c-3.5 0-6 .5-8 2zM12 7v13"/>', "dessin": '<path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5zM14 7l3 3M4.5 19.5h15"/>', "offres": '<path d="M4 8h16v11H4zM9 8V5.5h6V8M4 13h16"/>', "mur": '<path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/>', "parcours": '<path d="M5 19c4 0 3-6 7-6s3-6 7-6"/><circle cx="5" cy="19" r="1.5"/><circle cx="19" cy="7" r="1.5"/>', "series": '<path d="M5 7h10v12H5zM8 4h11v12"/>', "biblio": '<path d="M4 20h16M6 20V6h3v14M11 20V4h3v16M15.5 20l-1-13 3-.4 1.5 13.4"/>', "quiz": '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9M12 16.6v.1"/>', "gardes": '<path d="M7 4h10v16l-5-3.5L7 20z"/>', "avoir": '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/>', "retenues": '<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/>', "postule": '<path d="M20 4L3.5 11l6 2.5 2.5 6zM9.5 13.5L20 4"/>', "entretien": '<path d="M4 5h16v11H10l-4 3.5V16H4z"/>', "cuisine": '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.500-3 4-3 7v4h3"/>' }, NV0 = { "jour": '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>', "sem": '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>', "exos": '<path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/>', "guide": '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>' };
   const APP = () => v === "fil" ? "fil" : v === "veille" ? "veille" : v === "job" ? "offres" : "sport";
@@ -4391,7 +4403,7 @@ html[data-app=fil] main>.fdt{margin-top:2px}
     try {
       fetch("version.txt?" + Date.now(), { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((t) => {
         t = (t || "").trim();
-        if (/^\d{9,11}$/.test(t) && +t > 1798395255 && sessionStorage.getItem("cap-ver") !== t) {
+        if (/^\d{9,11}$/.test(t) && +t > 1798397499 && sessionStorage.getItem("cap-ver") !== t) {
           sessionStorage.setItem("cap-ver", t);
           location.replace(location.pathname + "?v=" + t);
         }
