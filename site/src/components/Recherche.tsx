@@ -33,8 +33,9 @@ export default function Recherche({ source }: Props) {
   return (
     <div class="recherche">
       <input
+        class="bq"
         type="search"
-        placeholder="Chercher dans toute la veille"
+        placeholder="Chercher un titre"
         aria-label="Chercher dans toute la veille"
         autocomplete="off"
         value={demande}
@@ -44,21 +45,28 @@ export default function Recherche({ source }: Props) {
           void charge();
         }}
       />
-      {etat === 'erreur' && <p class="note">La recherche n’a pas pu se charger. Vérifie la connexion.</p>}
-      {demande.trim().length > 1 && etat === 'charge' && <p class="note">Chargement…</p>}
+      {etat === 'erreur' && <p class="bct">La recherche n’a pas pu se charger. Vérifie la connexion.</p>}
+      {demande.trim().length > 1 && etat === 'charge' && <p class="bct">Chargement…</p>}
       {demande.trim().length > 1 && etat === 'pret' && (
-        <div class="carte">
+        <div>
           {resultats.length === 0 ? (
-            <p class="note">Rien ne correspond.</p>
+            <p class="bct">Rien ne correspond.</p>
           ) : (
-            <ul class="liste">
-              {resultats.map((f) => (
-                <li key={f.url}>
-                  <a href={f.url}>{f.titre}</a>
-                  <span class="note">{f.date}</span>
-                </li>
-              ))}
-            </ul>
+            <>
+              <p class="bct">
+                {resultats.length} article{resultats.length > 1 ? 's' : ''}
+              </p>
+              <div class="blc">
+                {resultats.map((f) => (
+                  <a class="brw" href={f.url} key={f.url}>
+                    <span class="vk">
+                      <span>{f.date}</span>
+                    </span>
+                    <b>{f.titre}</b>
+                  </a>
+                ))}
+              </div>
+            </>
           )}
         </div>
       )}

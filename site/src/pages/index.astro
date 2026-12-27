@@ -1,27 +1,58 @@
 ---
-// Accueil : les notes de veille, de la plus récente à la plus ancienne.
+// Veille : la dernière édition, rubrique par rubrique, avec un article mis en avant dans chacune.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { dateEnFrancais } from '../lib/lecture';
+import Pastille from '../components/Pastille.astro';
+import { jourEnFrancais, minutesDeLecture } from '../lib/lecture';
+import { RUBRIQUES_VEILLE } from '../lib/rubriques';
 
-const notes = (await getCollection('veille')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const toutes = (await getCollection('veille')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const jour = toutes[0]?.data.date.getTime();
+const edition = toutes.filter((n) => n.data.date.getTime() === jour);
+const minutes = edition.reduce((total, n) => total + minutesDeLecture(n.body ?? ''), 0);
 const base = import.meta.env.BASE_URL;
 ---
 
-<Base titre="Veille">
-  <h1>Veille</h1>
-  <p class="note">{notes.length} notes. Première version du nouveau site : seule la lecture est en place.</p>
-  <div class="carte">
-    <ul class="liste">
-      {
-        notes.map((n) => (
-          <li>
-            <span class="etiquette">{n.data.genre ?? n.data.rubrique}</span>
-            <a href={`${base}veille/${n.id}/`}>{n.data.titre}</a>
-            <span class="note">{dateEnFrancais(n.data.date)}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+<Base titre="Veille" section="veille">
+  {
+    edition[0] ? (
+      <div class="go">
+        <h2>{jourEnFrancais(edition[0].data.date)}</h2>
+        <p class="m">Dernière édition · {edition.length} sujets · {minutes} min</p>
+      </div>
+    ) : (
+      <p class="m">Pas encore d’édition.</p>
+    )
+  }
+  {
+    RUBRIQUES_VEILLE.map((r) => {
+      const notes = edition.filter((n) => n.data.rubrique === r.cle);
+      const [une, ...autres] = notes;
+      if (!une) return null;
+      return (
+        <section class={`vru r-${r.cle}`}>
+          <h3 class="vrh">
+            <Pastille icone={r.icone} />
+            <b>{r.nom}</b>
+            <span>{notes.length} sujet{notes.length > 1 ? 's' : ''}</span>
+          </h3>
+          <div class="vrc">
+            <a class="va1" href={`${base}veille/${une.id}/`}>
+              <span class="vk"><span class="vg">{une.data.genre ?? r.nom}</span><span>{minutesDeLecture(une.body ?? '')} min</span></span>
+              <b>{une.data.titre}</b>
+              {une.data.a_retenir && <span class="vsr">{une.data.a_retenir}</span>}
+              <i class="vgo2">Lire l’article ›</i>
+            </a>
+            {autres.map((n) => (
+              <a class="va2" href={`${base}veille/${n.id}/`}>
+                <span class="vk"><span class="vg">{n.data.genre ?? r.nom}</span><span>{minutesDeLecture(n.body ?? '')} min</span></span>
+                <b>{n.data.titre}</b>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })
+  }
+  <p class="m" style="margin-top:24px"><a class="lnk" href={`${base}bibliotheque/`}>Toutes les éditions sont dans la bibliothèque ›</a></p>
 </Base>

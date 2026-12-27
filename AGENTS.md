@@ -39,7 +39,11 @@ Dans `site/` :
 7. **Sources** : un lien cité dans une note a été réellement ouvert. Rien d'inventé.
 8. **Journal** : chaque changement notable ajoute une entrée en tête de `JOURNAL.md` : ce qui change,
    pourquoi, et quel fichier lire pour comprendre.
-9. **Petits fichiers, une idée par fichier.** Toute fonction de `site/src/lib/` a un essai à côté d'elle.
+9. **Habillage** : celui de l'appli d'origine fait référence (papier clair, cartes arrondies, titres en
+   EB Garamond, taches d'aquarelle, barre d'onglets en bas, mode clair et sombre). Tout nouvel écran reprend
+   les variables de `site/src/styles/base.css` et les taches de `site/src/lib/aquarelle.ts`. En cas de doute,
+   comparer avec l'appli d'origine (`ancien/`) plutôt qu'inventer un style.
+10. **Petits fichiers, une idée par fichier.** Toute fonction de `site/src/lib/` a un essai à côté d'elle.
 
 ## Ce qu'il ne faut pas faire
 

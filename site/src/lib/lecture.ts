@@ -23,3 +23,12 @@ export function dateEnFrancais(date: Date): string {
   const mois = MOIS[date.getUTCMonth()] ?? '';
   return `${date.getUTCDate()} ${mois} ${date.getUTCFullYear()}`;
 }
+
+const JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'] as const;
+
+/** Jour et date sans l'année, comme en tête d'une édition : « Dimanche 27 décembre ». */
+export function jourEnFrancais(date: Date): string {
+  const jour = JOURS[date.getUTCDay()] ?? '';
+  const mois = MOIS[date.getUTCMonth()] ?? '';
+  return `${jour} ${date.getUTCDate()} ${mois}`;
+}

@@ -3,6 +3,34 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 27 décembre 2026 : l'habillage d'origine est repris
+
+**Ce qui change**
+
+- Le nouveau site reprend l'habillage de l'appli d'origine : mêmes couleurs, mêmes cartes, titres en EB Garamond,
+  fonds et pastilles à l'aquarelle, en-tête « Cap sur Oléron » avec le compte à rebours, barre d'onglets en bas.
+- Le mode clair ou sombre utilise le même réglage que l'appli d'origine : le choix fait d'un côté vaut de l'autre.
+- La police est livrée avec le site (paquet `@fontsource/eb-garamond`) : plus de dépendance à un service extérieur.
+- La page Veille montre la dernière édition rubrique par rubrique, comme avant.
+
+**Pourquoi**
+
+- Le style d'origine est une exigence : la réécriture change la techno, pas l'apparence.
+- Une police livrée avec le site marchera aussi sur le Raspberry Pi sans connexion extérieure.
+
+**À lire pour comprendre**
+
+- `site/src/lib/aquarelle.ts` et son essai : comment une tache d'aquarelle est fabriquée avec un filtre SVG.
+- `site/src/pages/aquarelle.css.ts` : une feuille de style calculée à la construction.
+- `site/src/lib/rubriques.ts` : la palette des rubriques, avec un essai qui la compare au schéma des notes.
+- `site/src/layouts/Base.astro` : l'en-tête, la barre d'onglets et le choix clair ou sombre appliqué avant l'affichage.
+
+**Limites connues**
+
+- La barre du bas n'a que trois onglets : Carnet (qui renvoie à l'appli d'origine), Veille, Bibliothèque.
+  Les autres arriveront avec leurs écrans.
+- Pas encore de navigation d'une édition à la précédente, ni de suivi « lu », quiz et sujets gardés.
+
 ## 27 décembre 2026 : bibliothèque, recherche, veille convertie chaque matin
 
 **Ce qui change**

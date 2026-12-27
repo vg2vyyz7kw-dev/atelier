@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compteMots, dateEnFrancais, minutesDeLecture } from './lecture';
+import { compteMots, dateEnFrancais, jourEnFrancais, minutesDeLecture } from './lecture';
 
 describe('compteMots', () => {
   it('compte les mots séparés par des espaces et des retours à la ligne', () => {
@@ -25,5 +25,11 @@ describe('minutesDeLecture', () => {
 describe('dateEnFrancais', () => {
   it('écrit le mois en toutes lettres', () => {
     expect(dateEnFrancais(new Date('2026-12-27T00:00:00Z'))).toBe('27 décembre 2026');
+  });
+});
+
+describe('jourEnFrancais', () => {
+  it('donne le jour de la semaine sans l’année', () => {
+    expect(jourEnFrancais(new Date('2026-12-27T00:00:00Z'))).toBe('Dimanche 27 décembre');
   });
 });

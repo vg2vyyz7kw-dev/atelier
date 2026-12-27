@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",
+    "@fontsource/eb-garamond": "^6.0.1",
     "astro": "^7.5.3",
     "preact": "^11.3.0"
   },

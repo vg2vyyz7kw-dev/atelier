@@ -7,9 +7,9 @@ import Compteur from '../components/Compteur.tsx';
 const construit = new Date().toISOString().slice(0, 16).replace('T', ' ');
 ---
 
-<Base titre="Page d'essai">
-  <h1>Page d’essai</h1>
-  <p class="note">Elle vérifie que le nouveau site fonctionne sur ce téléphone. Fais une capture d’écran de cette page et envoie-la-moi.</p>
+<Base titre="Page d'essai" section="essai">
+  <h2>Page d’essai</h2>
+  <p class="m">Elle vérifie que le nouveau site fonctionne sur ce téléphone. Fais une capture d’écran de cette page et envoie-la-moi.</p>
 
   <div class="carte">
     <p class="etiquette">Ton appareil</p>
@@ -28,7 +28,7 @@ const construit = new Date().toISOString().slice(0, 16).replace('T', ' ');
         <tr><td>Composant interactif</td><td id="t-preact" data-etat="non">non</td></tr>
       </tbody>
     </table>
-    <p id="bilan" class="note">Bilan : en attente.</p>
+    <p id="bilan" class="m">Bilan : en attente.</p>
   </div>
 
   <div class="carte">
@@ -36,17 +36,17 @@ const construit = new Date().toISOString().slice(0, 16).replace('T', ' ');
     <Compteur client:load temoin="t-preact" />
   </div>
 
-  <p class="note">Page construite le {construit} UTC.</p>
+  <p class="m">Page construite le {construit} UTC.</p>
 </Base>
 
 <style>
   table.essai { width: 100%; border-collapse: collapse; margin-top: 8px; }
-  table.essai td { padding: 9px 0; border-top: 1px solid var(--trait); }
+  table.essai td { padding: 9px 0; border-top: 1px solid var(--line); }
   table.essai tr:first-child td { border-top: 0; }
   table.essai td:last-child { text-align: right; font-weight: 700; }
   td[data-etat='oui'] { color: #3f8a55; }
-  td[data-etat='non'] { color: var(--accent); }
-  :global(.bouton) { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 12px; border: 0; background: var(--encre); color: var(--papier); }
+  td[data-etat='non'] { color: var(--bloc); }
+  :global(.bouton) { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 12px; border: 0; background: var(--ink); color: var(--bg); }
 </style>
 
 <!-- Écrit exprès en JavaScript ancien (ES5) et laissé tel quel : il doit tourner même sur un très vieil iOS. -->

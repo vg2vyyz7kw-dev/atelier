@@ -2,7 +2,9 @@
 // Une étagère : toutes les notes d'un thème, de la plus récente à la plus ancienne.
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { dateEnFrancais } from '../../lib/lecture';
+import Pastille from '../../components/Pastille.astro';
+import { dateEnFrancais, minutesDeLecture } from '../../lib/lecture';
+import { rubriqueDe } from '../../lib/rubriques';
 import { THEMES_BIBLIOTHEQUE, themeDe } from '../../lib/themes';
 
 export function getStaticPaths() {
@@ -16,24 +18,27 @@ const notes = (await getCollection('veille', (n) => n.data.theme === theme.cle))
 const base = import.meta.env.BASE_URL;
 ---
 
-<Base titre={theme.nom}>
-  <p class="note"><a href={`${base}bibliotheque/`}>‹ Toutes les étagères</a></p>
-  <h1>{theme.nom}</h1>
-  <p class="note">{notes.length} note{notes.length > 1 ? 's' : ''}</p>
+<Base titre={theme.nom} section="bibliotheque">
+  <div class="vab"><a class="lnk" href={`${base}bibliotheque/`}>‹ Toutes les étagères</a></div>
+  <div class={`bhd t-${theme.cle}`}>
+    <Pastille icone={theme.icone} />
+    <h2>{theme.nom}</h2>
+  </div>
+  <p class="bct">{notes.length} article{notes.length > 1 ? 's' : ''}</p>
   {
     notes.length === 0 ? (
-      <p class="carte note">Cette étagère est encore vide.</p>
+      <p class="carte m">Cette étagère est encore vide.</p>
     ) : (
-      <div class="carte">
-        <ul class="liste">
-          {notes.map((n) => (
-            <li>
-              <span class="etiquette">{n.data.genre ?? n.data.rubrique}</span>
-              <a href={`${base}veille/${n.id}/`}>{n.data.titre}</a>
-              <span class="note">{dateEnFrancais(n.data.date)}</span>
-            </li>
-          ))}
-        </ul>
+      <div class="blc">
+        {notes.map((n) => {
+          const r = rubriqueDe(n.data.rubrique);
+          return (
+            <a class={`brw r-${r.cle}`} href={`${base}veille/${n.id}/`}>
+              <span class="vk"><span class="vg">{n.data.genre ?? r.nom}</span><span>{dateEnFrancais(n.data.date)} · {minutesDeLecture(n.body ?? '')} min</span></span>
+              <b>{n.data.titre}</b>
+            </a>
+          );
+        })}
       </div>
     )
   }

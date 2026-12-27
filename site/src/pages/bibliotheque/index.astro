@@ -11,11 +11,11 @@ const rayons = parTheme(notes.map((n) => ({ theme: n.data.theme, titre: n.data.t
 const base = import.meta.env.BASE_URL;
 ---
 
-<Base titre="Bibliothèque">
-  <h1>Bibliothèque</h1>
-  <p class="note"><strong>{notes.length} notes</strong> rangées par thème. Tout ce que la veille écrit reste ici.</p>
+<Base titre="Bibliothèque" section="bibliotheque">
+  <h2>Bibliothèque</h2>
+  <p class="vst"><b>{notes.length} articles</b> rangés par thème. Tout ce que la veille écrit reste ici.</p>
   <Recherche client:visible source={`${base}recherche.json`} />
-  <div class="rayons">
+  <div class="bsh">
     {
       THEMES_BIBLIOTHEQUE.filter((t) => rayons.has(t.cle)).map((t) => {
         const rayon = rayons.get(t.cle) ?? [];
@@ -24,8 +24,3 @@ const base = import.meta.env.BASE_URL;
     }
   </div>
 </Base>
-
-<style>
-  .rayons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-  @media (min-width: 620px) { .rayons { grid-template-columns: 1fr 1fr 1fr; } }
-</style>

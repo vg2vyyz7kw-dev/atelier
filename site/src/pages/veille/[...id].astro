@@ -2,7 +2,9 @@
 // Une note de veille. Une page est construite pour chaque fichier Markdown de /contenu/veille.
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Pastille from '../../components/Pastille.astro';
 import { dateEnFrancais, minutesDeLecture } from '../../lib/lecture';
+import { rubriqueDe } from '../../lib/rubriques';
 import { themeDe } from '../../lib/themes';
 
 export async function getStaticPaths() {
@@ -13,36 +15,39 @@ export async function getStaticPaths() {
 const { note } = Astro.props;
 const { Content } = await render(note);
 const d = note.data;
+const rubrique = rubriqueDe(d.rubrique);
 const theme = themeDe(d.theme);
 const base = import.meta.env.BASE_URL;
 ---
 
-<Base titre={d.titre}>
-  <article>
-    <p class="note"><a href={`${base}bibliotheque/${theme.cle}/`}>‹ {theme.nom}</a></p>
-    <p class="etiquette">{d.genre ?? d.rubrique}</p>
-    <h1>{d.titre}</h1>
-    <p class="note">{dateEnFrancais(d.date)} · {minutesDeLecture(note.body ?? '')} min de lecture</p>
-    {d.a_retenir && <blockquote><p><strong>À retenir.</strong> {d.a_retenir}</p></blockquote>}
-    <Content />
+<Base titre={d.titre} section="veille">
+  <div class="vab">
+    <a class="lnk" href={`${base}bibliotheque/${theme.cle}/`}>‹ {theme.nom}</a>
+    <span>{dateEnFrancais(d.date)}</span>
+  </div>
+  <article class={`vart r-${rubrique.cle}`}>
+    <p class="vak"><Pastille icone={rubrique.icone} /><b>{rubrique.nom}</b>{d.genre && <span>{d.genre}</span>}</p>
+    <h2>{d.titre}</h2>
+    <p class="vam">{minutesDeLecture(note.body ?? '')} min de lecture</p>
+    {d.a_retenir && <p class="vch">{d.a_retenir}</p>}
+    {d.chiffre && <p class="vn">{d.chiffre}</p>}
+    <div class="vt"><Content /></div>
     {
       d.question && d.reponse && (
-        <details class="carte">
-          <summary><strong>Teste-toi.</strong> {d.question}</summary>
+        <details class="vq">
+          <summary><b>Teste-toi.</b> {d.question}</summary>
           <p>{d.reponse}</p>
         </details>
       )
     }
     {
       d.sources.length > 0 && (
-        <>
-          <h2>Sources</h2>
-          <ul>
-            {d.sources.map((s) => (
-              <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.titre}</a></li>
-            ))}
-          </ul>
-        </>
+        <div class="vsl">
+          <b>Sources</b>
+          {d.sources.map((s) => (
+            <a href={s.url} target="_blank" rel="noopener noreferrer">{s.titre}</a>
+          ))}
+        </div>
       )
     }
   </article>
