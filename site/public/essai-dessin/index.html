@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Dessin · six types d'images</title>
+<title>Dessin · six thèmes</title>
 <style>
 :root{--bg:#f4f1ea;--card:#fffdf8;--ink:#1e2422;--mut:#63675f;--line:#e2dccd;--soft:#ece7da;--acc:#b4553e;--ser:'EB Garamond',Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;--sh:0 1px 2px rgba(30,36,34,.05),0 6px 18px rgba(30,36,34,.07)}
 *{box-sizing:border-box}
@@ -51,8 +51,8 @@ img.in{opacity:1}
 <body>
 <header>
 <a href="../">‹ Accueil</a>
-<h1>Dessin : six types d’images</h1>
-<p class="intro">Même mise en page (la piste « galerie »), six familles d’images libres de droits, chargées en direct depuis les musées et Wikimedia Commons. Touche une image pour voir d’où elle vient.</p>
+<h1>Dessin : six thèmes</h1>
+<p class="intro">La piste « galerie » avec des photos libres d’Openverse et de Wikimedia Commons, sur six thèmes : paysages, aquarelle, corps, portraits, architecture, objets. Touche une image pour voir d’où elle vient.</p>
 <nav class="chips" id="chips"></nav>
 </header>
 <main id="m"><noscript><p class="intro">Cette page d’essai charge les images avec JavaScript : active-le pour les voir.</p></noscript></main>
@@ -60,24 +60,24 @@ img.in{opacity:1}
 <script>
 (function(){
   var P=[
-    {k:'A',t:'Aquarelles de maîtres',d:'Des aquarelles du XIXe siècle à interpréter : lumière, lavis, transparence.',src:'Art Institute of Chicago · domaine public (CC0)',
-     q:[['aic','watercolor landscape',/watercolor/i],['aic','watercolor sea',/watercolor/i],['met','watercolor landscape',/watercolor/i]],
-     f:['Copier la lumière d’un ciel','Trois plans en lavis'],tip:'Commence par les zones les plus claires : en aquarelle, le blanc du papier ne revient jamais.'},
-    {k:'B',t:'Carnets et croquis',d:'Des pages de carnet et des études rapides de grands dessinateurs : le trait juste, sans finition.',src:'Metropolitan Museum et Art Institute of Chicago · domaine public',
-     q:[['met','sketchbook',/./],['aic','sketch landscape',/drawing|sketch/i],['aic','study figure drawing',/drawing/i]],
-     f:['Un croquis en dix minutes','Une page de carnet'],tip:'Regarde ton sujet deux fois plus longtemps que ta feuille.'},
-    {k:'C',t:'Estampes japonaises',d:'Hiroshige, Hokusai : des compositions fortes, des aplats, un trait net. Idéal pour apprendre à simplifier.',src:'Art Institute of Chicago · domaine public (CC0)',
-     q:[['aic','Hiroshige',/print/i],['aic','Hokusai',/print/i],['met','Hiroshige',/./]],
-     f:['Le trait d’abord, la couleur ensuite','Un paysage en trois aplats'],tip:'Cherche les trois ou quatre grandes formes de l’image avant le moindre détail.'},
-    {k:'D',t:'Planches naturalistes',d:'Fleurs, feuilles, oiseaux : des planches botaniques et zoologiques anciennes, précises et colorées.',src:'Wikimedia Commons · domaine public',
-     q:[['wc','Redouté Les Liliacées'],['wc','Redouté Les Roses'],['wc','Haeckel Kunstformen der Natur']],
-     f:['Une fleur, au crayon puis à l’aquarelle','Le détail qui compte'],tip:'Dessine d’abord la forme d’ensemble en traits légers, les nervures et les détails à la fin.'},
-    {k:'E',t:'Photos de lieux',d:'Des photos libres de lieux qui te parlent : côte atlantique, forêt, montagne. À dessiner d’après photo.',src:'Wikimedia Commons · licences libres',
-     q:[['wc','cabanes ostréicoles Château-d\u2019Oléron'],['wc','Fontainebleau forêt rochers'],['wc','Île d\u2019Oléron plage']],
-     f:['Les cabanes de l’Atlantique','Rochers et pins'],tip:'Plisse les yeux : il ne reste que les grandes masses claires et sombres.'},
-    {k:'F',t:'Photographies anciennes',d:'Rues, façades et paysages photographiés il y a plus d’un siècle : parfaits pour travailler les valeurs, du clair au sombre.',src:'Metropolitan Museum · domaine public',
-     q:[['met','Atget Paris street',/./],['met','Atget',/./],['aic','Atget',/photograph/i]],
-     f:['Une rue en trois valeurs','Une façade en noir et blanc'],tip:'Trois crayons suffisent : un pour le clair, un pour le moyen, un pour le sombre.'}
+    {k:'A',t:'Paysages',d:'Côtes, forêts, montagnes : des photos à interpréter en quelques plans.',src:'Openverse et Wikimedia Commons · licences libres',
+     q:[['wc','incategory:"Quality_images" Oléron'],['ov','atlantic coast beach dunes'],['wc','incategory:"Quality_images" Fontainebleau'],['ov','mountain ridge alps']],
+     f:['La côte en trois plans','Une crête au crépuscule'],tip:'Commence par la ligne d’horizon : place-la au tiers, jamais au milieu.'},
+    {k:'B',t:'Aquarelle',d:'Des aquarelles anciennes à étudier et à copier : lavis, transparence, lumière.',src:'Art Institute of Chicago et Wikimedia Commons · domaine public',
+     q:[['aic','watercolor landscape',/watercolor/i],['aic','watercolor harbor',/watercolor/i],['wc','watercolor painting landscape 19th century']],
+     f:['Copier la lumière d’un ciel','Un port en trois lavis'],tip:'Garde le blanc du papier pour les lumières : en aquarelle, il ne revient jamais.'},
+    {k:'C',t:'Corps et mouvement',d:'Coureurs, grimpeurs, danseurs, statues : le corps en action, pour apprendre les proportions et le geste.',src:'Openverse et Wikimedia Commons · licences libres',
+     q:[['ov','trail running runner'],['ov','bouldering climber'],['ov','dancer movement'],['wc','incategory:"Quality_images" statue athlete']],
+     f:['Un coureur en cinq traits','Le grimpeur dans le dévers'],tip:'Trace d’abord la ligne d’action, une seule courbe du crâne au pied d’appui.'},
+    {k:'D',t:'Portraits',d:'Visages photographiés et bustes sculptés : la lumière sur un visage, les proportions.',src:'Openverse et Wikimedia Commons · licences libres',
+     q:[['wc','incategory:"Quality_images" bust marble'],['ov','portrait elderly face light'],['ov','portrait profile window light']],
+     f:['Un buste en trois valeurs','Un visage de profil'],tip:'Les yeux sont à mi-hauteur de la tête, pas plus haut.'},
+    {k:'E',t:'Architecture',d:'Façades, rues, toits, ponts : pour la perspective et le croquis urbain.',src:'Openverse et Wikimedia Commons · licences libres',
+     q:[['wc','incategory:"Quality_images" façade Paris'],['ov','old town street facades'],['ov','harbor houses colorful']],
+     f:['Une rue en perspective','Une façade en dix minutes'],tip:'Trouve le point de fuite à hauteur de tes yeux, et fais-y converger toutes les lignes.'},
+    {k:'F',t:'Objets et natures mortes',d:'Tasse, chaussures, fruits, vélo : des sujets simples pour travailler formes et ombres.',src:'Openverse · licences libres',
+     q:[['ov','still life fruit table'],['ov','old bicycle'],['ov','running shoes'],['ov','coffee cup table']],
+     f:['Trois fruits et leur ombre','Ta paire de chaussures'],tip:'Dessine l’ombre portée en même temps que l’objet : c’est elle qui le pose sur la table.'}
   ];
   var IT={},m=document.getElementById('m'),ch=document.getElementById('chips');
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -98,6 +98,11 @@ img.in{opacity:1}
       return L.filter(function(x){return x&&x.isPublicDomain&&(x.primaryImageSmall||x.primaryImage)}).map(function(x){
         return {img:x.primaryImageSmall||x.primaryImage,big:x.primaryImage||x.primaryImageSmall,t:x.title,a:x.artistDisplayName||x.culture||'',dt:x.objectDate,s:'Metropolitan Museum of Art',l:'Domaine public (CC0)',u:x.objectURL}})});
   }
+  function ov(q){
+    return j('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&page_size=20&mature=false&category=photograph').then(function(r){
+      return (r.results||[]).filter(function(x){return x.thumbnail||x.url}).map(function(x){
+        return {img:x.thumbnail||x.url,big:x.url||x.thumbnail,t:x.title||'Photo',a:x.creator||'',dt:'',s:'Openverse'+(x.source?' · '+x.source:''),l:('CC '+String(x.license||'').toUpperCase()+' '+(x.license_version||'')).replace('CC CC0','CC0').replace('CC PDM','Domaine public').trim(),u:x.foreign_landing_url}})});
+  }
   var LIB=/^(cc0|cc[ -]by|cc[ -]by-sa|public domain|pd|domaine public)/i;
   function wc(q){
     return j('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=700').then(function(r){
@@ -112,7 +117,7 @@ img.in{opacity:1}
     var tries=p.q.slice(),got=[],seen={};
     function next(){
       if(got.length>=8||!tries.length)return Promise.resolve(got);
-      var q=tries.shift(),f=q[0]==='aic'?aic(q[1],q[2]):q[0]==='met'?met(q[1]):wc(q[1]);
+      var q=tries.shift(),f=q[0]==='aic'?aic(q[1],q[2]):q[0]==='met'?met(q[1]):q[0]==='ov'?ov(q[1]):wc(q[1]);
       return f.then(function(L){L.forEach(function(x){if(!seen[x.img]){seen[x.img]=1;got.push(x)}})}).catch(function(){}).then(next);
     }
     return next();

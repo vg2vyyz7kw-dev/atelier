@@ -4,7 +4,7 @@ Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui chang
 et quel fichier lire pour comprendre.
 
 ## 31 décembre, fin de matinée
-- Dessin : page d'essai `site/public/essai-dessin/` (adresse /atelier/essai-dessin/, aucun lien depuis l'appli). Même mise en page « galerie » avec six familles d'images libres : aquarelles de maîtres, carnets et croquis, estampes japonaises, planches naturalistes, photos de lieux, photographies anciennes. Les images arrivent en direct des API de l'Art Institute of Chicago, du Metropolitan Museum et de Wikimedia Commons, filtrées sur le domaine public ou les licences libres. Sert à choisir le type d'images avant de refaire Dessin ; à supprimer ensuite.
+- Dessin : page d'essai `site/public/essai-dessin/` (refaite à 11 h : six thèmes, paysages, aquarelle, corps, portraits, architecture, objets, avec des photos d'Openverse et de Commons) (adresse /atelier/essai-dessin/, aucun lien depuis l'appli). Même mise en page « galerie » avec six familles d'images libres : aquarelles de maîtres, carnets et croquis, estampes japonaises, planches naturalistes, photos de lieux, photographies anciennes. Les images arrivent en direct des API de l'Art Institute of Chicago, du Metropolitan Museum et de Wikimedia Commons, filtrées sur le domaine public ou les licences libres. Sert à choisir le type d'images avant de refaire Dessin ; à supprimer ensuite.
 
 ## 27 décembre 2026, 21 h : listes en mosaïque, parcours en séries
 
