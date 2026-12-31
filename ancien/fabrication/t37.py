@@ -30,7 +30,7 @@ try:
         g.click('nav.onglets .maison'); g.wait_for_load_state(); g.wait_for_timeout(600); ok('accueil depuis dessin',g.url==U and g.evaluate("document.documentElement.getAttribute('data-app')")=='fil',g.url)
         g.goto(U+'dessin/'); g.click('#minis .mi-sport'); g.wait_for_load_state(); g.wait_for_timeout(600); ok('sport depuis dessin',g.evaluate("document.documentElement.getAttribute('data-app')")=='sport' and mini()=='Sport',g.url)
         g.goto(U+'dessin/'); g.click('#minis .mi-offres'); g.wait_for_load_state(); g.wait_for_timeout(600); ok('offres depuis dessin',g.evaluate("document.documentElement.getAttribute('data-app')")=='offres',g.url)
-        g.goto(U+'dessin/'); g.click('#minis .mi-veille'); g.wait_for_load_state(); g.wait_for_timeout(600); ok('veille depuis dessin',g.evaluate("document.documentElement.getAttribute('data-app')")=='veille',g.url)
+        g.goto(U+'dessin/'); g.click('#minis .mi-veille'); g.wait_for_load_state(); g.wait_for_timeout(600); ok('apprendre depuis dessin',g.url.endswith('/atelier/apprendre/'),g.url)
         # mêmes mesures de coque des deux côtés
         m=lambda:g.evaluate("(()=>{const r=e=>{const b=document.querySelector(e).getBoundingClientRect();return[Math.round(b.top+scrollY),Math.round(b.height)]};return{titre:r('.top h1'),minis:r('#minis'),pastille:r('#minis .mp'),nav:Math.round(document.querySelector('nav').getBoundingClientRect().height)}})()")
         g.goto(U+'#sport'); g.wait_for_timeout(500); a=m(); g.goto(U+'dessin/'); g.wait_for_timeout(500); d=m(); ok('coque identique',a==d,(a,d))

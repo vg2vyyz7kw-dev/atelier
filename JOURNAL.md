@@ -3,6 +3,10 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 31 décembre, après-midi
+- Apprendre passe dans Astro (étape 1) : Ce matin (chaque article en version courte, tri « Lire », « Plus tard », « Pas pour moi »), À lire (à reprendre, mis de côté, pas encore trié, goûts de la semaine à copier pour le menu du dimanche) et la page article (l'essentiel en 30 secondes, le texte entier avec ses schémas, l'avis « Intéressant » ou « Bof », la reprise là où on s'était arrêté). Fichiers : `site/src/lib/apprendre.ts`, `site/src/lib/editions.ts`, `site/src/components/apprendre/`.
+- La pastille Apprendre et la barre de l'ancienne appli mènent aux nouvelles pages ; l'ancienne édition et le quiz redirigent vers Ce matin. Les listes et les parcours restent dans l'ancienne appli pour l'instant (`ancien/fabrication/p48.py`). Les anciens essais de l'édition (t18, t20, t30) ne s'appliquent plus.
+
 ## 31 décembre, début d'après-midi
 - Sport : quand une séance est déplacée, ce qui l'accompagne part avec elle (étirements jambes et renfo jambes avec une course ; étirements et force dévers avec un bloc), s'il ne reste pas de séance de même nature le jour de départ. Après un déplacement, une séance hors plan ou une journée « pas fait », le type du jour est recalculé d'après ce qui reste : le menu, les recettes du jour et le conseil de sommeil suivent. Fichier : `ancien/fabrication/p47.py`.
 

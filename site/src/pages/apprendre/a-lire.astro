@@ -1,0 +1,12 @@
+---
+// Apprendre, deuxième écran : la pile « À lire » et tes goûts de la semaine.
+import Base from '../../layouts/Base.astro';
+import ALire from '../../components/apprendre/ALire.tsx';
+---
+
+<Base titre="À lire · Apprendre" section="veille" ecran="pile">
+  <p class="ov ov-a">Ta pile</p>
+  <h2 class="titre-d">À lire</h2>
+  <p class="m">Ce que tu as mis de côté. Ce qui n’est pas trié part tout seul dans la bibliothèque au bout de trois jours.</p>
+  <ALire client:load />
+</Base>

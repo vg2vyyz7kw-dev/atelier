@@ -17,8 +17,8 @@ const base = import.meta.env.BASE_URL;
 const icones: Record<string, string> = coque.icones;
 const ic = (cle: string): string => icones[cle] ?? '';
 const mini = section === 'dessin' ? 'dessin' : section === 'essai' ? '' : 'veille';
-// Sport, Veille et Offres vivent dans l'appli d'origine, à la racine du site.
-const liens: Record<string, string> = { sport: `${base}#sport`, veille: `${base}#veille`, dessin: `${base}dessin/`, offres: `${base}#offres` };
+// Sport, Offres et les listes d'Apprendre vivent encore dans l'appli d'origine, à la racine du site.
+const liens: Record<string, string> = { sport: `${base}#sport`, veille: `${base}apprendre/`, dessin: `${base}dessin/`, offres: `${base}#offres` };
 const barre =
   section === 'dessin'
     ? [
@@ -27,8 +27,10 @@ const barre =
         { cle: 'reserve', nom: 'Réserve', href: `${base}dessin/reserve/` },
       ]
     : [
-        { cle: 'veille', nom: 'Notes', href: `${base}notes/` },
+        { cle: 'matin', nom: 'Ce matin', href: `${base}apprendre/` },
+        { cle: 'pile', nom: 'À lire', href: `${base}apprendre/a-lire/` },
         { cle: 'biblio', nom: 'Biblio', href: `${base}bibliotheque/` },
+        { cle: 'gardes', nom: 'Listes', href: `${base}#listes` },
       ];
 const allume = ecran ?? (section === 'bibliotheque' ? 'biblio' : section === 'veille' ? 'veille' : '');
 ---

@@ -1,0 +1,9 @@
+---
+// Un article de l'édition : l'essentiel d'abord, le texte entier ensuite (identifiant dans l'adresse : ?id=…).
+import Base from '../../../layouts/Base.astro';
+import Article from '../../../components/apprendre/Article.tsx';
+---
+
+<Base titre="Article · Apprendre" section="veille" ecran="matin">
+  <Article client:load />
+</Base>

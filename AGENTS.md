@@ -20,13 +20,16 @@ travailler dans ce dépôt. Il est court exprès : le détail est dans le code e
 - **Quatre mini-applis**, toujours dans cet ordre, en pastilles sous le titre : Sport, Apprendre (clé technique « veille »), Dessin, Offres.
 - **La barre du bas appartient à la mini-appli ouverte** : « Accueil » à gauche, puis ses écrans (quatre au plus).
   Pas de sous-onglets en haut de page. Pas de barre du bas sur l'accueil.
-- **Deux moteurs, une coque** : Sport, Veille et Offres sont rendus par l'appli d'origine (`site/public/index.html`) ;
-  Dessin par les pages Astro. La coque est commune : `site/src/lib/coque.json` (noms, icônes) et
+- **Deux moteurs, une coque** : Sport, Offres et les listes d'Apprendre sont rendus par l'appli d'origine (`site/public/index.html`) ;
+  Dessin et Apprendre (Ce matin, À lire, Biblio) par les pages Astro. La coque est commune : `site/src/lib/coque.json` (noms, icônes) et
   `site/src/styles/coque.css` (produite par `ancien/fabrication/mk_coque.py`). `ancien/fabrication/t37.py`
   vérifie que l'en-tête et les barres ont les mêmes mesures des deux côtés.
 - **Dessin** a trois écrans : Défis (les quatre semaines à venir), Galerie (le dessin à côté de l'image modèle) et
   Réserve (images mises de côté par thème, sauvegarde). Les images du lecteur restent dans le navigateur (IndexedDB,
   `site/src/lib/photos.ts`) : jamais dans le dépôt.
+- **Apprendre** (`site/src/pages/apprendre/`) lit les éditions JSON publiées par le dépôt training (`/training/veille/`) dans
+  le navigateur : Ce matin (tri en version courte), À lire (pile, goûts de la semaine à copier), article (l'essentiel puis
+  le texte entier, avis). L'état de lecture reste dans le navigateur (`atelier-lecture`). Le quiz a été abandonné.
 - Les pages Astro `notes/`, `veille/…` et `bibliotheque/` préparent la reprise de Veille : elles sont construites
   mais aucun lien n'y mène tant que la Veille d'origine n'est pas remplacée. Ne pas les lier ailleurs.
 - Avant d'ajouter un écran : dire dans quelle mini-appli il va et quel écran il remplace si la barre est pleine.

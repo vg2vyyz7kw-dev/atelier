@@ -1,0 +1,10 @@
+---
+// Apprendre, premier écran : l'édition du jour en version courte, à trier.
+import Base from '../../layouts/Base.astro';
+import CeMatin from '../../components/apprendre/CeMatin.tsx';
+---
+
+<Base titre="Ce matin · Apprendre" section="veille" ecran="matin">
+  <CeMatin client:load />
+  <noscript><p class="m">Cette page charge l’édition avec JavaScript.</p></noscript>
+</Base>
