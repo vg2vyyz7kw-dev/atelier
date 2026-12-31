@@ -229,3 +229,7 @@ et quel fichier lire pour comprendre.
 - Le contrôle de compatibilité regarde la syntaxe. Deux fonctions récentes sont utilisées par les outils
   (`Object.fromEntries`, `queueMicrotask`) : elles demandent iOS 12.2 au minimum.
 - Le dépôt est privé, donc pas encore de mise en ligne automatique depuis ce dépôt.
+
+## 31 décembre, matin
+- Métier : l'appli lit aussi un cinquième fichier du jour, veille/AAAA-MM-JJ.note.json (note complète venue du projet), affiché dans la rubrique Métier sous « Note complète ».
+- La tâche énergie reprend le format de la note complète : l'essentiel, 3 à 5 actualités, retour terrain avec lecture critique, recherche, jargon.

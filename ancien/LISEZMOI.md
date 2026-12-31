@@ -9,7 +9,7 @@ Les deux partagent la même coque : `site/src/lib/coque.json` et `site/src/style
 ```
 cd ancien/fabrication
 python3 mk_coque.py   # seulement si coque.json ou la coque ont changé : réécrit site/src/styles/coque.css
-python3 b9.py         # applique p10.py … p45.py, puis assemble ../../cap/index.html avec esbuild
+python3 b9.py         # applique p10.py … p46.py, puis assemble ../../cap/index.html avec esbuild
 cp ../../cap/index.html ../../cap/version.txt ../../site/public/
 ```
 
