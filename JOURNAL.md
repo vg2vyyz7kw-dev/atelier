@@ -3,6 +3,9 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 31 décembre, début d'après-midi
+- Sport : quand une séance est déplacée, ce qui l'accompagne part avec elle (étirements jambes et renfo jambes avec une course ; étirements et force dévers avec un bloc), s'il ne reste pas de séance de même nature le jour de départ. Après un déplacement, une séance hors plan ou une journée « pas fait », le type du jour est recalculé d'après ce qui reste : le menu, les recettes du jour et le conseil de sommeil suivent. Fichier : `ancien/fabrication/p47.py`.
+
 ## 31 décembre, midi
 - Dessin refait : deux défis par semaine sans image, les quatre semaines à venir (`contenu/dessin/semaines/`, collection `semaines`). Le lecteur ajoute son image modèle depuis sa photothèque (trouvée sur Pinterest), le jour même ou à l'avance, ainsi que la photo de son dessin. Les images restent sur le téléphone (IndexedDB, `site/src/lib/photos.ts`), avec une sauvegarde exportable.
 - Trois écrans : Défis, Galerie, Réserve (`site/src/pages/dessin/`, composants `site/src/components/dessin/`). Icônes de thème sur tache d'aquarelle (`site/src/lib/themesDessin.ts`). Anciennes pages Mur, Parcours, Séries, leçons retirées ; page d'essai des images retirée.
