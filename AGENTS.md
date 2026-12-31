@@ -9,7 +9,7 @@ travailler dans ce dépôt. Il est court exprès : le détail est dans le code e
 |---|---|
 | `site/` | Le site (Astro, TypeScript strict, composants Preact) |
 | `contenu/veille/` | Les notes de veille, un fichier Markdown par article |
-| `contenu/dessin/` | Les défis et les leçons de dessin (règles dans `contenu/dessin/LISEZMOI.md`) |
+| `contenu/dessin/` | Les semaines de défis de dessin, deux défis par semaine (règles dans `contenu/dessin/LISEZMOI.md`) |
 | `pipeline/` | Scripts Python qui produisent et contrôlent le contenu |
 | `ancien/fabrication/` | Fabrication de l'appli d'origine : accueil, Sport, Veille, Offres (un seul fichier HTML) |
 | `site/public/index.html` | Le résultat de cette fabrication, servi à la racine du site. Ne pas éditer à la main |
@@ -24,6 +24,9 @@ travailler dans ce dépôt. Il est court exprès : le détail est dans le code e
   Dessin par les pages Astro. La coque est commune : `site/src/lib/coque.json` (noms, icônes) et
   `site/src/styles/coque.css` (produite par `ancien/fabrication/mk_coque.py`). `ancien/fabrication/t37.py`
   vérifie que l'en-tête et les barres ont les mêmes mesures des deux côtés.
+- **Dessin** a trois écrans : Défis (les quatre semaines à venir), Galerie (le dessin à côté de l'image modèle) et
+  Réserve (images mises de côté par thème, sauvegarde). Les images du lecteur restent dans le navigateur (IndexedDB,
+  `site/src/lib/photos.ts`) : jamais dans le dépôt.
 - Les pages Astro `notes/`, `veille/…` et `bibliotheque/` préparent la reprise de Veille : elles sont construites
   mais aucun lien n'y mène tant que la Veille d'origine n'est pas remplacée. Ne pas les lier ailleurs.
 - Avant d'ajouter un écran : dire dans quelle mini-appli il va et quel écran il remplace si la barre est pleine.

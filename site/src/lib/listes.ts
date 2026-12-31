@@ -32,6 +32,9 @@ export const THEMES = [
 /** Envies de dessin : sert à filtrer le mur d'images. */
 export const ENVIES = ['paysage', 'aquarelle', 'portrait', 'carnet', 'croquis'] as const;
 
+/** Thèmes des défis de dessin (deux défis par semaine). */
+export const THEMES_DESSIN = ['paysage', 'aquarelle', 'corps', 'portrait', 'architecture', 'objets'] as const;
+
 /** Séries de défis : des projets qui se construisent dessin après dessin. */
 export const SERIES = ['oleron', 'arbres', 'mouvement'] as const;
 

@@ -3,6 +3,12 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 31 décembre, midi
+- Dessin refait : deux défis par semaine sans image, les quatre semaines à venir (`contenu/dessin/semaines/`, collection `semaines`). Le lecteur ajoute son image modèle depuis sa photothèque (trouvée sur Pinterest), le jour même ou à l'avance, ainsi que la photo de son dessin. Les images restent sur le téléphone (IndexedDB, `site/src/lib/photos.ts`), avec une sauvegarde exportable.
+- Trois écrans : Défis, Galerie, Réserve (`site/src/pages/dessin/`, composants `site/src/components/dessin/`). Icônes de thème sur tache d'aquarelle (`site/src/lib/themesDessin.ts`). Anciennes pages Mur, Parcours, Séries, leçons retirées ; page d'essai des images retirée.
+- L'accueil reçoit les défis de la semaine par `dessin/fil.json`, avec le pictogramme du thème en vignette (`dessin/icone/<thème>.svg`).
+- Veille allégée : actualités 3 + notion data, fond sans zoom ni concept, une seule note métier ; menu du dimanche étendu à toutes les rubriques.
+
 ## 31 décembre, fin de matinée
 - Dessin : page d'essai `site/public/essai-dessin/` (refaite à 11 h : six thèmes, paysages, aquarelle, corps, portraits, architecture, objets, avec des photos d'Openverse et de Commons) (adresse /atelier/essai-dessin/, aucun lien depuis l'appli). Même mise en page « galerie » avec six familles d'images libres : aquarelles de maîtres, carnets et croquis, estampes japonaises, planches naturalistes, photos de lieux, photographies anciennes. Les images arrivent en direct des API de l'Art Institute of Chicago, du Metropolitan Museum et de Wikimedia Commons, filtrées sur le domaine public ou les licences libres. Sert à choisir le type d'images avant de refaire Dessin ; à supprimer ensuite.
 

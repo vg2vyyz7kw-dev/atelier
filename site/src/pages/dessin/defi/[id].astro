@@ -1,0 +1,15 @@
+---
+// Lien court vers un défi (utilisé par l'accueil) : renvoie vers sa carte sur l'écran Défis.
+import { semainesDuSite } from '../../../lib/semainesSite';
+
+export async function getStaticPaths() {
+  const s = await semainesDuSite();
+  return s.flatMap((x) => x.defis.map((d) => ({ params: { id: d.id } })));
+}
+const { id } = Astro.params;
+const cible = `${import.meta.env.BASE_URL}dessin/#d-${id}`;
+---
+
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8" /><meta name="robots" content="noindex" /><meta http-equiv="refresh" content={`0; url=${cible}`} /><title>Défi</title></head>
+<body><p><a href={cible}>Voir le défi</a></p></body></html>

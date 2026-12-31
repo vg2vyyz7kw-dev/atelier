@@ -41,6 +41,9 @@
     "retenues": "<path d=\"M12 4l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z\"/>",
     "postule": "<path d=\"M20 4L3.5 11l6 2.5 2.5 6zM9.5 13.5L20 4\"/>",
     "entretien": "<path d=\"M4 5h16v11H10l-4 3.5V16H4z\"/>",
-    "cuisine": "<path d=\"M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.500-3 4-3 7v4h3\"/>"
+    "cuisine": "<path d=\"M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.500-3 4-3 7v4h3\"/>",
+    "defis": "<path d=\"M5 6h14v14H5zM5 10h14M9 4v4M15 4v4\"/>",
+    "galerie": "<path d=\"M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4\"/>",
+    "reserve": "<path d=\"M4 8h4l2-2.5h4L16 8h4v11H4zM12 10.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7\"/>"
   }
 }

@@ -1,0 +1,12 @@
+---
+// Dessin, troisième écran : la réserve d'images par thème, remplie à l'avance, et la sauvegarde.
+import Base from '../../layouts/Base.astro';
+import Reserve from '../../components/dessin/Reserve.tsx';
+---
+
+<Base titre="Réserve · Dessin" section="dessin" ecran="reserve">
+  <p class="ov">Dessin</p>
+  <h2 class="titre-d">Ta réserve d’images</h2>
+  <p class="m">Mets de côté des images trouvées sur Pinterest ou ailleurs : un défi pourra les reprendre le jour venu.</p>
+  <Reserve client:load />
+</Base>

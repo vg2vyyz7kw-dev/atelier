@@ -1,0 +1,18 @@
+---
+// Dessin, deuxième écran : la galerie de tes dessins, chacun à côté de son image modèle.
+import Base from '../../layouts/Base.astro';
+import Galerie from '../../components/dessin/Galerie.tsx';
+import { libelleSemaine, lundiDe } from '../../lib/semaines';
+import { semainesDuSite } from '../../lib/semainesSite';
+
+const courant = lundiDe(new Date());
+const defis = (await semainesDuSite())
+  .reverse()
+  .flatMap((s) => s.defis.map((d) => ({ id: d.id, theme: d.theme, titre: d.titre, libelle: libelleSemaine(s.lundi, courant).replace('Semaine du ', '') })));
+---
+
+<Base titre="Galerie · Dessin" section="dessin" ecran="galerie">
+  <p class="ov">Dessin</p>
+  <h2 class="titre-d">Ta galerie</h2>
+  <Galerie client:load defis={defis} />
+</Base>

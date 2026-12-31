@@ -1,51 +1,52 @@
 ---
-// Dessin, premier écran : le mur d'images. Des photos libres à dessiner, à la façon d'un tableau d'épingles.
-import { getCollection } from 'astro:content';
+// Dessin, premier écran : deux défis par semaine, les quatre semaines à venir.
+// Pas d'image fournie : le lecteur ajoute la sienne (Pinterest, ses photos) depuis son téléphone.
 import Base from '../../layouts/Base.astro';
-import Epingle from '../../components/Epingle.astro';
-import { ENVIES_DESSIN, ordreDuMur } from '../../lib/dessin';
+import DefiCarte from '../../components/dessin/DefiCarte.tsx';
+import { aVenir, libelleSemaine, lundiDe } from '../../lib/semaines';
+import { semainesDuSite } from '../../lib/semainesSite';
 
-const defis = ordreDuMur(await getCollection('defis'));
-const envies = ENVIES_DESSIN.filter((e) => defis.some((d) => d.data.envie === e.cle));
+const courant = lundiDe(new Date());
+const toutes = await semainesDuSite();
+// On envoie aussi la semaine passée : la page choisit sur le téléphone ce qui est « cette semaine ».
+const envoyees = toutes.filter((s) => s.lundi >= lundiDe(new Date(Date.now() - 7 * 864e5)));
+const visibles = new Set(aVenir(toutes, courant).map((s) => s.lundi));
 ---
 
-<Base titre="Dessin" section="dessin" ecran="mur">
-  <h2 class="hors-vue">Dessin : le mur d’images</h2>
-  <div class="puces" id="envies">
-    <button type="button" data-envie="" aria-pressed="true">Tout</button>
-    {envies.map((e) => <button type="button" data-envie={e.cle} aria-pressed="false">{e.nom}</button>)}
-  </div>
-  <div class="mur" id="mur">
-    {defis.map((d) => <Epingle id={d.id} titre={d.data.titre} envie={d.data.envie} duree={d.data.duree} accroche={d.data.accroche} image={d.data.image} />)}
-  </div>
-  <p class="m" id="mur-vide" hidden>Pas encore d’idée pour cette envie.</p>
+<Base titre="Dessin" section="dessin" ecran="defis">
+  <p class="ov">Dessin · deux défis par semaine</p>
+  <h2 class="titre-d">Tes prochains défis</h2>
+  <p class="m">Touche un défi pour sa consigne et son astuce. Ajoute ton image modèle le jour même, ou à l’avance.</p>
+  {
+    envoyees.map((s) => (
+      <section class="sem" data-lundi={s.lundi} hidden={!visibles.has(s.lundi)}>
+        <p class="titre-m sem-t">{libelleSemaine(s.lundi, courant)}</p>
+        {s.defis.map((d) => (
+          <DefiCarte client:visible id={d.id} theme={d.theme} titre={d.titre} duree={d.duree} consigne={d.consigne} astuce={d.astuce} chercher={d.chercher} />
+        ))}
+      </section>
+    ))
+  }
+  {envoyees.length === 0 && <p class="m">Les prochains défis arrivent lundi.</p>}
 </Base>
 
 <script is:inline>
   (function () {
-    // Filtre du mur par envie, et repère « fait » sur les épingles déjà dessinées.
-    var puces = document.querySelectorAll('#envies button');
-    var epingles = document.querySelectorAll('#mur .epingle');
-    function filtre(envie) {
-      var vues = 0;
-      for (var i = 0; i < epingles.length; i++) {
-        var montre = !envie || epingles[i].getAttribute('data-envie') === envie;
-        epingles[i].hidden = !montre;
-        if (montre) vues++;
-      }
-      for (var j = 0; j < puces.length; j++) {
-        puces[j].setAttribute('aria-pressed', String(puces[j].getAttribute('data-envie') === envie));
-      }
-      document.getElementById('mur-vide').hidden = vues > 0;
+    // La page est construite une fois par semaine : on recale « cette semaine » sur la date du téléphone.
+    var d = new Date(), l = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    l.setDate(l.getDate() - ((l.getDay() + 6) % 7));
+    var deux = function (n) { return (n < 10 ? '0' : '') + n; };
+    var cour = l.getFullYear() + '-' + deux(l.getMonth() + 1) + '-' + deux(l.getDate());
+    var mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    var S = document.querySelectorAll('.sem'), n = 0;
+    for (var i = 0; i < S.length; i++) {
+      var lu = S[i].getAttribute('data-lundi');
+      var montre = lu >= cour && n < 4;
+      S[i].hidden = !montre;
+      if (!montre) continue;
+      n++;
+      var ec = Math.round((Date.parse(lu) - Date.parse(cour)) / 864e5), p = lu.split('-');
+      S[i].querySelector('.sem-t').textContent = ec === 0 ? 'Cette semaine' : ec === 7 ? 'Semaine prochaine' : 'Semaine du ' + (+p[2] === 1 ? '1er' : +p[2]) + ' ' + mois[+p[1] - 1];
     }
-    for (var k = 0; k < puces.length; k++) {
-      puces[k].addEventListener('click', function () { filtre(this.getAttribute('data-envie')); });
-    }
-    try {
-      var faits = JSON.parse(localStorage.getItem('atelier-dessin') || '{}') || {};
-      for (var n = 0; n < epingles.length; n++) {
-        if (faits[epingles[n].getAttribute('data-fait')]) epingles[n].className += ' faite';
-      }
-    } catch (e) {}
   })();
 </script>

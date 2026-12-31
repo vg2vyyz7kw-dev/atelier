@@ -4,7 +4,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { ENVIES, LICENCES, RUBRIQUES, SERIES, THEMES } from './lib/listes';
+import { ENVIES, LICENCES, RUBRIQUES, SERIES, THEMES, THEMES_DESSIN } from './lib/listes';
 
 const source = z.object({
   titre: z.string().min(1).max(120),
@@ -75,4 +75,24 @@ const lecons = defineCollection({
   }),
 });
 
-export const collections = { veille, defis, lecons };
+// Une semaine de dessin : deux défis sans image. Le lecteur ajoute lui-même l'image modèle depuis son téléphone.
+const defiSemaine = z.object({
+  cle: z.string().regex(/^[a-z0-9-]{3,40}$/),
+  theme: z.enum(THEMES_DESSIN),
+  titre: z.string().min(1).max(70),
+  duree: z.number().int().min(5).max(90),
+  consigne: z.string().min(1).max(320),
+  astuce: z.string().min(1).max(220),
+  chercher: z.string().min(1).max(80),
+});
+
+const semaines = defineCollection({
+  loader: glob({ base: '../contenu/dessin/semaines', pattern: '**/*.md' }),
+  schema: z.object({
+    // Le lundi de la semaine.
+    semaine: z.coerce.date(),
+    defis: z.array(defiSemaine).length(2),
+  }),
+});
+
+export const collections = { veille, defis, lecons, semaines };
