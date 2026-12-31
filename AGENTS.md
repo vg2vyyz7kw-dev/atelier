@@ -32,6 +32,9 @@ travailler dans ce dépôt. Il est court exprès : le détail est dans le code e
   le texte entier, avis). L'état de lecture reste dans le navigateur (`atelier-lecture`). Le quiz a été abandonné.
 - Les pages Astro `notes/`, `veille/…` et `bibliotheque/` préparent la reprise de Veille : elles sont construites
   mais aucun lien n'y mène tant que la Veille d'origine n'est pas remplacée. Ne pas les lier ailleurs.
+- **Synchronisation** : `site/public/sync.js` (chargé avant tout) copie quelques clés du stockage local dans un dépôt
+  GitHub privé du propriétaire. Une nouvelle donnée à synchroniser s'ajoute à la liste `CLES` de ce fichier. Le jeton
+  n'est jamais écrit dans ce dépôt.
 - Avant d'ajouter un écran : dire dans quelle mini-appli il va et quel écran il remplace si la barre est pleine.
 
 ## Commandes

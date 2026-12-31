@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
+<html lang="fr"><head><meta charset="utf-8"><script src="sync.js"></script>
 <title>Cap sur Oléron</title>
 <meta name="claude:search" content="Calendrier d'entraînement en français du 21 décembre 2026 au 4 avril 2027 pour un trail de 100 km : course, bloc en dévers, renfo à l'élastique, abdos, étirements et repères de repas végétariens et sommeil. Vues jour, semaine, volume, mois et guide ; chaque exercice a sa planche d'anatomie animée, à l'encre et à l'aquarelle, avec les muscles qui travaillent en rouge. On indique sa forme et si la séance est faite, et le plan s'adapte. Aspect carnet de croquis : papier, encre, lavis de mer et de sable, phare. Plan d'entraînement, training plan, fiches d'exercices.">
 <meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Carnet"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#c3dcde"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -526,7 +526,7 @@ details.prl{display:block;padding:0}details.prl>summary{display:flex;align-items
 <nav><div id="nav"></div></nav>
 <main id="main"><p>Chargement du plan. Si rien ne s’affiche, ouvre cette page dans Safari avec son lien, pas depuis un fichier téléchargé.</p></main>
 <div id="pl" style="display:none" role="region" aria-label="Lecteur de séance"></div>
-<footer><p class="thl">Apparence</p><div class="seg ths"><button data-th="auto">Auto</button><button data-th="light">Clair</button><button data-th="dark">Sombre</button></div><button id="anim"></button> <button id="bil">Copier mon bilan</button> <button id="rst">Restaurer un bilan</button><p id="syn2"></p><p id="ver">Version du 31 décembre, 13 h 06</p></footer>
+<footer><p class="thl">Apparence</p><div class="seg ths"><button data-th="auto">Auto</button><button data-th="light">Clair</button><button data-th="dark">Sombre</button></div><button id="anim"></button> <button id="bil">Copier mon bilan</button> <button id="rst">Restaurer un bilan</button> <a id="syl" href="synchro/">Synchronisation</a><p id="syn2"></p><p id="ver">Version du 31 décembre, 13 h 18</p></footer>
 <script>
 {
   const D0 = [2026, 11, 21], day = (i) => new Date(D0[0], D0[1], D0[2] + i, 12), N = 105, RACE = 103;
@@ -4833,7 +4833,7 @@ details.prl{display:block;padding:0}details.prl>summary{display:flex;align-items
     try {
       fetch("version.txt?" + Date.now(), { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((t) => {
         t = (t || "").trim();
-        if (/^\d{9,11}$/.test(t) && +t > 1798718777 && sessionStorage.getItem("cap-ver") !== t) {
+        if (/^\d{9,11}$/.test(t) && +t > 1798719522 && sessionStorage.getItem("cap-ver") !== t) {
           sessionStorage.setItem("cap-ver", t);
           location.replace(location.pathname + "?v=" + t);
         }

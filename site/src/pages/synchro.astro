@@ -1,0 +1,67 @@
+---
+// Réglage de la synchronisation entre appareils : un dépôt GitHub privé et un jeton créé par le propriétaire.
+import Base from '../layouts/Base.astro';
+---
+
+<Base titre="Synchronisation" section="reglages">
+  <p class="ov">Réglages</p>
+  <h2 class="titre-d">Synchronisation</h2>
+  <p class="m">Ton suivi, tes listes, tes notes, ta lecture et tes défis faits sont copiés dans un dépôt GitHub <b>privé</b>, et chaque appareil où tu actives la synchronisation retrouve les mêmes données. À faire une fois sur ton téléphone, une fois sur ton ordinateur.</p>
+  <ol class="sy-et">
+    <li>Sur GitHub, le dépôt privé <b>atelier-donnees</b> doit exister.</li>
+    <li>Crée un jeton : GitHub › Settings › Developer settings › Personal access tokens › <b>Fine-grained tokens</b> › Generate new token. Accès au seul dépôt <b>atelier-donnees</b>, permission <b>Contents : Read and write</b>, durée d’un an.</li>
+    <li>Colle-le ci-dessous. Il reste sur cet appareil et sert uniquement à lire et écrire la copie de tes données.</li>
+  </ol>
+  <label class="sy-l">Dépôt<input id="sy-depot" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="vg2vyyz7kw-dev/atelier-donnees" /></label>
+  <label class="sy-l">Jeton<input id="sy-jeton" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" /></label>
+  <div class="dc-bts"><button type="button" class="bt p" id="sy-ok">Activer sur cet appareil</button></div>
+  <div class="dc-bts"><button type="button" class="bt" id="sy-maint">Synchroniser maintenant</button><button type="button" class="bt" id="sy-off">Désactiver ici</button></div>
+  <p class="m" id="sy-etat" aria-live="polite"></p>
+  <noscript><p class="m">La synchronisation demande JavaScript.</p></noscript>
+</Base>
+
+<style>
+  .sy-et { padding-left: 20px; font: 15px/1.5 var(--sans); }
+  .sy-l { display: block; font: 600 13px var(--sans); color: var(--mut); margin: 12px 0 4px; }
+  .sy-l input { display: block; width: 100%; margin-top: 4px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 15px var(--sans); box-sizing: border-box; }
+</style>
+
+<script is:inline>
+  (function () {
+    var $ = function (i) { return document.getElementById(i); };
+    var etat = $('sy-etat');
+    var heure = function (t) { return t ? new Date(+t).toLocaleString('fr-FR', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) : 'jamais'; };
+    function montre(msg) {
+      var c = null, i = {};
+      try { c = JSON.parse(localStorage.getItem('atelier-sync') || 'null'); i = JSON.parse(localStorage.getItem('atelier-sync-info') || '{}') || {}; } catch (e) {}
+      etat.textContent = (msg ? msg + ' ' : '') + (c ? 'Active sur cet appareil (' + c.depot + '). Dernier envoi : ' + heure(i.pousse) + '. Dernière récupération : ' + heure(i.tire || i.vu) + '.' + (i.erreur ? ' Dernière erreur : ' + i.erreur + '.' : '') : 'Pas encore activée sur cet appareil.');
+      if (c) $('sy-depot').value = c.depot;
+    }
+    $('sy-ok').addEventListener('click', function () {
+      var depot = $('sy-depot').value.trim(), jeton = $('sy-jeton').value.trim();
+      if (!/^[\w.-]+\/[\w.-]+$/.test(depot) || jeton.length < 20) { montre('Vérifie le dépôt et le jeton.'); return; }
+      etat.textContent = 'Vérification…';
+      fetch('https://api.github.com/repos/' + depot, { headers: { Authorization: 'Bearer ' + jeton, Accept: 'application/vnd.github+json' }, cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status === 404 ? 'dépôt introuvable ou jeton sans accès' : 'refusé (' + r.status + ')'); return r.json(); })
+        .then(function (d) {
+          if (!d.private) throw new Error('ce dépôt est public : choisis un dépôt privé');
+          if (d.permissions && d.permissions.push === false) throw new Error('le jeton ne peut pas écrire dans ce dépôt');
+          localStorage.setItem('atelier-sync', JSON.stringify({ depot: depot, jeton: jeton }));
+          $('sy-jeton').value = '';
+          montre('Activée.');
+          location.reload();
+        })
+        .catch(function (e) { montre('Échec : ' + e.message + '.'); });
+    });
+    $('sy-maint').addEventListener('click', function () {
+      if (!window.atelierSync || !window.atelierSync.conf()) { montre(''); return; }
+      etat.textContent = 'Synchronisation…';
+      window.atelierSync.tire(true).then(function () { setTimeout(function () { montre('Fait.'); }, 2500); });
+    });
+    $('sy-off').addEventListener('click', function () {
+      localStorage.removeItem('atelier-sync');
+      montre('Désactivée sur cet appareil : tes données y restent, mais ne sont plus copiées.');
+    });
+    montre('');
+  })();
+</script>

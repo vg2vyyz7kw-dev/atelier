@@ -8,7 +8,7 @@ import coque from '../lib/coque.json';
 interface Props {
   titre: string;
   /** Section du site : choisit le fond de page et la mini-appli allumée. */
-  section: 'veille' | 'bibliotheque' | 'dessin' | 'essai';
+  section: 'veille' | 'bibliotheque' | 'dessin' | 'essai' | 'reglages';
   /** Écran allumé dans la barre du bas. */
   ecran?: string;
 }
@@ -16,11 +16,13 @@ const { titre, section, ecran } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const icones: Record<string, string> = coque.icones;
 const ic = (cle: string): string => icones[cle] ?? '';
-const mini = section === 'dessin' ? 'dessin' : section === 'essai' ? '' : 'veille';
+const mini = section === 'dessin' ? 'dessin' : section === 'essai' || section === 'reglages' ? '' : 'veille';
 // Sport, Offres et les listes d'Apprendre vivent encore dans l'appli d'origine, à la racine du site.
 const liens: Record<string, string> = { sport: `${base}#sport`, veille: `${base}apprendre/`, dessin: `${base}dessin/`, offres: `${base}#offres` };
 const barre =
-  section === 'dessin'
+  section === 'reglages'
+    ? []
+    : section === 'dessin'
     ? [
         { cle: 'defis', nom: 'Défis', href: `${base}dessin/` },
         { cle: 'galerie', nom: 'Galerie', href: `${base}dessin/galerie/` },
@@ -54,6 +56,8 @@ const allume = ecran ?? (section === 'bibliotheque' ? 'biblio' : section === 've
       })();
     </script>
     <link rel="stylesheet" href={`${base}aquarelle.css`} />
+    <!-- Synchronisation entre appareils (dépôt privé, jeton saisi sur la page Synchronisation) : chargée avant tout le reste. -->
+    <script is:inline src={`${base}sync.js`}></script>
   </head>
   <body>
     <header>
