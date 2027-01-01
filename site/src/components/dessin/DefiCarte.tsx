@@ -106,8 +106,8 @@ export default function DefiCarte(p: Props) {
           <div class="dc-astuce"><span>L’astuce</span><p>{p.astuce}</p></div>
           <p class="dc-chercher">À chercher : <a href={pinterest} target="_blank" rel="noopener">« {p.chercher} » sur Pinterest ›</a></p>
           <div class="dc-bts">
-            <label class="bt">{modele ? 'Changer l’image' : 'Image modèle'}<input type="file" accept="image/*" onChange={(e) => ajoute(e, 'modele')} /></label>
-            <button type="button" class="bt" onClick={ouvreReserve}>Depuis ma réserve</button>
+            <label class="bo">{modele ? 'Changer l’image' : 'Image modèle'}<input type="file" accept="image/*" onChange={(e) => ajoute(e, 'modele')} /></label>
+            <button type="button" class="bo" onClick={ouvreReserve}>Depuis ma réserve</button>
           </div>
           {reserve && (
             <div class="dc-reserve">
@@ -115,8 +115,8 @@ export default function DefiCarte(p: Props) {
             </div>
           )}
           <div class="dc-bts">
-            <label class="bt p">{dessin ? 'Changer la photo de mon dessin' : 'Photo de mon dessin'}<input type="file" accept="image/*" onChange={(e) => ajoute(e, 'dessin')} /></label>
-            <button type="button" class="bt" onClick={() => marque(!fait)}>{fait ? 'Pas encore fait' : 'C’est fait'}</button>
+            <label class="bo p">{dessin ? 'Changer la photo de mon dessin' : 'Photo de mon dessin'}<input type="file" accept="image/*" onChange={(e) => ajoute(e, 'dessin')} /></label>
+            <button type="button" class="bo" onClick={() => marque(!fait)}>{fait ? 'Pas encore fait' : 'C’est fait'}</button>
           </div>
           {dessin && <div class="dc-paire"><Vignette theme={p.theme} image={modele} /><span class="dv dv-img"><img src={dessin} alt="Mon dessin" /></span></div>}
           {(modele || dessin) && (

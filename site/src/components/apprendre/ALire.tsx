@@ -84,7 +84,7 @@ export default function ALire() {
         {texte ? (
           <>
             <pre class="gt-t">{texte}</pre>
-            <div class="dc-bts"><button type="button" class="bt p" onClick={copier}>Copier mes goûts de la semaine</button></div>
+            <div class="dc-bts"><button type="button" class="bo p" onClick={copier}>Copier mes goûts de la semaine</button></div>
             {copie && <p class="m cm-sm">{copie}</p>}
           </>
         ) : (

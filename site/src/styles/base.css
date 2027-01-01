@@ -246,9 +246,9 @@ html[data-th='dark'] .pastille { color: #12222a; }
 .dc-chercher { font-size: 14px; color: var(--mut); margin: 0 0 10px; }
 .dc-chercher a { color: var(--bloc); font-weight: 600; text-decoration: none; }
 .dc-bts { display: flex; gap: 8px; margin: 8px 0; }
-.bt { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 6px 10px; border-radius: 14px; background: var(--soft); border: 0; color: var(--ink); font: 600 14px var(--sans); overflow: hidden; }
-.bt.p { background: var(--ink); color: var(--bg); }
-.bt input[type='file'], .rs-plus input[type='file'] { position: absolute; inset: 0; opacity: 0; font-size: 0; }
+.bo { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 6px 10px; border-radius: 14px; background: var(--soft); border: 0; color: var(--ink); font: 600 14px var(--sans); overflow: hidden; }
+.bo.p { background: var(--ink); color: var(--bg); }
+.bo input[type='file'], .rs-plus input[type='file'] { position: absolute; inset: 0; opacity: 0; font-size: 0; }
 .dc-reserve { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 8px; }
 .dc-reserve button { padding: 0; border: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 1; background: var(--soft); }
 .dc-reserve img, .rs-it img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -333,7 +333,7 @@ html[data-th=dark] .ess .k, html[data-th=dark] .ar-recul .k, html[data-th=dark] 
 .ar-src a { color: var(--bloc); }
 .ar-avis { margin: 22px 0 6px; padding-top: 14px; border-top: 1px solid var(--line); }
 .ar-avis p { font: 600 16px var(--sans); margin: 0 0 4px; }
-.ar-avis .bt[aria-pressed='true'] { background: #e6efe2; color: #3e6a42; }
+.ar-avis .bo[aria-pressed='true'] { background: #e6efe2; color: #3e6a42; }
 .sc { margin: 14px 0; background: var(--card); border-radius: 16px; box-shadow: var(--sh1); padding: 12px 14px; color: #4f7a52; }
 .sc figcaption { font: 600 13.5px/1.3 var(--sans); color: var(--ink); margin-bottom: 8px; }
 .sc-l { display: grid; grid-template-columns: 38% 1fr auto; gap: 8px; align-items: center; margin: 5px 0; font: 13px var(--sans); color: var(--ink); }

@@ -104,8 +104,8 @@ export default function Article() {
       {!entier ? (
         <>
           <div class="dc-bts">
-            <button type="button" class="bt p" onClick={() => setEntier(true)}>Lire en entier · {a.minutes} min</button>
-            <button type="button" class="bt" onClick={compris}>J’ai compris, suivant ›</button>
+            <button type="button" class="bo p" onClick={() => setEntier(true)}>Lire en entier · {a.minutes} min</button>
+            <button type="button" class="bo" onClick={compris}>J’ai compris, suivant ›</button>
           </div>
           <div class="ar-apercu"><Corps x={a.x.split('\n').slice(0, 4).join('\n')} /></div>
         </>
@@ -141,10 +141,10 @@ export default function Article() {
       <div class="ar-avis">
         <p>Cet article t’a plu ?</p>
         <div class="dc-bts">
-          <button type="button" class="bt" aria-pressed={avis === 'oui'} onClick={() => donne('oui')}>{avis === 'oui' ? '✓ Intéressant' : 'Intéressant'}</button>
-          <button type="button" class="bt" aria-pressed={avis === 'bof'} onClick={() => donne('bof')}>{avis === 'bof' ? '✓ Bof' : 'Bof'}</button>
+          <button type="button" class="bo" aria-pressed={avis === 'oui'} onClick={() => donne('oui')}>{avis === 'oui' ? '✓ Intéressant' : 'Intéressant'}</button>
+          <button type="button" class="bo" aria-pressed={avis === 'bof'} onClick={() => donne('bof')}>{avis === 'bof' ? '✓ Bof' : 'Bof'}</button>
         </div>
-        <div class="dc-bts"><button type="button" class="bt p" onClick={compris}>{suivant ? 'Article suivant ›' : 'Retour à Ce matin'}</button></div>
+        <div class="dc-bts"><button type="button" class="bo p" onClick={compris}>{suivant ? 'Article suivant ›' : 'Retour à Ce matin'}</button></div>
       </div>
     </div>
   );

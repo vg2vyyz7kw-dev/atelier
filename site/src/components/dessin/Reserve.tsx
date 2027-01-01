@@ -74,8 +74,8 @@ export default function Reserve() {
       <div class="rs-sauve">
         <p class="m">Tes images restent sur ce téléphone. Fais de temps en temps une sauvegarde, pour ne rien perdre si les données de Safari sont effacées.</p>
         <div class="dc-bts">
-          <button type="button" class="bt" onClick={exporte}>Sauvegarder mes images</button>
-          <label class="bt">Restaurer<input type="file" accept="application/json,.json" onChange={importe} /></label>
+          <button type="button" class="bo" onClick={exporte}>Sauvegarder mes images</button>
+          <label class="bo">Restaurer<input type="file" accept="application/json,.json" onChange={importe} /></label>
         </div>
       </div>
     </div>

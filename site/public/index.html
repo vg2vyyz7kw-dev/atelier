@@ -526,7 +526,7 @@ details.prl{display:block;padding:0}details.prl>summary{display:flex;align-items
 <nav><div id="nav"></div></nav>
 <main id="main"><p>Chargement du plan. Si rien ne s’affiche, ouvre cette page dans Safari avec son lien, pas depuis un fichier téléchargé.</p></main>
 <div id="pl" style="display:none" role="region" aria-label="Lecteur de séance"></div>
-<footer><p class="thl">Apparence</p><div class="seg ths"><button data-th="auto">Auto</button><button data-th="light">Clair</button><button data-th="dark">Sombre</button></div><button id="anim"></button> <button id="bil">Copier mon bilan</button> <button id="rst">Restaurer un bilan</button> <a id="syl" href="synchro/">Synchronisation</a><p id="syn2"></p><p id="ver">Version du 31 décembre, 13 h 18</p></footer>
+<footer><p class="thl">Apparence</p><div class="seg ths"><button data-th="auto">Auto</button><button data-th="light">Clair</button><button data-th="dark">Sombre</button></div><button id="anim"></button> <button id="bil">Copier mon bilan</button> <button id="rst">Restaurer un bilan</button> <a id="syl" href="synchro/">Synchronisation</a><p id="syn2"></p><p id="ver">Version du 1 janvier, 15 h 28</p></footer>
 <script>
 {
   const D0 = [2026, 11, 21], day = (i) => new Date(D0[0], D0[1], D0[2] + i, 12), N = 105, RACE = 103;
@@ -3571,8 +3571,8 @@ details.prl{display:block;padding:0}details.prl>summary{display:flex;align-items
           location.replace("apprendre/");
           return;
         }
-        const NL = (hr, ic, lab) => '<a href="' + hr + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ic + "</svg><span>" + lab + "</span></a>";
-        o += NL("apprendre/", QI.veille, "Ce matin") + NL("apprendre/a-lire/", QI.gardes, "À lire") + NL("bibliotheque/", QI.biblio, "Biblio") + NB('data-vs="kp"', QI.gardes, "Listes", s === "kp");
+        const GO = (u) => "onclick=\"location.href='" + u + "'\"";
+        o += NB(GO("apprendre/"), QI.veille, "Ce matin", false) + NB(GO("apprendre/a-lire/"), QI.gardes, "À lire", false) + NB(GO("bibliotheque/"), QI.biblio, "Biblio", false) + NB('data-vs="kp"', QI.gardes, "Listes", s === "kp");
       } else {
         const A2 = vOfAll(), n = (c) => A2.filter((z) => (ST.es.of[z.k + "|" + z.x.i] || "a") === c).length;
         o += [["a", "avoir", "À voir"], ["i", "retenues", "Retenues"], ["p", "postule", "Postulé"], ["e", "entretien", "Entretien"]].map((z) => NB('data-vofl="'.concat(VOF === z[0] ? "t" : z[0], '"'), QI[z[1]], z[2], VOF === z[0], n(z[0]))).join("");
@@ -4833,7 +4833,7 @@ details.prl{display:block;padding:0}details.prl>summary{display:flex;align-items
     try {
       fetch("version.txt?" + Date.now(), { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((t) => {
         t = (t || "").trim();
-        if (/^\d{9,11}$/.test(t) && +t > 1798719522 && sessionStorage.getItem("cap-ver") !== t) {
+        if (/^\d{9,11}$/.test(t) && +t > 1798813716 && sessionStorage.getItem("cap-ver") !== t) {
           sessionStorage.setItem("cap-ver", t);
           location.replace(location.pathname + "?v=" + t);
         }

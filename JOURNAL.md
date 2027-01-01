@@ -3,6 +3,9 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 1er janvier
+- Correctif : la bibliothèque s'affichait en colonnes écrasées. La classe `.bt` des nouveaux boutons (Dessin, Apprendre) écrasait celle des étagères ; les boutons s'appellent maintenant `.bo`. Dans l'ancienne appli, la barre d'Apprendre (écran Listes) utilisait des liens sans style : ce sont de nouveau de vrais boutons (`ancien/fabrication/p48.py`).
+
 ## 31 décembre, synchronisation
 - Synchronisation automatique entre appareils (`site/public/sync.js`, réglage sur la page `/atelier/synchro/`). Le suivi sportif et les listes (`cap-oleron-1`), la lecture (`atelier-lecture`) et les défis faits (`atelier-dessin`) sont copiés dans un fichier `etat.json` d'un dépôt GitHub privé, avec un jeton à portée limitée que le propriétaire crée et saisit lui-même sur chaque appareil. Au chargement et au retour sur l'appli, la copie la plus récente gagne ; chaque modification est envoyée 1,5 s après. Les images de Dessin ne sont pas encore synchronisées. Le script est chargé avant l'appli d'origine (`ancien/fabrication/p49.py`) et dans la coque Astro.
 
