@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { articlesDe, etatVide, gouts, idArticle, lisEtat, ordonne, pile, resumeDe, rubrique } from './apprendre';
+import { etiquette, parSection, articlesDe, etatVide, gouts, idArticle, lisEtat, ordonne, pile, resumeDe, rubrique } from './apprendre';
 
 const F = {
   items: [
@@ -68,5 +68,22 @@ describe('état et pile', () => {
   });
   it('donne des identifiants sans accents', () => {
     expect(idArticle('2026-12-31', 'Réseaux de chaleur : 682 classés')).toBe('2026-12-31-reseaux-de-chaleur-682-classes');
+  });
+});
+
+describe('rubriques de Ce matin', () => {
+  it('groupe par rubrique dans l’ordre et étiquette chaque article', () => {
+    const L = articlesDe('2027-01-01', 'note', { items: [
+      { c: 'energie', g: 'Note complète', t: "L'essentiel", x: '' },
+      { c: 'energie', g: 'Note complète', t: '1. F-gas : le R32 sort', x: '' },
+      { c: 'energie', g: 'Note complète', t: 'Retour terrain : Parly 2', x: '' },
+    ] }).concat(articlesDe('2027-01-01', 'fond', { items: [
+      { c: 'langue', g: 'Expression', t: 'faire long feu', x: '' },
+      { c: 'fond', g: 'Histoire', t: 'Bois, charbon, pétrole', x: '' },
+      { c: 'actu', g: 'France', t: 'Vœux', x: '' },
+    ] }));
+    const S = parSection(L);
+    expect(S.map((s) => [s.cle, s.articles.length])).toEqual([['actu', 1], ['metier', 3], ['fond', 1], ['bref', 1]]);
+    expect(L.map(etiquette)).toEqual(['L’essentiel', 'Actualité du métier', 'Retour terrain', 'Expression', 'Grand format · Histoire', 'France']);
   });
 });

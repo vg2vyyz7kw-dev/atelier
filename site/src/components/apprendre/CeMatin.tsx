@@ -1,6 +1,6 @@
 // « Ce matin » : l'édition en version courte, à trier d'un geste (lire, plus tard, pas pour moi).
 import { useEffect, useState } from 'preact/hooks';
-import { resumeDe, rubrique, type Article, type Etat, type Tri } from '../../lib/apprendre';
+import { etiquette, parSection, resumeDe, type Article, type CleSection, type Etat, type Tri } from '../../lib/apprendre';
 import { chargeJour, derniereEdition, derniersJours, ecrisEtat, jourLong, lisEtatLocal } from '../../lib/editions';
 
 const base = import.meta.env.BASE_URL;
@@ -9,6 +9,7 @@ export default function CeMatin() {
   const [date, setDate] = useState<string>();
   const [articles, setArticles] = useState<Article[] | null>(null);
   const [etat, setEtat] = useState<Etat>(lisEtatLocal);
+  const [filtre, setFiltre] = useState<CleSection | 'tout'>('tout');
 
   useEffect(() => {
     derniereEdition().then((e) => {
@@ -56,6 +57,7 @@ export default function CeMatin() {
   if (!articles.length) return <p class="m">Pas d’édition ces sept derniers jours.</p>;
   const tries = articles.filter((a) => etat.tri[a.id]).length;
   const jours = derniersJours(10);
+  const sections = parSection(articles);
   return (
     <div>
       <div class="cm-tete">
@@ -66,16 +68,29 @@ export default function CeMatin() {
         </div>
         <button type="button" class="cm-fl" aria-label="Édition suivante" onClick={() => change(1)} disabled={date === jours[0]}>›</button>
       </div>
-      <p class="m">{articles.length} articles · environ {Math.max(3, Math.round(articles.length * 0.6))} min en version courte. Trie-les : lis, mets de côté, ou passe.</p>
+      <p class="m">Chaque article tient en trois lignes. Pour chacun : <b>Lire</b>, le garder pour <b>plus tard</b>, ou passer.</p>
       <div class="cm-prog"><u style={{ width: `${(tries / articles.length) * 100}%` }} /></div>
       <p class="m cm-sm">{tries} trié{tries > 1 ? 's' : ''} sur {articles.length}</p>
-      {articles.map((a) => {
+      <div class="cm-chips" role="tablist">
+        <button type="button" aria-pressed={filtre === 'tout'} onClick={() => setFiltre('tout')}>Tout · {articles.length}</button>
+        {sections.map((sec) => (
+          <button type="button" key={sec.cle} aria-pressed={filtre === sec.cle} onClick={() => setFiltre(sec.cle)}>{sec.nom} · {sec.articles.length}</button>
+        ))}
+      </div>
+      {sections.filter((sec) => filtre === 'tout' || filtre === sec.cle).map((sec) => (
+        <section class={`cm-sec cm-${sec.cle}`} key={sec.cle}>
+          <div class="cm-st">
+            <h3>{sec.nom}</h3>
+            <span>{sec.articles.filter((a) => etat.tri[a.id]).length}/{sec.articles.length} · {sec.minutes} min</span>
+          </div>
+          <p class="m cm-sm">{sec.sous}</p>
+        {sec.articles.map((a) => {
         const t = etat.tri[a.id];
         return (
           <article class={`ca${t === 'non' ? ' pale' : ''}`} key={a.id}>
             <a class="ca-lien" href={`${base}apprendre/article/?id=${encodeURIComponent(a.id)}`}>
               <span class="ca-h">
-                <span class="rub">{rubrique(a)}</span>
+                <span class="rub">{etiquette(a)}</span>
                 <span class="mn">{a.minutes} min</span>
                 {t === 'tard' && <span class="tag t">Mis de côté</span>}
                 {t === 'non' && <span class="tag n">Pas pour moi</span>}
@@ -92,7 +107,9 @@ export default function CeMatin() {
             </div>
           </article>
         );
-      })}
+        })}
+        </section>
+      ))}
       <p class="cm-pied"><a href={`${base}#parcours`}>Tes parcours de leçons ›</a></p>
     </div>
   );

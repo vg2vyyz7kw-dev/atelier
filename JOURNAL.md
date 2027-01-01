@@ -3,6 +3,9 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 1er janvier, Ce matin par rubriques
+- Ce matin range l'édition en quatre rubriques titrées (Actualités, Métier, À lire au calme, En bref), avec pour chacune son avancement et sa durée, une couleur de liseré, et des pastilles pour n'afficher qu'une rubrique. Chaque carte porte une étiquette précise (France, Retour terrain, Expression…). Fichiers : `sectionDe`, `etiquette`, `parSection` dans `site/src/lib/apprendre.ts`, `site/src/components/apprendre/CeMatin.tsx`.
+
 ## 1er janvier
 - Correctif : la bibliothèque s'affichait en colonnes écrasées. La classe `.bt` des nouveaux boutons (Dessin, Apprendre) écrasait celle des étagères ; les boutons s'appellent maintenant `.bo`. Dans l'ancienne appli, la barre d'Apprendre (écran Listes) utilisait des liens sans style : ce sont de nouveau de vrais boutons (`ancien/fabrication/p48.py`).
 

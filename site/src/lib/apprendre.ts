@@ -116,6 +116,46 @@ export function rubrique(a: Article): string {
   return a.g && a.g !== nom ? `${nom} · ${a.g}` : nom;
 }
 
+// ---- Les rubriques de « Ce matin » ----
+
+export const SECTIONS = [
+  { cle: 'actu', nom: 'Actualités', sous: 'France, monde, sciences et économie' },
+  { cle: 'metier', nom: 'Métier', sous: 'La note énergie et bâtiment du jour' },
+  { cle: 'fond', nom: 'À lire au calme', sous: 'Le grand format ou la leçon du jour' },
+  { cle: 'bref', nom: 'En bref', sous: 'Effet waw, data, langue' },
+] as const;
+
+export type CleSection = (typeof SECTIONS)[number]['cle'];
+
+/** La rubrique de « Ce matin » où ranger un article. */
+export function sectionDe(a: Article): CleSection {
+  if (a.w === 'note' || a.c === 'energie' || a.c === 'zoom') return 'metier';
+  if (a.c === 'actu') return 'actu';
+  if (a.c === 'fond' || a.g === 'Notion de la leçon') return 'fond';
+  return 'bref';
+}
+
+/** L'étiquette courte d'un article à l'intérieur de sa rubrique (« France », « Retour terrain », « Expression »…). */
+export function etiquette(a: Article): string {
+  if (sectionDe(a) === 'metier') {
+    if (a.g && a.g !== 'Note complète') return a.g;
+    if (/^l.essentiel/i.test(a.t)) return 'L’essentiel';
+    const m = /^(Retour terrain|Recherche|Jargon|Débat|Ailleurs)\b/i.exec(a.t);
+    return m ? m[1]!.charAt(0).toUpperCase() + m[1]!.slice(1).toLowerCase() : 'Actualité du métier';
+  }
+  if (a.c === 'fond' && a.g.startsWith('Parcours')) return a.g.replace(/^Parcours · /, 'Leçon · ').replace(/ · (\d+)\/(\d+)$/, ' · $1 sur $2');
+  if (a.c === 'fond') return a.g ? `Grand format · ${a.g}` : 'Grand format';
+  return a.g || rubrique(a);
+}
+
+/** Les articles d'une édition, groupés par rubrique, dans l'ordre d'affichage ; les rubriques vides sont omises. */
+export function parSection(liste: Article[]): { cle: CleSection; nom: string; sous: string; articles: Article[]; minutes: number }[] {
+  return SECTIONS.map((s) => {
+    const articles = liste.filter((a) => sectionDe(a) === s.cle);
+    return { ...s, articles, minutes: articles.reduce((n, a) => n + a.minutes, 0) };
+  }).filter((s) => s.articles.length);
+}
+
 // ---- État de lecture, gardé sur le téléphone ----
 
 export type Tri = 'lu' | 'tard' | 'non';
