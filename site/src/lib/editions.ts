@@ -67,3 +67,15 @@ export function quand(d: string): string {
   if (d === hier) return 'hier';
   return jourLong(d).split(' ')[0]!.toLowerCase();
 }
+
+export interface Lecon { n: number; date: string; titre: string }
+export interface Parcours { cle: string; piste: string; nom: string; lecons: Lecon[] }
+export interface Programme { pistes: Record<string, { nom: string; jour: string; resume: string }>; parcours: Parcours[] }
+
+/** Le programme des parcours de leçons (fichier tenu dans le dépôt de la veille). */
+export function chargeParcours(): Promise<Programme | null> {
+  return fetch(`${BASE_VEILLE}parcours.json?${Math.floor(Date.now() / 36e5)}`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => (d && Array.isArray(d.parcours) && d.pistes ? (d as Programme) : null))
+    .catch(() => null);
+}

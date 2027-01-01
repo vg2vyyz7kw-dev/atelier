@@ -1,6 +1,7 @@
 // « Ce matin » : l'édition en version courte, à trier d'un geste (lire, plus tard, pas pour moi).
 import { useEffect, useState } from 'preact/hooks';
 import { etiquette, parSection, resumeDe, type Article, type CleSection, type Etat, type Tri } from '../../lib/apprendre';
+import Parcours from './Parcours';
 import { chargeJour, derniereEdition, derniersJours, ecrisEtat, jourLong, lisEtatLocal } from '../../lib/editions';
 
 const base = import.meta.env.BASE_URL;
@@ -71,6 +72,7 @@ export default function CeMatin() {
       <p class="m">Chaque article tient en trois lignes. Pour chacun : <b>Lire</b>, le garder pour <b>plus tard</b>, ou passer.</p>
       <div class="cm-prog"><u style={{ width: `${(tries / articles.length) * 100}%` }} /></div>
       <p class="m cm-sm">{tries} trié{tries > 1 ? 's' : ''} sur {articles.length}</p>
+      <Parcours court />
       <div class="cm-chips" role="tablist">
         <button type="button" aria-pressed={filtre === 'tout'} onClick={() => setFiltre('tout')}>Tout · {articles.length}</button>
         {sections.map((sec) => (
@@ -110,7 +112,7 @@ export default function CeMatin() {
         })}
         </section>
       ))}
-      <p class="cm-pied"><a href={`${base}#parcours`}>Tes parcours de leçons ›</a></p>
+      <p class="cm-pied"><a href={`${base}apprendre/parcours/`}>Tous tes parcours de leçons ›</a></p>
     </div>
   );
 }

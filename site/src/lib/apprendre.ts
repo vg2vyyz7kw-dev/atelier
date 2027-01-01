@@ -37,6 +37,9 @@ export interface Article {
   v?: Schema | undefined;
   vv?: Schema[] | undefined;
   rf?: { k: string; t: string; a: string; y?: number; w?: string; u?: string }[] | undefined;
+  /** Leçon de parcours : clé du parcours et numéro. */
+  pc?: string | undefined;
+  pn?: number | undefined;
   minutes: number;
 }
 
@@ -93,6 +96,8 @@ export function articlesDe(date: string, w: string, brut: unknown): Article[] {
       v: x.v && typeof x.v === 'object' ? (x.v as Schema) : undefined,
       vv: Array.isArray(x.vv) ? (x.vv.filter((z) => z && typeof z === 'object') as Schema[]).slice(0, 3) : undefined,
       rf: Array.isArray(x.rf) ? (x.rf as Article['rf']) : undefined,
+      pc: txt(x.pc, 30),
+      pn: typeof x.pn === 'number' ? x.pn : undefined,
       minutes: Math.max(1, Math.round(compteMots(corps) / MOTS_PAR_MINUTE)),
     });
   }

@@ -3,6 +3,9 @@
 Les changements, du plus récent au plus ancien. Chaque entrée dit ce qui change, pourquoi,
 et quel fichier lire pour comprendre.
 
+## 1er janvier, parcours
+- Les parcours de leçons reviennent dans le nouvel Apprendre : une carte « Tes parcours » en haut de Ce matin (parcours en cours, prochaine leçon) et une page `/apprendre/parcours/` (tous les parcours, avancement, leçons parues ouvrables, leçons à venir datées). Fichiers : `site/src/components/apprendre/Parcours.tsx`, `chargeParcours` dans `site/src/lib/editions.ts`.
+
 ## 1er janvier, Ce matin par rubriques
 - Ce matin range l'édition en quatre rubriques titrées (Actualités, Métier, À lire au calme, En bref), avec pour chacune son avancement et sa durée, une couleur de liseré, et des pastilles pour n'afficher qu'une rubrique. Chaque carte porte une étiquette précise (France, Retour terrain, Expression…). Fichiers : `sectionDe`, `etiquette`, `parSection` dans `site/src/lib/apprendre.ts`, `site/src/components/apprendre/CeMatin.tsx`.
 

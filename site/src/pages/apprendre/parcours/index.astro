@@ -1,0 +1,13 @@
+---
+// Apprendre : les parcours de leçons (Dehors, Corps, Argent), avec l'avancement et les leçons à lire.
+import Base from '../../../layouts/Base.astro';
+import Parcours from '../../../components/apprendre/Parcours.tsx';
+---
+
+<Base titre="Parcours · Apprendre" section="veille" ecran="matin">
+  <div class="vab"><a class="lnk" href={`${import.meta.env.BASE_URL}apprendre/`}>‹ Ce matin</a></div>
+  <p class="ov ov-a">Apprendre</p>
+  <h2 class="titre-d">Tes parcours</h2>
+  <p class="m">Une leçon par semaine et par piste, dans l’ordre : chaque leçon s’appuie sur la précédente.</p>
+  <Parcours client:load />
+</Base>
