@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="fr" data-section="reglages"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Carnet"><title>Synchronisation · Cap sur Oléron</title><!-- Avant tout affichage : reprend le choix clair ou sombre fait dans l'appli d'origine (même réglage). --><script>
+      (function () {
+        var choix = null;
+        try { choix = localStorage.getItem('cap-oleron-theme'); } catch (e) {}
+        var sombre = choix === 'dark' || (choix !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-th', sombre ? 'dark' : 'light');
+      })();
+    </script><link rel="stylesheet" href="/atelier/aquarelle.css"><!-- Synchronisation entre appareils (dépôt privé, jeton saisi sur la page Synchronisation) : chargée avant tout le reste. --><script src="/atelier/sync.js"></script><link rel="stylesheet" href="/atelier/fichiers/Base.DdsEEdl6.css"><style>.sy-et[data-astro-cid-nzd7xd53]{font:15px/1.5 var(--sans);padding-left:20px}.sy-l[data-astro-cid-nzd7xd53]{font:600 13px var(--sans);color:var(--mut);margin:12px 0 4px;display:block}.sy-l[data-astro-cid-nzd7xd53] input[data-astro-cid-nzd7xd53]{border:1px solid var(--line);background:var(--card);width:100%;color:var(--ink);font:15px var(--sans);box-sizing:border-box;border-radius:12px;margin-top:4px;padding:12px;display:block}
+</style></head><body><header><div class="top"><h1><a href="/atelier/" aria-label="Cap sur Oléron : retour à l’accueil">Cap sur Oléron</a></h1><button id="thb" type="button" aria-label="Passer en mode clair ou sombre"><svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></svg></button><p id="left" aria-label="Jours avant la course"></p></div><div class="minis" id="minis"><a class="mi-sport" href="/atelier/#sport"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg></span>Sport</a><a class="mi-veille" href="/atelier/apprendre/"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.5-4.5-2-8-2v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V5c-3.5 0-6 .5-8 2zM12 7v13"/></svg></span>Apprendre</a><a class="mi-dessin" href="/atelier/dessin/"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5zM14 7l3 3M4.5 19.5h15"/></svg></span>Dessin</a><a class="mi-offres" href="/atelier/#offres"><span class="mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5.5h6V8M4 13h16"/></svg></span>Offres</a></div></header><main><p class="ov" data-astro-cid-nzd7xd53>Réglages</p><h2 class="titre-d" data-astro-cid-nzd7xd53>Synchronisation</h2><p class="m" data-astro-cid-nzd7xd53>Ton suivi, tes listes, tes notes, ta lecture et tes défis faits sont copiés dans un dépôt GitHub <b data-astro-cid-nzd7xd53>privé</b>, et chaque appareil où tu actives la synchronisation retrouve les mêmes données. À faire une fois sur ton téléphone, une fois sur ton ordinateur.</p><ol class="sy-et" data-astro-cid-nzd7xd53><li data-astro-cid-nzd7xd53>Sur GitHub, le dépôt privé <b data-astro-cid-nzd7xd53>atelier-donnees</b> doit exister.</li><li data-astro-cid-nzd7xd53>Crée un jeton : GitHub › Settings › Developer settings › Personal access tokens › <b data-astro-cid-nzd7xd53>Fine-grained tokens</b> › Generate new token. Accès au seul dépôt <b data-astro-cid-nzd7xd53>atelier-donnees</b>, permission <b data-astro-cid-nzd7xd53>Contents : Read and write</b>, durée d’un an.</li><li data-astro-cid-nzd7xd53>Colle-le ci-dessous. Il reste sur cet appareil et sert uniquement à lire et écrire la copie de tes données.</li></ol><label class="sy-l" data-astro-cid-nzd7xd53>Dépôt<input id="sy-depot" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="vg2vyyz7kw-dev/atelier-donnees" data-astro-cid-nzd7xd53></label><label class="sy-l" data-astro-cid-nzd7xd53>Jeton<input id="sy-jeton" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" data-astro-cid-nzd7xd53></label><div class="dc-bts" data-astro-cid-nzd7xd53><button type="button" class="bo p" id="sy-ok" data-astro-cid-nzd7xd53>Activer sur cet appareil</button></div><div class="dc-bts" data-astro-cid-nzd7xd53><button type="button" class="bo" id="sy-maint" data-astro-cid-nzd7xd53>Synchroniser maintenant</button><button type="button" class="bo" id="sy-off" data-astro-cid-nzd7xd53>Désactiver ici</button></div><p class="m" id="sy-etat" aria-live="polite" data-astro-cid-nzd7xd53></p><noscript><p class="m" data-astro-cid-nzd7xd53>La synchronisation demande JavaScript.</p></noscript></main><nav class="onglets" aria-label="Écrans de la mini-appli"><a class="maison" href="/atelier/" aria-label="Retour à l’accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5M6 10v9h12v-9M10 19v-5h4v5"/></svg><span>Accueil</span></a></nav><script>
+      (function () {
+        // Jours restants avant la course du 3 avril 2027.
+        var e = document.getElementById('left');
+        if (e) {
+          var j = Math.ceil((new Date(2027, 3, 3).getTime() - Date.now()) / 864e5);
+          e.textContent = j > 0 ? 'J-' + j : j === 0 ? 'Jour J' : 'Fait';
+        }
+        // Une image qui ne se charge pas (fichier déplacé, hors connexion) est masquée plutôt que laissée cassée.
+        document.addEventListener('error', function (ev) {
+          var im = ev.target;
+          if (im && im.tagName === 'IMG' && im.parentNode && /img-libre|video-vignette/.test(im.parentNode.className)) {
+            im.parentNode.className += ' absente';
+          }
+        }, true);
+        var b = document.getElementById('thb');
+        if (b) {
+          b.addEventListener('click', function () {
+            var sombre = document.documentElement.getAttribute('data-th') !== 'dark';
+            document.documentElement.setAttribute('data-th', sombre ? 'dark' : 'light');
+            try { localStorage.setItem('cap-oleron-theme', sombre ? 'dark' : 'light'); } catch (e2) {}
+          });
+        }
+      })();
+    </script></body></html><script>
+  (function () {
+    var $ = function (i) { return document.getElementById(i); };
+    var etat = $('sy-etat');
+    var heure = function (t) { return t ? new Date(+t).toLocaleString('fr-FR', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) : 'jamais'; };
+    function montre(msg) {
+      var c = null, i = {};
+      try { c = JSON.parse(localStorage.getItem('atelier-sync') || 'null'); i = JSON.parse(localStorage.getItem('atelier-sync-info') || '{}') || {}; } catch (e) {}
+      etat.textContent = (msg ? msg + ' ' : '') + (c ? 'Active sur cet appareil (' + c.depot + '). Dernier envoi : ' + heure(i.pousse) + '. Dernière récupération : ' + heure(i.tire || i.vu) + '.' + (i.erreur ? ' Dernière erreur : ' + i.erreur + '.' : '') : 'Pas encore activée sur cet appareil.');
+      if (c) $('sy-depot').value = c.depot;
+    }
+    $('sy-ok').addEventListener('click', function () {
+      var depot = $('sy-depot').value.trim(), jeton = $('sy-jeton').value.trim();
+      if (!/^[\w.-]+\/[\w.-]+$/.test(depot) || jeton.length < 20) { montre('Vérifie le dépôt et le jeton.'); return; }
+      etat.textContent = 'Vérification…';
+      fetch('https://api.github.com/repos/' + depot, { headers: { Authorization: 'Bearer ' + jeton, Accept: 'application/vnd.github+json' }, cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status === 404 ? 'dépôt introuvable ou jeton sans accès' : 'refusé (' + r.status + ')'); return r.json(); })
+        .then(function (d) {
+          if (!d.private) throw new Error('ce dépôt est public : choisis un dépôt privé');
+          if (d.permissions && d.permissions.push === false) throw new Error('le jeton ne peut pas écrire dans ce dépôt');
+          localStorage.setItem('atelier-sync', JSON.stringify({ depot: depot, jeton: jeton }));
+          $('sy-jeton').value = '';
+          montre('Activée.');
+          location.reload();
+        })
+        .catch(function (e) { montre('Échec : ' + e.message + '.'); });
+    });
+    $('sy-maint').addEventListener('click', function () {
+      if (!window.atelierSync || !window.atelierSync.conf()) { montre(''); return; }
+      etat.textContent = 'Synchronisation…';
+      window.atelierSync.tire(true).then(function () { setTimeout(function () { montre('Fait.'); }, 2500); });
+    });
+    $('sy-off').addEventListener('click', function () {
+      localStorage.removeItem('atelier-sync');
+      montre('Désactivée sur cet appareil : tes données y restent, mais ne sont plus copiées.');
+    });
+    montre('');
+  })();
+</script>
